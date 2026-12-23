@@ -196,7 +196,7 @@ function createOrderListPanel({store}: ListContext, orderDetail: OrderDetailServ
         const completed = orders.filter(order => order.status === '已完成').length;
 
         return (
-            <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-4 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
+            <div className="flex w-full flex-col gap-4 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="text-[11px] font-medium tracking-wide text-muted-foreground">运营台 / 订单列表</p>
                     <Button size="sm" onClick={exportCsv}>

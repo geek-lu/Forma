@@ -17,7 +17,7 @@ function PagePlaceholder({heading, pathname, router}: {
 }) {
     const known = heading !== '演示页面';
     return (
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-4 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
+        <div className="flex w-full flex-col gap-4 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
             <p className="text-[11px] font-medium tracking-wide text-muted-foreground">运营台 / {heading}</p>
             <Card className="gap-0 border-zinc-200 py-0 shadow-xs">
                 <CardContent className="flex flex-col items-start gap-4 p-5 sm:p-6">

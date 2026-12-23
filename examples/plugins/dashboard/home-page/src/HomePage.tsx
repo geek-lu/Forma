@@ -16,7 +16,7 @@ export default function HomePage({onViewOrders}: HomePageProps) {
     ), []);
 
     return (
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-4 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
+        <div className="flex w-full flex-col gap-4 px-4 py-4 sm:px-5 sm:py-5 lg:px-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                     <CalendarIcon className="size-3.5" />

@@ -23,7 +23,7 @@ if (!container) throw new Error('找不到 #root 容器');
 
 const router = createBrowserRouter(routes, {basename: basePath});
 const forma = createForma({importModule, entryPolicy});
-const services = installPlaygroundServices(forma.root, router);
+const services = installPlaygroundServices(forma.root, router, basePath);
 const root = createRoot(container);
 root.render(
     <FormaProvider forma={forma}>

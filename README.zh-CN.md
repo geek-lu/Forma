@@ -8,7 +8,7 @@
 
 **By range**
 
-Forma 是一个基于 **Cordis**、**React** 和 **SystemJS** 构建的微前端插件运行时。
+Forma 是一个基于 **[Cordis](https://github.com/cordiverse/cordis)**、**React** 和 **SystemJS** 构建的微前端插件运行时。
 
 它为宿主应用提供统一的插件发现、加载、激活、替换和卸载能力。插件通过明确的能力与业务服务协作，界面通过命名插槽组合，页面无需整体重新发布即可持续演进。
 
@@ -118,6 +118,21 @@ Manifest
 ```
 
 Forma 不会强制安装所有服务。宿主只选择需要的能力，并将它们注入 Root Context。
+
+## 基于 Cordis
+
+Forma 使用 [Cordis](https://github.com/cordiverse/cordis) 作为插件内核，而不是重新实现依赖注入与生命周期。每个 Forma 插件都是 Cordis 插件，每个 Forma 运行时都是一棵 Cordis `Context` 树。
+
+![Forma 如何使用 Cordis：包、Cordis 原语与插件生命周期](./docs/cordis-integration.zh-CN.svg)
+
+| Forma 包 | 用到的 Cordis API | 源码 |
+| --- | --- | --- |
+| `@forma/runtime` | `new Context()`、`root.fiber.dispose()`、`declare module 'cordis'`（`Context.business`） | [`Forma.ts`](./packages/runtime/src/Forma.ts)、[`types.ts`](./packages/runtime/src/types.ts) |
+| `@forma/loader` | `root.use(plugin, config)`、`await fiber`、`fiber.isReady`、`fiber.inertia`、`fiber.dispose()`、`root.get()`、`ctx.provide()`、`ctx.effect()` | [`plugin-runtime.ts`](./packages/loader/src/plugin-runtime.ts)、[`business.ts`](./packages/loader/src/business.ts) |
+| `@forma/slot` | `extends Service`、`super(ctx, name)`、`ctx.effect()`、`declare module 'cordis'`（`Context.slot`） | [`slot-service.ts`](./packages/slot/src/slot-service.ts) |
+| `@forma/service` | `root.provide()`、`root.logger.exporter()`、`CordisLogger.format()` | [`install.ts`](./packages/service/src/install.ts)、[`logger.ts`](./packages/service/src/logger.ts) |
+
+Forma 固定依赖 `cordis@4.0.0-rc.15`（MIT，[cordiverse/cordis](https://github.com/cordiverse/cordis)）。Cordis 负责依赖激活、暂停/恢复与销毁；Forma 在其上补齐 Manifest 驱动加载、`business:*` 服务作用域、Slot 注册与 React 渲染。
 
 ## 工作区包
 

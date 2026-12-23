@@ -84,6 +84,19 @@ function createRouter() {
     return {...routerService(memory), pushed, replaced, dispose: memory.dispose};
 }
 
+it('Router service 向插件暴露去除部署 basename 的应用内路径', async () => {
+    const memory = createMemoryRouter([{path: '*'}], {
+        basename: '/Forma',
+        initialEntries: ['/Forma/order'],
+    });
+    const router = routerService(memory, '/Forma');
+
+    expect(router.getPath()).toBe('/order');
+    act(() => router.push('/customers'));
+    await waitFor(() => expect(router.getPath()).toBe('/customers'));
+    memory.dispose();
+});
+
 function createTestHttp() {
     const requests: string[] = [];
     const orders = new Map<string, Order>();

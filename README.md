@@ -10,7 +10,7 @@
 
 **By range**
 
-Forma is a small, lifecycle-first micro-frontend foundation built around **Cordis**, **React**, and **SystemJS**.
+Forma is a small, lifecycle-first micro-frontend foundation built around **[Cordis](https://github.com/cordiverse/cordis)**, **React**, and **SystemJS**.
 
 It gives a host application one stable runtime for discovering, activating, replacing, and unloading independent plugins. Plugins communicate through explicit capabilities and business services, while rendering stays composable through named slots.
 
@@ -126,6 +126,21 @@ Manifest
 ```
 
 Forma does not force every application to install every service. The host chooses the capabilities it needs and provides them to the root context.
+
+## Built on Cordis
+
+Forma uses [Cordis](https://github.com/cordiverse/cordis) as its plugin kernel instead of reimplementing dependency injection or lifecycle. Each Forma plugin is a Cordis plugin, and each Forma runtime is a single Cordis `Context` tree.
+
+![How Forma uses Cordis: packages, Cordis primitives, and plugin lifecycle](./docs/cordis-integration.svg)
+
+| Forma package | Cordis API in use | Source |
+| --- | --- | --- |
+| `@forma/runtime` | `new Context()`, `root.fiber.dispose()`, `declare module 'cordis'` (`Context.business`) | [`Forma.ts`](./packages/runtime/src/Forma.ts), [`types.ts`](./packages/runtime/src/types.ts) |
+| `@forma/loader` | `root.use(plugin, config)`, `await fiber`, `fiber.isReady`, `fiber.inertia`, `fiber.dispose()`, `root.get()`, `ctx.provide()`, `ctx.effect()` | [`plugin-runtime.ts`](./packages/loader/src/plugin-runtime.ts), [`business.ts`](./packages/loader/src/business.ts) |
+| `@forma/slot` | `extends Service`, `super(ctx, name)`, `ctx.effect()`, `declare module 'cordis'` (`Context.slot`) | [`slot-service.ts`](./packages/slot/src/slot-service.ts) |
+| `@forma/service` | `root.provide()`, `root.logger.exporter()`, `CordisLogger.format()` | [`install.ts`](./packages/service/src/install.ts), [`logger.ts`](./packages/service/src/logger.ts) |
+
+Forma pins `cordis@4.0.0-rc.15` (MIT, [cordiverse/cordis](https://github.com/cordiverse/cordis)). Cordis owns dependency activation, pause/resume, and disposal; Forma adds manifest-driven loading, `business:*` service scoping, Slot registration, and React rendering on top.
 
 ## Workspace packages
 
