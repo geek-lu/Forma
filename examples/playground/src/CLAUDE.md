@@ -1,0 +1,13 @@
+# playground/src/
+> L2 | 父级: [playground](../CLAUDE.md)
+
+- `main.tsx` 创建 React 根、Router、Forma 和顶层服务
+- `app.tsx` 声明宿主路由
+- `host.ts` 提供远程入口策略
+- `remote.ts` 注册共享模块并导入 SystemJS 插件
+- `services.ts` 装配 HTTP、Events、Store、Router、Logger
+- `pages/` 提供布局和路由页面
+- `manifests/` 提供共享与页面插件清单
+- `data/` 提供演示数据
+
+[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md

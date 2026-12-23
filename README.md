@@ -1,0 +1,148 @@
+# Forma
+
+### Runtime composition for front-end systems
+
+Forma is a small, lifecycle-first micro-frontend foundation built around **Cordis**, **React**, and **SystemJS**.
+
+It gives a host application one stable runtime for discovering, activating, replacing, and unloading independent plugins. Plugins communicate through explicit capabilities and business services, while rendering stays composable through named slots.
+
+> Compose at runtime. Keep ownership explicit. Evolve without a full-page reload.
+
+<p>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-126%20passing-16A34A?style=flat-square">
+</p>
+
+## Try the demo
+
+The demo is a realistic operations console assembled from independently built plugins.
+
+- After enabling Pages, the playground is available at `https://<your-user>.github.io/<your-repository>/`.
+- [Explore the plugin examples](./examples/plugins)
+
+Run it locally with Node 22+ and pnpm 12+.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Then open the URL printed by Vite. The playground demonstrates a persistent shell, route-level manifests, an order list, a floating order-detail plugin, shared services, and runtime plugin replacement.
+
+## Why Forma
+
+Most micro-frontend systems answer where an application is loaded. Forma focuses on how independently owned capabilities live together after they are loaded.
+
+| Concern | Forma's model |
+| --- | --- |
+| Composition | Plugins register UI into named slots |
+| Lifecycle | Cordis owns dependency activation and disposal |
+| Remote loading | Versioned SystemJS entries are loaded from a manifest |
+| Business communication | Consumers depend on interfaces such as `ctx.business.orderDetail` |
+| Shared capabilities | The host explicitly provides `http`, `store`, `events`, `logger`, and other services |
+| Recovery | Manifest revisions, replacement, failure reporting, and restoration are handled by the loader |
+
+The core rule is simple.
+
+```text
+Rendering is a contribution.
+Business behavior is a capability.
+The host owns shared infrastructure.
+The plugin owns its lifecycle.
+```
+
+## A plugin in practice
+
+A provider publishes a service from its own package.
+
+```ts
+export const name = 'order-detail';
+export const inject = ['slot', 'http', 'store'];
+
+export function apply(ctx: DetailContext, config: OrderDetailConfig) {
+    const orderDetail = createOrderDetail(ctx, config.apiBaseUrl);
+    ctx.provide('orderDetail', orderDetail);
+    ctx.slot.register('overlays', createOrderDetailDrawer(orderDetail, ctx.store));
+}
+```
+
+A consumer declares the dependency and uses the public interface.
+
+```ts
+export const inject = ['orderDetail', 'slot'];
+
+export function apply(ctx: Context) {
+    const detail = ctx.business.orderDetail;
+    ctx.slot.register('order-actions', ({orderNumber}) => (
+        <button onClick={() => detail.open(orderNumber)}>详情</button>
+    ));
+}
+```
+
+The consumer does not know which Fiber provides the service. If that provider disappears, Cordis pauses the dependent plugin and resumes it when the capability returns.
+
+## Architecture
+
+```text
+Manifest
+   │
+   ▼
+@forma/runtime ── assembles the host context
+   │
+   ▼
+@forma/loader ── resolves entries and manages plugin Fibers
+   │
+   ├── @forma/slot ── named UI contribution registry
+   ├── @forma/react ── React rendering adapter
+   └── @forma/service ── optional HTTP, Store, Events, and Logger utilities
+```
+
+Forma does not force every application to install every service. The host chooses the capabilities it needs and provides them to the root context.
+
+## Workspace packages
+
+| Package | Responsibility |
+| --- | --- |
+| `@forma/slot` | Register, observe, and clean up contributions by slot name |
+| `@forma/react` | Render slot registrations and connect them to React |
+| `@forma/loader` | Validate manifests, load entries, activate Fibers, and report failures |
+| `@forma/runtime` | Assemble the host runtime and apply manifests |
+| `@forma/service` | Optional host-installed HTTP, Store, Events, and Logger services |
+
+The packages are currently maintained as a pnpm workspace. The repository is the source of truth for the API while the package publishing surface is being finalized.
+
+## Build and test
+
+```bash
+# Type-check and build every example plugin plus the playground
+pnpm build
+
+# Run the complete test suite
+pnpm test
+```
+
+The test suite covers slot ownership, React mounting, dependency activation, manifest replacement, rollback behavior, business service contracts, asynchronous HTTP responses, and plugin disposal.
+
+## Deploy the playground
+
+The repository includes a GitHub Pages workflow at [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml).
+
+1. Push the repository to GitHub.
+2. In **Settings → Pages**, choose **GitHub Actions** as the source.
+3. Push to `main`, or run **Deploy playground to GitHub Pages** manually.
+
+The Vite build detects a normal project-site repository and uses `/<repository>/` as its base path. A `username.github.io` user-site repository uses `/`. You can override either behavior with `VITE_BASE_PATH`.
+
+The production build embeds the versioned plugin entries under `/plugins`, so the deployed demo does not depend on the Vite development middleware.
+
+## Project status
+
+Forma is an early open-source foundation. The runtime contracts and examples are intentionally small so the lifecycle model stays visible. APIs may evolve before the first stable release.
+
+Issues and focused pull requests are welcome. Please include a failing test when changing lifecycle or dependency behavior.
+
+## License
+
+MIT

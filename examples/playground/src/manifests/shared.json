@@ -1,0 +1,60 @@
+{
+  "plugins": {
+    "order-detail": {
+      "name": "order-detail",
+      "version": "1.1.0",
+      "entry": "/plugins/order-detail/1.1.0/index.js",
+      "config": {"apiBaseUrl": "/api"}
+    },
+    "app": {
+      "name": "app",
+      "version": "1.0.0",
+      "entry": "/plugins/app/1.0.0/index.js"
+    },
+    "workspace-switcher": {
+      "name": "workspace-switcher",
+      "version": "1.0.0",
+      "entry": "/plugins/workspace-switcher/1.0.0/index.js"
+    },
+    "fulfilment-pulse": {
+      "name": "fulfilment-pulse",
+      "version": "1.0.0",
+      "entry": "/plugins/fulfilment-pulse/1.0.0/index.js"
+    },
+    "global-search": {
+      "name": "global-search",
+      "version": "1.0.0",
+      "entry": "/plugins/global-search/1.0.0/index.js"
+    },
+    "workspace-menu": {
+      "name": "workspace-menu",
+      "version": "1.0.0",
+      "entry": "/plugins/workspace-menu/1.0.0/index.js"
+    },
+    "workspace-tabs": {
+      "name": "workspace-tabs",
+      "version": "1.0.0",
+      "entry": "/plugins/workspace-tabs/1.0.0/index.js"
+    },
+    "quick-actions": {
+      "name": "quick-actions",
+      "version": "1.0.0",
+      "entry": "/plugins/quick-actions/1.0.0/index.js"
+    },
+    "account-menu": {
+      "name": "account-menu",
+      "version": "1.0.0",
+      "entry": "/plugins/account-menu/1.0.0/index.js"
+    },
+    "task-notifications": {
+      "name": "task-notifications",
+      "version": "1.0.0",
+      "entry": "/plugins/task-notifications/1.0.0/index.js"
+    },
+    "global-reminders": {
+      "name": "global-reminders",
+      "version": "1.0.0",
+      "entry": "/plugins/global-reminders/1.0.0/index.js"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "plugins": {
+    "home-page": {
+      "name": "home-page",
+      "version": "1.0.0",
+      "entry": "/plugins/home-page/1.0.0/index.js"
+    },
+    "home-kpis": {
+      "name": "home-kpis",
+      "version": "1.0.0",
+      "entry": "/plugins/home-kpis/1.0.0/index.js"
+    },
+    "home-trend": {
+      "name": "home-trend",
+      "version": "1.0.0",
+      "entry": "/plugins/home-trend/1.0.0/index.js"
+    },
+    "home-status": {
+      "name": "home-status",
+      "version": "1.0.0",
+      "entry": "/plugins/home-status/1.0.0/index.js"
+    },
+    "home-recent-orders": {
+      "name": "home-recent-orders",
+      "version": "1.0.0",
+      "entry": "/plugins/home-recent-orders/1.0.0/index.js"
+    }
+  }
+}

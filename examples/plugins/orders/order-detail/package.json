@@ -1,0 +1,20 @@
+{
+  "name": "@forma-example/order-detail",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "pnpm run typecheck && webpack --config webpack.config.cjs"
+  },
+  "devDependencies": {
+    "@forma-example/ui": "workspace:*",
+    "@forma/slot": "workspace:*",
+    "@types/react": "^19.3.4",
+    "cordis": "4.0.0-rc.15",
+    "react": "^19.3.1",
+    "esbuild-loader": "^4.3.0",
+    "webpack": "5.106.2",
+    "webpack-cli": "^6.0.0"
+  }
+}

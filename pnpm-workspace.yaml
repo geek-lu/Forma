@@ -1,0 +1,7 @@
+packages:
+  - 'packages/*'
+  - 'examples/playground'
+  - 'examples/ui'
+  - 'examples/plugins/*/*'
+allowBuilds:
+  esbuild: false

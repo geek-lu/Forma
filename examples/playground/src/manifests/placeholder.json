@@ -1,0 +1,9 @@
+{
+  "plugins": {
+    "placeholder": {
+      "name": "placeholder",
+      "version": "1.0.0",
+      "entry": "/plugins/app/1.0.0/placeholder.js"
+    }
+  }
+}

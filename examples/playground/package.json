@@ -1,0 +1,38 @@
+{
+  "name": "@forma/playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:plugins": "pnpm --dir ../.. --filter './examples/plugins/*/*' run build",
+    "predev": "pnpm run build:plugins",
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json",
+    "prebuild": "pnpm run build:plugins",
+    "build": "pnpm run typecheck && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@forma-example/ui": "workspace:*",
+    "@forma/react": "workspace:*",
+    "@forma/runtime": "workspace:*",
+    "@forma/service": "workspace:*",
+    "@forma/slot": "workspace:*",
+    "cordis": "4.0.0-rc.15",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "systemjs": "6.15.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "vite": "^8.4.4"
+  }
+}

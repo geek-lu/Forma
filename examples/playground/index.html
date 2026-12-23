@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <base href="%BASE_URL%" />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#ffffff" />
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+        <title>Forma 运营台</title>
+        <!-- 共享模块地址由宿主注册到 SystemJS -->
+        <script type="systemjs-importmap">
+            {
+                "imports": {
+                    "react": "./shared/react.js",
+                    "react/jsx-runtime": "./shared/jsx-runtime.js",
+                    "react/jsx-dev-runtime": "./shared/jsx-dev-runtime.js",
+                    "@forma/react": "./shared/forma-react.js",
+                    "@forma-example/ui": "./shared/forma-ui.js"
+                }
+            }
+        </script>
+        <script src="system.min.js"></script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>
