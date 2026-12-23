@@ -39,9 +39,27 @@ pnpm dev
 
 Then open the URL printed by Vite. The playground demonstrates a persistent shell, route-level manifests, an order list, a floating order-detail plugin, shared services, and runtime plugin replacement.
 
-## Why Forma
+The playground keeps Slot boundaries visible in development and production builds. Each colored outline identifies a plugin contribution, including floating overlays. The page structure becomes inspectable as soon as it is composed from plugins.
 
-Most micro-frontend systems answer where an application is loaded. Forma focuses on how independently owned capabilities live together after they are loaded.
+## When a page becomes a team boundary
+
+A page often starts as one React tree. Product growth then gives each area a different owner.
+
+- The workspace team owns the shell and navigation.
+- The orders team owns the list, actions, and detail drawer.
+- The data team owns KPIs and trends.
+- The messaging team owns reminders and notifications.
+
+Every team still contributes to one page. Release schedules diverge, a small change crosses several ownership boundaries, and one large bundle hides who owns each region.
+
+That leaves a few questions worth asking.
+
+- Which team owns this part of the page?
+- Can one capability be replaced without rebuilding the whole page?
+- How does an order action open order detail through an interface instead of an event-name agreement?
+- What should be unloaded when a route no longer needs a plugin?
+
+Forma turns those questions into runtime boundaries. Teams publish plugins, the host provides infrastructure, and named Slots make each visual contribution explicit. Business services create stable interfaces such as `ctx.business.orderDetail`, while the Loader manages activation, replacement, failure recovery, and disposal.
 
 | Concern | Forma's model |
 | --- | --- |

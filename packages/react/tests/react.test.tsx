@@ -188,7 +188,7 @@ describe('FormaProvider 与 Slot', () => {
 
         const layer = document.querySelector<HTMLElement>('[data-forma-slot-debug-layer]');
         expect(layer?.style.pointerEvents).toBe('none');
-        expect(layer?.style.zIndex).toBe('35');
+        expect(layer?.style.zIndex).toBe('2147483647');
 
         const frames = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug]')];
         expect(frames).toHaveLength(2);

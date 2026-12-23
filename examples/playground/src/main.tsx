@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 #root、Tailwind 样式、Forma、宿主服务、FormaProvider 与 React Router 路由表
- * [OUTPUT]: 挂载同一个浏览器路由、Forma 与 React 根
+ * [OUTPUT]: 挂载同一个浏览器路由、Forma、React 根和在线 Slot 调试边界
  * [POS]: 浏览器启动入口，热更新时释放视图、路由、插件及宿主服务
  */
 
@@ -13,7 +13,8 @@ import {entryPolicy, importModule} from './host';
 import {installPlaygroundServices} from './services';
 import './styles.css';
 
-globalThis.dev = import.meta.env.DEV;
+// Playground 需要在在线演示中展示每个插件的 Slot 边界。
+globalThis.dev = true;
 
 const basePath = new URL('.', document.baseURI).pathname.replace(/\/$/, '') || '/';
 

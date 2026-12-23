@@ -26,5 +26,5 @@ module.exports = {
             options: {target: 'es2022', jsx: 'automatic'},
         }],
     },
-    optimization: {minimize: false},
+    optimization: {minimize: true},
 };
