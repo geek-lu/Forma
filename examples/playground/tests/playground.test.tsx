@@ -227,7 +227,7 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     const layers = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug-layer]')];
     expect(layers.length).toBeGreaterThan(0);
     expect(layers.every(layer => layer.style.pointerEvents === 'none')).toBe(true);
-    expect(layers.every(layer => layer.style.zIndex === '2147483647')).toBe(true);
+    expect(layers.every(layer => layer.style.zIndex === '5')).toBe(true);
 
     const frames = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug]')];
     expect(frames).toHaveLength(15);
@@ -254,6 +254,11 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     expect(frames.map(frame => frame.getAttribute('data-forma-slot'))).toContain('sidebar-menu');
     expect(frames.map(frame => frame.getAttribute('data-forma-slot'))).toContain('sidebar-top');
     expect(frames.map(frame => frame.getAttribute('data-forma-slot'))).toContain('sidebar-insights');
+
+    act(() => forma.root.business.orderDetail?.open('A-001'));
+    const drawer = await screen.findByRole('dialog', {name: '订单详情'});
+    expect(drawer.className).toContain('z-50');
+    expect(Number(layers[0]!.style.zIndex)).toBeLessThan(50);
 });
 
 it('侧边导航进入订单列表，可搜索、筛选并打开和关闭详情抽屉', async () => {
