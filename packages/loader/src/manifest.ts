@@ -63,10 +63,19 @@ function compilePolicy(policy: EntryPolicy) {
     return {baseUrl, origins};
 }
 
+function siteBasePath(baseUrl: URL): string {
+    if (!baseUrl.pathname.endsWith('/')) return '/';
+    return baseUrl.pathname;
+}
+
 function resolveEntry(entry: string, logicalId: string, policy: ReturnType<typeof compilePolicy>) {
     let resolved: URL;
     try {
-        resolved = new URL(entry, policy.baseUrl);
+        const basePath = siteBasePath(policy.baseUrl);
+        const normalized = entry.startsWith('/') && !entry.startsWith('//') && basePath !== '/'
+            ? `${basePath}${entry.slice(1)}`
+            : entry;
+        resolved = new URL(normalized, policy.baseUrl);
     } catch {
         throw new Error(`${logicalId}.entry 不是合法 URL`);
     }

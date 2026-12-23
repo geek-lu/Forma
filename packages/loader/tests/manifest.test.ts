@@ -93,6 +93,33 @@ describe('validateManifest', () => {
             .toBe('https://app.test/manifests/plugins/counter.js');
     });
 
+    it('在站点目录 baseUrl 下保留部署前缀', () => {
+        const sitePolicy: EntryPolicy = {
+            baseUrl: 'https://app.test/Forma/',
+            allowedOrigins: ['https://app.test'],
+        };
+        const resolved = validateManifest({
+            revision: 1,
+            plugins: {counter},
+        }, sitePolicy);
+
+        expect(resolved.plugins.counter.entry)
+            .toBe('https://app.test/Forma/plugins/counter/1.0.0/index.js');
+    });
+
+    it('在根目录 baseUrl 下保持根路径入口语义', () => {
+        const resolved = validateManifest({
+            revision: 1,
+            plugins: {counter},
+        }, {
+            baseUrl: 'https://app.test/',
+            allowedOrigins: ['https://app.test'],
+        });
+
+        expect(resolved.plugins.counter.entry)
+            .toBe('https://app.test/plugins/counter/1.0.0/index.js');
+    });
+
     it('允许可信 origin 上的绝对入口，包括配置的 CDN', () => {
         const cdnEntry = 'https://cdn.test/plugins/counter/1.0.0/index.js';
         const resolved = validateManifest({

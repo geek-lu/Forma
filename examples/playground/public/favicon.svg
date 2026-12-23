@@ -1,5 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#2563eb"/>
-  <path d="M32 12l4.8 13.2L50 30l-13.2 4.8L32 48l-4.8-13.2L14 30l13.2-4.8L32 12Z" fill="white"/>
-  <path d="M47 42l2.2 5.3L54.5 49.5l-5.3 2.2L47 57l-2.2-5.3L39.5 49.5l5.3-2.2L47 42Z" fill="white" fill-opacity=".82"/>
+<!--
+  [INPUT]: Forma 的模块化 F 标记与品牌渐变色
+  [OUTPUT]: Playground 浏览器标签使用的 Forma favicon
+  [POS]: public 静态资源，和 README 品牌角标保持同一视觉识别
+  [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Forma</title>
+  <defs>
+    <linearGradient id="forma-gradient" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <rect x="8" y="8" width="48" height="48" rx="14" fill="url(#forma-gradient)"/>
+  <path d="M19 18H46V27H28V31H43V40H28V47H19V18Z" fill="white"/>
+  <circle cx="47" cy="18" r="4" fill="#BAE6FD"/>
+  <circle cx="47" cy="47" r="4" fill="#C4B5FD"/>
 </svg>

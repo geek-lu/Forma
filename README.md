@@ -2,6 +2,10 @@
 
 [中文文档](./README.zh-CN.md)
 
+<p align="center">
+  <img src="./docs/forma-badge.svg" alt="Forma plugin runtime" width="360">
+</p>
+
 ### Runtime composition for front-end systems
 
 **By range**
@@ -16,14 +20,14 @@ It gives a host application one stable runtime for discovering, activating, repl
   <img alt="License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-126%20passing-16A34A?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-128%20passing-16A34A?style=flat-square">
 </p>
 
 ## Try the demo
 
 The demo is a realistic operations console assembled from independently built plugins.
 
-- After enabling Pages, the playground is available at `https://<your-user>.github.io/<your-repository>/`.
+- [Open the live demo](https://geek-lu.github.io/Forma/)
 - [Explore the plugin examples](./examples/plugins)
 
 Run it locally with Node 22+ and pnpm 12+.
@@ -146,6 +150,23 @@ The production build embeds the versioned plugin entries under `/plugins`, so th
 Forma is an early open-source foundation. The runtime contracts and examples are intentionally small so the lifecycle model stays visible. APIs may evolve before the first stable release.
 
 Issues and focused pull requests are welcome. Please include a failing test when changing lifecycle or dependency behavior.
+
+## Support Forma
+
+If Forma is useful to you, a cup of coffee helps keep the project moving.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="./docs/buyMeACoffee/d316468ea1d3f6fe0a1df7ada2157656.jpg" alt="WeChat Pay QR code" width="260">
+      <br><sub>WeChat Pay</sub>
+    </td>
+    <td align="center">
+      <img src="./docs/buyMeACoffee/59841d7f27270da3704bbf03e2d9d054.jpg" alt="Alipay QR code" width="260">
+      <br><sub>Alipay</sub>
+    </td>
+  </tr>
+</table>
 
 ## License
 

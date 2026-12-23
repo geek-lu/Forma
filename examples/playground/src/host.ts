@@ -7,6 +7,6 @@
 export {importRemoteModule as importModule} from './remote';
 
 export const entryPolicy = {
-    baseUrl: location.href,
+    baseUrl: new URL('.', document.baseURI).href,
     allowedOrigins: [location.origin],
 };

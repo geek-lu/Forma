@@ -1,5 +1,9 @@
 # Forma
 
+<p align="center">
+  <img src="./docs/forma-badge.svg" alt="Forma 插件运行时" width="360">
+</p>
+
 ### 面向前端系统的运行时组合基础设施
 
 **By range**
@@ -14,11 +18,7 @@ Forma 是一个基于 **Cordis**、**React** 和 **SystemJS** 构建的微前端
 
 ## 在线体验
 
-启用 GitHub Pages 后，演示地址通常是：
-
-```text
-https://<用户名>.github.io/<仓库名>/
-```
+[打开在线演示](https://geek-lu.github.io/Forma/)
 
 本地运行：
 
@@ -137,6 +137,23 @@ pnpm test
 Forma 目前仍处于早期阶段。运行时契约和示例保持小而清晰，稳定版本发布前 API 可能继续演进。
 
 欢迎提交 Issue 和聚焦明确的 Pull Request。修改生命周期或依赖行为时，请同时补充失败测试。
+
+## 支持 Forma
+
+如果 Forma 对你有帮助，欢迎请 range 喝杯咖啡。
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="./docs/buyMeACoffee/d316468ea1d3f6fe0a1df7ada2157656.jpg" alt="微信支付二维码" width="260">
+      <br><sub>微信支付</sub>
+    </td>
+    <td align="center">
+      <img src="./docs/buyMeACoffee/59841d7f27270da3704bbf03e2d9d054.jpg" alt="支付宝二维码" width="260">
+      <br><sub>支付宝</sub>
+    </td>
+  </tr>
+</table>
 
 ## License
 
