@@ -24,6 +24,7 @@ function cdnAssets(): Plugin {
                         emit(absolute);
                         continue;
                     }
+                    if (!entry.name.endsWith('.js')) continue;
                     this.emitFile({
                         type: 'asset',
                         fileName: path.relative(cdnRoot, absolute),

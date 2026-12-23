@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:plugins": "pnpm --dir ../.. --filter './examples/plugins/*/*' run build",
+    "build:packages": "pnpm --dir ../.. --filter @forma/slot --filter @forma/service --filter @forma/loader --filter @forma/runtime --filter @forma/react run build",
+    "build:plugins": "pnpm run build:packages && pnpm --dir ../.. --filter './examples/plugins/*/*' run build",
     "predev": "pnpm run build:plugins",
     "dev": "vite",
     "typecheck": "tsc -p tsconfig.json",
