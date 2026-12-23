@@ -227,7 +227,7 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     const layers = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug-layer]')];
     expect(layers.length).toBeGreaterThan(0);
     expect(layers.every(layer => layer.style.pointerEvents === 'none')).toBe(true);
-    expect(layers.every(layer => layer.style.zIndex === '5')).toBe(true);
+    expect(layers.every(layer => layer.style.zIndex === '40')).toBe(true);
 
     const frames = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug]')];
     expect(frames).toHaveLength(15);

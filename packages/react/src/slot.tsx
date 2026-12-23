@@ -84,7 +84,7 @@ function randomDebugColor() {
     return '#334155';
 }
 
-const DEBUG_LAYER_Z_INDEX = 5;
+const DEBUG_LAYER_Z_INDEX = 40;
 
 const debugColorCache = new Map<string, string>();
 
