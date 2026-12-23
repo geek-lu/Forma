@@ -1,0 +1,145 @@
+# Forma
+
+### 面向前端系统的运行时组合基础设施
+
+**By range**
+
+Forma 是一个基于 **Cordis**、**React** 和 **SystemJS** 构建的微前端插件运行时。
+
+它为宿主应用提供统一的插件发现、加载、激活、替换和卸载能力。插件通过明确的能力与业务服务协作，界面通过命名插槽组合，页面无需整体重新发布即可持续演进。
+
+> 运行时组合页面，让插件拥有清晰的边界。
+
+[English](./README.md)
+
+## 在线体验
+
+启用 GitHub Pages 后，演示地址通常是：
+
+```text
+https://<用户名>.github.io/<仓库名>/
+```
+
+本地运行：
+
+```bash
+pnpm install
+pnpm dev
+```
+
+示例是一个由多个独立插件组成的运营台，包含常驻布局、路由级 Manifest、订单列表、订单详情浮层、共享服务和运行时插件替换。
+
+## Forma 解决什么问题
+
+| 关注点 | Forma 的方式 |
+| --- | --- |
+| 界面组合 | 插件注册到命名 Slot |
+| 生命周期 | Cordis 管理依赖激活和销毁 |
+| 远程加载 | Manifest 描述版本化 SystemJS 入口 |
+| 业务通信 | 消费方依赖 `ctx.business.orderDetail` 这类接口 |
+| 基础能力 | 宿主显式提供 HTTP、Store、Events、Logger 等服务 |
+| 故障恢复 | Loader 处理版本、替换、失败报告和恢复 |
+
+核心规则只有四条：
+
+```text
+界面是插件的贡献。
+业务逻辑是插件的能力。
+基础设施由宿主提供。
+生命周期由插件负责。
+```
+
+## 一个真实插件
+
+服务提供方在自己的插件包中发布业务接口：
+
+```ts
+export const name = 'order-detail';
+export const inject = ['slot', 'http', 'store'];
+
+export function apply(ctx: DetailContext, config: OrderDetailConfig) {
+    const orderDetail = createOrderDetail(ctx, config.apiBaseUrl);
+    ctx.provide('orderDetail', orderDetail);
+    ctx.slot.register('overlays', createOrderDetailDrawer(orderDetail, ctx.store));
+}
+```
+
+消费方声明依赖并调用公开接口：
+
+```ts
+export const inject = ['orderDetail', 'slot'];
+
+export function apply(ctx: Context) {
+    const detail = ctx.business.orderDetail;
+    ctx.slot.register('order-actions', ({orderNumber}) => (
+        <button onClick={() => detail.open(orderNumber)}>详情</button>
+    ));
+}
+```
+
+消费方不需要知道服务由哪个 Fiber 提供。提供方暂时卸载时，Cordis 会暂停依赖插件，服务恢复后再继续激活。
+
+## 架构
+
+```text
+Manifest
+   │
+   ▼
+@forma/runtime ── 组装宿主运行时
+   │
+   ▼
+@forma/loader ── 加载入口并管理插件 Fiber
+   │
+   ├── @forma/slot ── 命名插槽注册表
+   ├── @forma/react ── React 渲染适配器
+   └── @forma/service ── 可选 HTTP、Store、Events、Logger 工具
+```
+
+Forma 不会强制安装所有服务。宿主只选择需要的能力，并将它们注入 Root Context。
+
+## 工作区包
+
+| 包 | 职责 |
+| --- | --- |
+| `@forma/slot` | 管理 Slot 注册项、订阅和清理 |
+| `@forma/react` | 将 Slot 注册项渲染到 React 树 |
+| `@forma/loader` | 校验 Manifest、加载入口、激活 Fiber 并报告失败 |
+| `@forma/runtime` | 组装宿主运行时并应用 Manifest |
+| `@forma/service` | 可选的 HTTP、Store、Events 和 Logger 服务 |
+
+当前项目以 pnpm workspace 形式维护，源码是 API 的唯一事实来源，npm 发布面仍在整理中。
+
+## 构建与测试
+
+```bash
+# 构建插件和 Playground
+pnpm build
+
+# 执行完整测试套件
+pnpm test
+```
+
+测试覆盖 Slot 所有权、React 挂载、依赖激活、Manifest 替换、失败恢复、业务服务契约、HTTP 乱序响应、共享 Store 和插件销毁。
+
+## 部署到 GitHub Pages
+
+仓库已经提供 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。
+
+1. 将仓库推送到 GitHub。
+2. 打开 **Settings → Pages**。
+3. 在 **Build and deployment → Source** 中选择 **GitHub Actions**。
+4. 推送到 `main` 分支，或手动运行 **Deploy playground to GitHub Pages**。
+
+构建会自动处理项目站点路径、用户站点路径、远程插件资产以及刷新子路由所需的 `404.html`。
+
+## 项目状态
+
+Forma 目前仍处于早期阶段。运行时契约和示例保持小而清晰，稳定版本发布前 API 可能继续演进。
+
+欢迎提交 Issue 和聚焦明确的 Pull Request。修改生命周期或依赖行为时，请同时补充失败测试。
+
+## License
+
+MIT
+
+<sub>Built by range.</sub>

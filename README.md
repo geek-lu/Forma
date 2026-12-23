@@ -1,6 +1,10 @@
 # Forma
 
+[中文文档](./README.zh-CN.md)
+
 ### Runtime composition for front-end systems
+
+**By range**
 
 Forma is a small, lifecycle-first micro-frontend foundation built around **Cordis**, **React**, and **SystemJS**.
 
@@ -146,3 +150,5 @@ Issues and focused pull requests are welcome. Please include a failing test when
 ## License
 
 MIT
+
+<sub>Built by range.</sub>
