@@ -32,7 +32,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build playground
-        run: pnpm --filter @forma/playground build
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REPOSITORY" == *.github.io ]]; then
+            export VITE_BASE_PATH="/"
+          else
+            export VITE_BASE_PATH="/${GITHUB_REPOSITORY#*/}/"
+          fi
+          pnpm --filter @forma/playground build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

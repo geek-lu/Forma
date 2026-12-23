@@ -15,7 +15,7 @@ import './styles.css';
 
 globalThis.dev = import.meta.env.DEV;
 
-const basePath = new URL(import.meta.env.BASE_URL, window.location.origin).pathname.replace(/\/$/, '') || '/';
+const basePath = new URL('.', document.baseURI).pathname.replace(/\/$/, '') || '/';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('找不到 #root 容器');

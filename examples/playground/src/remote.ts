@@ -21,7 +21,7 @@ declare const System: {
 
 function resolveEntry(entry: string) {
     if (!entry.startsWith('/')) return entry;
-    return new URL(`${import.meta.env.BASE_URL}${entry.slice(1)}`, window.location.origin).href;
+    return new URL(entry.slice(1), document.baseURI).href;
 }
 
 function shareModule(name: string, module: object) {
