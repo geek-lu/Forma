@@ -24,8 +24,8 @@ Forma 是一个基于 **[Cordis](https://github.com/cordiverse/cordis)**、**Rea
 Forma 把前端页面变成一组可以持续演进的运行时组合。宿主拥有页面外壳，团队交付聚焦的插件，运行时决定哪些部分已经就绪、应该显示、可以替换或需要销毁。
 
 <p align="center">
-  <img src="./docs/image.png" alt="Forma Playground 运营台，展示多个插件的界面贡献" width="600">
-  <img src="./docs/image-light.png" alt="Forma Playground 运营台，展示多个插件的界面贡献" width="600">
+  <img src="./docs/image.png" alt="Forma Playground 运营台，展示多个插件的界面贡献" width="480">
+  <img src="./docs/image-light.png" alt="Forma Playground 运营台，展示多个插件的界面贡献" width="480">
   <br><sub>✨ 一个页面，多个插件团队共同贡献 · 看彩色边框就能认出每块界面的归属</sub>
 </p>
 
