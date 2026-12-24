@@ -8,11 +8,25 @@
 
 **By range**
 
+<p>
+  <img alt="许可证" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white">
+  <img alt="测试" src="https://img.shields.io/badge/tests-139%20passing-16A34A?style=flat-square">
+</p>
+
 Forma 是一个基于 **[Cordis](https://github.com/cordiverse/cordis)**、**React** 和 **SystemJS** 构建的微前端插件运行时。
 
 它为宿主应用提供统一的插件发现、加载、激活、替换和卸载能力。插件通过明确的能力与业务服务协作，界面通过命名插槽组合，页面无需整体重新发布即可持续演进。
 
 > 运行时组合页面，让插件拥有清晰的边界。
+
+Forma 把前端页面变成一组可以持续演进的运行时组合。宿主拥有页面外壳，团队交付聚焦的插件，运行时决定哪些部分已经就绪、应该显示、可以替换或需要销毁。
+
+<p align="center">
+  <img src="./docs/image.png" alt="Forma Playground 运营台，展示多个插件的界面贡献" width="920">
+  <br><sub>✨ 一个页面，多个插件团队共同贡献 · 看彩色边框就能认出每块界面的归属</sub>
+</p>
 
 [English](./README.md)
 
@@ -30,6 +44,17 @@ pnpm dev
 示例是一个由多个独立插件组成的运营台，包含常驻布局、路由级 Manifest、订单列表、订单详情浮层、共享服务和运行时插件替换。
 
 Playground 在开发和生产构建中都会显示 Slot 边框。每条彩色边框都对应一个插件贡献，浮层也包含在内。页面由哪些插件组成，可以直接在界面上看见。
+
+### 一眼能看见什么
+
+| 可见区域 | 它说明了什么 |
+| --- | --- |
+| 常驻宿主外壳 | 插件变化时，宿主仍然保持稳定 |
+| 彩色 Slot 边框 | 界面归属清晰可见，不藏在一棵巨大组件树里 |
+| Runtime activity | Fiber 可以独立就绪、挂载、暂停、替换和销毁 |
+| 共享能力标记 | 插件依赖 `store`、`router`、`orderDetail` 这类明确契约 |
+
+真正有意思的地方在交接。团队把一块区域贡献给命名 Slot，需要协作时发布接口，然后离开页面的其他部分。
 
 ## 当一个页面由多个团队共同维护
 
@@ -59,7 +84,7 @@ Playground 在开发和生产构建中都会显示 Slot 边框。每条彩色边
 | 生命周期 | Cordis 管理依赖激活和销毁 |
 | 远程加载 | Manifest 描述版本化 SystemJS 入口 |
 | 业务通信 | 消费方依赖 `ctx.business.orderDetail` 这类接口 |
-| 基础能力 | 宿主显式提供 HTTP、Store、Events、Logger 等服务 |
+| 基础能力 | 宿主显式提供 HTTP、I18n、Store、Events、Logger 等服务 |
 | 故障恢复 | Loader 处理版本、替换、失败报告和恢复 |
 
 核心规则只有四条：
@@ -101,6 +126,43 @@ export function apply(ctx: Context) {
 
 消费方不需要知道服务由哪个 Fiber 提供。提供方暂时卸载时，Cordis 会暂停依赖插件，服务恢复后再继续激活。
 
+## 基础能力按需启用
+
+宿主决定哪些共享能力存在。国际化也遵循这个规则。宿主可以默认使用英文，插件各自维护自己的命名空间和语言内容。
+
+```ts
+const forma = createForma({
+    importModule,
+    entryPolicy,
+    i18n: {locale: 'en', fallbackLocale: 'en'},
+});
+
+export const inject = ['i18n'];
+
+export function apply(ctx: Context) {
+    ctx.i18n.register('orders', {
+        en: {detail: {title: '订单详情'}},
+    });
+    ctx.i18n.t('orders.detail.title');
+}
+```
+
+## 一分钟理解运行时
+
+```text
+Manifest
+   ↓
+导入版本化入口
+   ↓
+激活 Cordis Fiber
+   ↓
+解析 inject，注册 Slot
+   ↓
+替换、暂停、恢复或销毁
+```
+
+这就是 Forma 的核心形状。页面仍然是 React，插件仍然是小型独立包，运行时为两者提供清晰的生命周期。
+
 ## 架构
 
 ```text
@@ -114,7 +176,7 @@ Manifest
    │
    ├── @forma/slot ── 命名插槽注册表
    ├── @forma/react ── React 渲染适配器
-   └── @forma/service ── 可选 HTTP、Store、Events、Logger 工具
+   └── @forma/service ── 可选 HTTP、I18n、Store、Events、Logger 工具
 ```
 
 Forma 不会强制安装所有服务。宿主只选择需要的能力，并将它们注入 Root Context。
@@ -142,7 +204,7 @@ Forma 固定依赖 `cordis@4.0.0-rc.15`（MIT，[cordiverse/cordis](https://gith
 | `@forma/react` | 将 Slot 注册项渲染到 React 树 |
 | `@forma/loader` | 校验 Manifest、加载入口、激活 Fiber 并报告失败 |
 | `@forma/runtime` | 组装宿主运行时并应用 Manifest |
-| `@forma/service` | 可选的 HTTP、Store、Events 和 Logger 服务 |
+| `@forma/service` | 可选的 HTTP、I18n、Store、Events 和 Logger 服务 |
 
 当前项目以 pnpm workspace 形式维护，源码是 API 的唯一事实来源，npm 发布面仍在整理中。
 

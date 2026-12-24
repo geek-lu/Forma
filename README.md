@@ -20,7 +20,14 @@ It gives a host application one stable runtime for discovering, activating, repl
   <img alt="License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-128%20passing-16A34A?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-139%20passing-16A34A?style=flat-square">
+</p>
+
+Forma turns a front-end page into a living composition. The host owns the frame, teams ship focused plugins, and the runtime decides which pieces are ready, visible, replaceable, or gone.
+
+<p align="center">
+  <img src="./docs/image.png" alt="Forma Playground showing plugin contributions inside the operations console" width="920">
+  <br><sub>✨ One page, many plugin owners · inspect the colored boundaries to see who contributes what</sub>
 </p>
 
 ## Try the demo
@@ -40,6 +47,17 @@ pnpm dev
 Then open the URL printed by Vite. The playground demonstrates a persistent shell, route-level manifests, an order list, a floating order-detail plugin, shared services, and runtime plugin replacement.
 
 The playground keeps Slot boundaries visible in development and production builds. Each colored outline identifies a plugin contribution, including floating overlays. The page structure becomes inspectable as soon as it is composed from plugins.
+
+### What you can see in one screen
+
+| Visible surface | What it proves |
+| --- | --- |
+| Persistent shell | The host stays stable while plugins change around it |
+| Colored Slot outlines | UI ownership is explicit instead of hidden in one component tree |
+| Runtime activity | Fibers can be ready, mounted, paused, replaced, and disposed independently |
+| Shared capability badges | Plugins depend on contracts such as `store`, `router`, and `orderDetail` |
+
+The interesting part is the handoff. A team contributes a rectangle to a named Slot, publishes an interface when other teams need it, and leaves the rest of the page alone.
 
 ## When a page becomes a team boundary
 
@@ -67,7 +85,7 @@ Forma turns those questions into runtime boundaries. Teams publish plugins, the 
 | Lifecycle | Cordis owns dependency activation and disposal |
 | Remote loading | Versioned SystemJS entries are loaded from a manifest |
 | Business communication | Consumers depend on interfaces such as `ctx.business.orderDetail` |
-| Shared capabilities | The host explicitly provides `http`, `store`, `events`, `logger`, and other services |
+| Shared capabilities | The host explicitly provides `http`, `i18n`, `store`, `events`, `logger`, and other services |
 | Recovery | Manifest revisions, replacement, failure reporting, and restoration are handled by the loader |
 
 The core rule is simple.
@@ -109,6 +127,43 @@ export function apply(ctx: Context) {
 
 The consumer does not know which Fiber provides the service. If that provider disappears, Cordis pauses the dependent plugin and resumes it when the capability returns.
 
+## Capabilities stay opt-in
+
+The host decides which shared capabilities exist. Internationalization follows the same rule. A host can enable English by default, while each plugin keeps its own namespace and messages.
+
+```ts
+const forma = createForma({
+    importModule,
+    entryPolicy,
+    i18n: {locale: 'en', fallbackLocale: 'en'},
+});
+
+export const inject = ['i18n'];
+
+export function apply(ctx: Context) {
+    ctx.i18n.register('orders', {
+        en: {detail: {title: 'Order details'}},
+    });
+    ctx.i18n.t('orders.detail.title');
+}
+```
+
+## Runtime in one minute
+
+```text
+manifest
+   ↓
+import a versioned entry
+   ↓
+activate a Cordis Fiber
+   ↓
+resolve inject + register Slots
+   ↓
+replace, pause, recover, or dispose
+```
+
+This is the useful shape of Forma. The page is still React, the plugin is still a small package, and the runtime gives both of them a precise lifecycle.
+
 ## Architecture
 
 ```text
@@ -122,7 +177,7 @@ Manifest
    │
    ├── @forma/slot ── named UI contribution registry
    ├── @forma/react ── React rendering adapter
-   └── @forma/service ── optional HTTP, Store, Events, and Logger utilities
+   └── @forma/service ── optional HTTP, I18n, Store, Events, and Logger utilities
 ```
 
 Forma does not force every application to install every service. The host chooses the capabilities it needs and provides them to the root context.
@@ -150,7 +205,7 @@ Forma pins `cordis@4.0.0-rc.15` (MIT, [cordiverse/cordis](https://github.com/cor
 | `@forma/react` | Render slot registrations and connect them to React |
 | `@forma/loader` | Validate manifests, load entries, activate Fibers, and report failures |
 | `@forma/runtime` | Assemble the host runtime and apply manifests |
-| `@forma/service` | Optional host-installed HTTP, Store, Events, and Logger services |
+| `@forma/service` | Optional host-installed HTTP, I18n, Store, Events, and Logger services |
 
 The packages are currently maintained as a pnpm workspace. The repository is the source of truth for the API while the package publishing surface is being finalized.
 
