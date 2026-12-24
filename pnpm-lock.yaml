@@ -763,6 +763,33 @@ importers:
         specifier: ^6.0.0
         version: 6.0.1(webpack@5.106.2)
 
+  examples/plugins/workspace/theme-switch:
+    devDependencies:
+      '@forma-example/ui':
+        specifier: workspace:*
+        version: link:../../../ui
+      '@forma/slot':
+        specifier: workspace:*
+        version: link:../../../../packages/slot
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      cordis:
+        specifier: 4.0.0-rc.15
+        version: 4.0.0-rc.15
+      esbuild-loader:
+        specifier: ^4.3.0
+        version: 4.5.0(webpack@5.106.2)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      webpack:
+        specifier: 5.106.2
+        version: 5.106.2(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(webpack-cli@6.0.1)
+      webpack-cli:
+        specifier: ^6.0.0
+        version: 6.0.1(webpack@5.106.2)
+
   examples/plugins/workspace/workspace-menu:
     devDependencies:
       '@forma-example/ui':

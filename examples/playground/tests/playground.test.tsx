@@ -26,6 +26,7 @@ import * as workspaceTabs from '../../plugins/workspace/workspace-tabs/src';
 import * as localeSwitch from '../../plugins/workspace/locale-switch/src';
 import * as githubLink from '../../plugins/workspace/github-link/src';
 import * as docs from '../../plugins/workspace/docs/src';
+import * as themeSwitch from '../../plugins/workspace/theme-switch/src';
 import * as quickActions from '../../plugins/orders/quick-actions/src';
 import * as accountMenu from '../../plugins/workspace/account-menu/src';
 import * as taskNotifications from '../../plugins/messages/task-notifications/src';
@@ -60,6 +61,7 @@ const pluginEntries: Record<string, unknown> = {
     '/plugins/workspace-menu/1.0.0/index.js': workspaceMenu,
     '/plugins/workspace-tabs/1.0.0/index.js': workspaceTabs,
     '/plugins/locale-switch/1.0.0/index.js': localeSwitch,
+    '/plugins/theme-switch/1.0.0/index.js': themeSwitch,
     '/plugins/github-link/1.0.0/index.js': githubLink,
     '/plugins/docs/1.0.0/index.js': docs,
     '/plugins/quick-actions/1.0.0/index.js': quickActions,
@@ -168,7 +170,7 @@ it('首页只加载共享插件和首页清单，无需导入订单页面', () =
     expect([...forma.getActiveRecords().keys()].sort()).toEqual([
         'account-menu', 'app', 'docs', 'fulfilment-pulse', 'github-link', 'global-reminders', 'global-search', 'home-kpis',
         'home-page', 'home-recent-orders', 'home-status', 'home-trend', 'locale-switch', 'order-detail',
-        'quick-actions', 'task-notifications', 'workspace-menu', 'workspace-switcher', 'workspace-tabs',
+        'quick-actions', 'task-notifications', 'theme-switch', 'workspace-menu', 'workspace-switcher', 'workspace-tabs',
     ]);
     expect(forma.slot.getSnapshot('root')).toHaveLength(1);
     expect(forma.slot.getSnapshot('sidebar-top')).toHaveLength(1);
@@ -176,7 +178,7 @@ it('首页只加载共享插件和首页清单，无需导入订单页面', () =
     expect(forma.slot.getSnapshot('sidebar-insights')).toHaveLength(1);
     expect(forma.slot.getSnapshot('sidebar-footer')).toHaveLength(1);
     expect(forma.slot.getSnapshot('topbar-tabs')).toHaveLength(1);
-    expect(forma.slot.getSnapshot('topbar-actions')).toHaveLength(5);
+    expect(forma.slot.getSnapshot('topbar-actions')).toHaveLength(6);
     expect(forma.slot.getSnapshot('topbar-account')).toHaveLength(1);
     expect(forma.slot.getSnapshot('page')).toHaveLength(1);
     expect(forma.slot.getSnapshot('home-kpis')).toHaveLength(1);
@@ -238,10 +240,10 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     expect(layers.every(layer => layer.style.zIndex === '40')).toBe(true);
 
     const frames = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug]')];
-    expect(frames).toHaveLength(18);
+    expect(frames).toHaveLength(19);
     const chips = frames.map(frame => frame.querySelector<HTMLElement>('[data-forma-slot-label]')!);
     const shortLabels = chips.map(chip => chip.textContent);
-    expect(shortLabels).toEqual(expect.arrayContaining(['APP', 'HP', 'HK', 'HT', 'HS', 'HRO', 'WS', 'FP', 'GS', 'WM', 'QA', 'WT', 'TN', 'GR', 'AM', 'DOC', 'LS', 'GL']));
+    expect(shortLabels).toEqual(expect.arrayContaining(['APP', 'HP', 'HK', 'HT', 'HS', 'HRO', 'WS', 'FP', 'GS', 'WM', 'QA', 'WT', 'TN', 'GR', 'AM', 'DOC', 'LS', 'GL', 'TS']));
     const fullLabels = chips.map(chip => chip.getAttribute('data-full-label'));
     expect(fullLabels).toContain('app · root');
     expect(fullLabels).toContain('home-page · page');
@@ -256,6 +258,7 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     expect(fullLabels).toContain('docs · sidebar-menu');
     expect(fullLabels).toContain('locale-switch · topbar-actions');
     expect(fullLabels).toContain('github-link · topbar-actions');
+    expect(fullLabels).toContain('theme-switch · topbar-actions');
     expect(fullLabels).toContain('quick-actions · sidebar-footer');
     expect(fullLabels).toContain('workspace-tabs · topbar-tabs');
     expect(fullLabels).toContain('task-notifications · topbar-actions');
@@ -756,6 +759,31 @@ it('没有保存过语言选择时默认英文，并可切换为中文', async (
     expect(document.title).toBe('Forma 运营台');
 });
 
+it('主题插件切换深浅色、同步根元素状态并在重新启动后保持选择', async () => {
+    const root = document.documentElement;
+    expect(root.classList.contains('dark')).toBe(false);
+    expect(root.style.colorScheme).toBe('light');
+    expect(screen.getByRole('button', {name: '切换为深色'})).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', {name: '切换为深色'}));
+    await waitFor(() => expect(root.classList.contains('dark')).toBe(true));
+    expect(root.style.colorScheme).toBe('dark');
+    expect(window.localStorage.getItem('forma.theme')).toBe('dark');
+    expect(screen.getByRole('button', {name: '切换为浅色'})).toBeTruthy();
+
+    await shutdown();
+    await boot('/');
+    expect(root.classList.contains('dark')).toBe(true);
+    expect(root.style.colorScheme).toBe('dark');
+    expect(screen.getByRole('button', {name: '切换为浅色'})).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', {name: '切换为浅色'}));
+    await waitFor(() => expect(root.classList.contains('dark')).toBe(false));
+    expect(root.style.colorScheme).toBe('light');
+    expect(window.localStorage.getItem('forma.theme')).toBe('light');
+    expect(screen.getByRole('button', {name: '切换为深色'})).toBeTruthy();
+});
+
 it('文档目录的全部章节都可直接打开', async () => {
     const chapters = [
         ['introduction', '项目介绍'],
@@ -779,6 +807,7 @@ it('文档目录的全部章节都可直接打开', async () => {
 it('英文模式覆盖首页、订单列表与订单详情的核心界面', async () => {
     fireEvent.click(screen.getByRole('button', {name: '切换为英文'}));
     expect(await screen.findByRole('region', {name: 'Key Metrics'})).toBeTruthy();
+    expect(screen.getByRole('button', {name: 'Switch to dark mode'})).toBeTruthy();
     expect(screen.getByRole('heading', {name: 'Recent orders'})).toBeTruthy();
     expect(screen.getByRole('heading', {name: 'Order status distribution'})).toBeTruthy();
     expect(screen.getByRole('button', {name: 'View Orders'})).toBeTruthy();

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、slot/locale 服务与共享 UI 的 Card/Badge/Tabs/TrendUpIcon/LocaleProvider/useLocale
+ * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、slot/locale 服务、共享 UI 的 Card/Badge/Tabs/TrendUpIcon/LocaleProvider/useLocale 与主题边框色
  * [OUTPUT]: 导出 home-trend 插件协议，向 home-trend 插槽注册经 LocaleProvider 包裹、可切换 7/30/90 天的本地化成交趋势卡片
  * [POS]: 数据看板领域，首页成交趋势卡片插件，使用本地演示趋势数据并保留时间范围切换
  */
@@ -117,7 +117,7 @@ function RevenueChart({trend}: {trend: Trend}) {
                             x2={right}
                             y1={top + (bottom - top) * lineY}
                             y2={top + (bottom - top) * lineY}
-                            stroke="#e4e4e7"
+                            className="stroke-border"
                             strokeDasharray="4 8"
                             vectorEffect="non-scaling-stroke"
                         />

@@ -5,6 +5,11 @@
       "version": "1.0.0",
       "entry": "/plugins/locale-switch/1.0.0/index.js"
     },
+    "theme-switch": {
+      "name": "theme-switch",
+      "version": "1.0.0",
+      "entry": "/plugins/theme-switch/1.0.0/index.js"
+    },
     "order-detail": {
       "name": "order-detail",
       "version": "1.1.0",
