@@ -26,7 +26,8 @@ It gives a host application one stable runtime for discovering, activating, repl
 Forma turns a front-end page into a living composition. The host owns the frame, teams ship focused plugins, and the runtime decides which pieces are ready, visible, replaceable, or gone.
 
 <p align="center">
-  <img src="./docs/image.png" alt="Forma Playground showing plugin contributions inside the operations console" width="920">
+  <img src="./docs/image.png" alt="Forma Playground showing plugin contributions inside the operations console" width="600">
+  <img src="./docs/image-light.png" alt="Forma Playground showing plugin contributions inside the operations console" width="600">
   <br><sub>✨ One page, many plugin owners · inspect the colored boundaries to see who contributes what</sub>
 </p>
 
