@@ -49,13 +49,13 @@ export const DOCS: readonly DocEntry[] = [
     {
         slug: 'quick-start',
         title: {zh: '快速开始', en: 'Quick Start'},
-        description: {zh: '下载仓库、安装依赖并运行运营台示例。', en: 'Download the repository, install dependencies, and run the playground.'},
+        description: {zh: '通过 npm 安装 Forma，并在自己的 React 项目中创建运行时。', en: 'Install Forma from npm and create a runtime in your own React project.'},
         content: {zh: zhQuickStart, en: enQuickStart},
     },
     {
         slug: 'installation',
         title: {zh: '接入你的项目', en: 'Use in Your Project'},
-        description: {zh: '通过 npm 安装（发布后）或 workspace 源码，把 Forma 接入自己的应用。', en: 'Install with npm (once published) or from the workspace, then add Forma to your own app.'},
+        description: {zh: '完整的 npm 依赖集合、可选服务与最小宿主接线。', en: 'The complete npm dependency set, optional services, and the smallest host wiring.'},
         content: {zh: zhInstallation, en: enInstallation},
     },
     {

@@ -2,7 +2,7 @@
 
 Forma 是一个基于 Cordis、React 和 SystemJS 的微前端插件运行时，面向由多个团队或多个发布单元共同维护同一页面的前端系统。它把页面拆成独立插件：插件通过命名 Slot 贡献界面，通过业务服务暴露能力，宿主应用提供基础设施，Manifest 决定当前需要加载哪些插件。
 
-当前仓库处于早期阶段，运行时契约和示例保持小而清晰，API 可能继续演进。所有 `@forma/*` 包目前仍标记为 `"private": true`，尚未发布到 npm；源码与示例是当前 API 的事实来源。
+当前仓库处于早期阶段，运行时契约和示例保持小而清晰，API 可能继续演进。Forma 通过 npm 提供 `@forma/runtime`、`@forma/react`、`@forma/service`、`@forma/slot` 与 `@forma/loader` 等包；宿主项目可以直接安装使用，不需要克隆本仓库。
 
 ## 为什么需要 Forma
 
@@ -43,8 +43,8 @@ Manifest（revision + plugins）
 
 | 文档 | 适合谁读 | 解决的问题 |
 | --- | --- | --- |
-| [快速开始](./quick-start.md) | 第一次接触仓库的人 | 安装依赖、启动 Playground、运行构建和测试 |
-| [在现有项目中安装](./installation.md) | 准备接入 Forma 的宿主开发者 | 依赖集合、当前 workspace 消费方式、最小宿主接线 |
+| [快速开始](./quick-start.md) | 准备使用 Forma 的 React 开发者 | 通过 npm 安装、创建运行时并渲染第一个 Slot |
+| [在现有项目中安装](./installation.md) | 准备接入 Forma 的宿主开发者 | 完整依赖集合、可选服务与最小宿主接线 |
 | [架构与生命周期](./architecture.md) | 需要理解运行时行为的人 | 仓库地图、包职责、服务边界、依赖与释放流程 |
 | [Manifest 与入口加载](./manifests.md) | 维护清单、版本和发布策略的人 | 清单结构、logicalId、revision、entryPolicy 与失败恢复 |
 | [创建插件](./plugins.md) | 开发远程插件的团队 | 包结构、Webpack System 产物、插件协议、Slot 与业务服务 |
@@ -53,6 +53,6 @@ Manifest（revision + plugins）
 
 ## 开始前需要知道
 
-本地运行仓库需要 Node.js 22+ 和 pnpm 12+（仓库在根目录 `package.json` 中固定了 `pnpm@12.30.1`，GitHub Pages 工作流使用 Node 22 与 pnpm 12.30.1）。仓库是 pnpm workspace，安装和脚本命令请使用 pnpm；不要用 `npm install` 代替根目录的 `pnpm install`。
+在已有项目中使用 Forma 需要 Node.js 22+、React 19，以及 npm 10+ 或 pnpm 12+；安装 npm 包后即可创建运行时并接入 React。只有运行官方 Playground 或参与仓库开发时，才需要克隆仓库并使用 pnpm 12+（根目录 `package.json` 固定了 `pnpm@12.30.1`，GitHub Pages 工作流使用 Node 22 与 pnpm 12.30.1）。
 
-如果你只想先看运行效果，从[快速开始](./quick-start.md)进入；如果你要把 Forma 接入自己的项目，请先阅读[在现有项目中安装](./installation.md)中的发布状态说明。
+如果你想把 Forma 接入自己的项目，请从[快速开始](./quick-start.md)或[在现有项目中安装](./installation.md)进入；如果想先看运行效果，可以打开[在线演示](https://geek-lu.github.io/Forma/)。

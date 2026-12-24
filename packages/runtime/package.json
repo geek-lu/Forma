@@ -1,14 +1,46 @@
 {
-  "name": "@forma/runtime",
   "version": "0.1.0",
-  "private": true,
-  "type": "module",
+  "license": "MIT",
+  "author": "range",
+  "homepage": "https://github.com/geek-lu/Forma#readme",
+  "bugs": {
+    "url": "https://github.com/geek-lu/Forma/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
-  "files": ["dist"],
-  "scripts": { "build": "tsc -p tsconfig.json" },
+  "files": [
+    "dist"
+  ],
+  "name": "@forma/runtime",
+  "description": "A lifecycle-first runtime composition foundation for React micro-frontends.",
+  "keywords": [
+    "forma",
+    "micro-frontend",
+    "runtime",
+    "plugin",
+    "react",
+    "cordis"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geek-lu/Forma.git",
+    "directory": "packages/runtime"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm run build"
+  },
   "dependencies": {
     "@forma/loader": "workspace:*",
     "@forma/service": "workspace:*",

@@ -103,7 +103,6 @@ The consumer never imports the provider implementation, and it does not know whi
 
 ## What Forma does not provide
 
-- **Published npm packages.** All workspace packages are currently marked `"private": true` and are not published to npm. See [Installation](./installation.md) for how to consume the workspace today.
 - **A bundler or dev server.** Plugins are built by their own Webpack configurations into System.register bundles; the example host uses Vite.
 - **A router implementation.** `router` is a top-level service name whose contract is implemented by the host. The playground adapter lives in `examples/playground/src/services.ts`.
 - **Its own event bus.** `events` is Cordis's built-in event service. Forma only reserves the name as a top-level service.
@@ -113,8 +112,8 @@ The consumer never imports the provider implementation, and it does not know whi
 
 | Section | What it covers | Best for |
 | --- | --- | --- |
-| [Quick Start](./quick-start.md) | Cloning, installing, running the playground, building, and testing | First-time readers who want to see Forma working |
-| [Installation](./installation.md) | Dependency set, workspace consumption, and the smallest host wiring | Host application developers integrating Forma |
+| [Quick Start](./quick-start.md) | Installing the npm packages and creating a minimal host | Developers using Forma in their own React project |
+| [Installation](./installation.md) | Dependency set, optional services, and the smallest host wiring | Host application developers integrating Forma |
 | [Architecture](./architecture.md) | Repository map, package responsibilities, data flow, service scoping, lifecycle | Anyone integrating, reviewing, or extending the runtime |
 | [Manifests](./manifests.md) | Manifest format, entry policy, revisions, replacement and failure recovery | Host operators and release owners |
 | [Plugins](./plugins.md) | Authoring a plugin package, webpack build, slots, and business services | Teams building and shipping plugins |

@@ -29,11 +29,43 @@ Forma 把前端页面变成一组可以持续演进的运行时组合。宿主�
   <br><sub>✨ 一个页面，多个插件团队共同贡献 · 🎨 看彩色边框就能认出每块界面的归属</sub>
 </p>
 
+## 📦 安装 Forma
+
+在自己的 React 项目里直接使用 npm 包，不需要克隆本仓库。
+
+```bash
+npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+```
+
+需要编写插件并使用 `ctx.slot` 类型扩展时，再安装：
+
+```bash
+npm install @forma/slot
+```
+
+```ts
+import {createForma} from '@forma/runtime';
+
+declare const System: {import(url: string): Promise<unknown>};
+
+const forma = createForma({
+    importModule: entry => System.import(entry),
+    entryPolicy: {
+        baseUrl: new URL('.', document.baseURI).href,
+        allowedOrigins: [location.origin],
+    },
+});
+```
+
+然后在 React 中用 `FormaProvider`、`Manifest` 和 `Slot` 接入。完整宿主接线见[接入指南](https://geek-lu.github.io/Forma/docs/installation)。
+
 [English](./README.md)
 
 ## 🚀 在线体验
 
 👉 [打开在线演示](https://geek-lu.github.io/Forma/)
+
+在自己的项目里使用 Forma 只需要上面的 npm 包；只有想运行这个 Demo 或参与 Forma 开发时，才需要克隆仓库。
 
 💻 本地运行：
 

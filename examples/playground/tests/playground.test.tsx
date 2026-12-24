@@ -688,7 +688,7 @@ it('文档菜单进入 Markdown 阅读页并支持前后篇导航', async () => 
     expect(screen.getAllByRole('button', {name: '复制代码'}).length).toBeGreaterThan(0);
     expect(screen.getByRole('tab', {name: '文档'}).getAttribute('aria-selected')).toBe('true');
 
-    fireEvent.click(screen.getByRole('link', {name: '在现有项目中安装'}));
+    fireEvent.click(screen.getAllByRole('link', {name: '接入你的项目'})[0]!);
     await waitFor(() => expect(window.location.pathname).toBe('/docs/installation'));
     expect(await screen.findByRole('heading', {level: 1, name: '接入你的项目'})).toBeTruthy();
     expect(document.querySelector('.forma-code code.hljs')).toBeTruthy();

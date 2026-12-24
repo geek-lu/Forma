@@ -31,9 +31,40 @@ Forma turns a front-end page into a living composition. The host owns the frame,
   <br><sub>✨ One page, many plugin owners · 🎨 inspect the colored boundaries to see who contributes what</sub>
 </p>
 
+## 📦 Install Forma
+
+Use Forma as npm packages in your own React project — no repository clone required.
+
+```bash
+npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+```
+
+Install `@forma/slot` directly when you author plugins and need the `ctx.slot` type augmentation:
+
+```bash
+npm install @forma/slot
+```
+
+```ts
+import {createForma} from '@forma/runtime';
+
+declare const System: {import(url: string): Promise<unknown>};
+
+const forma = createForma({
+    importModule: entry => System.import(entry),
+    entryPolicy: {
+        baseUrl: new URL('.', document.baseURI).href,
+        allowedOrigins: [location.origin],
+    },
+});
+```
+
+Then wrap your React tree with `FormaProvider`, apply a `Manifest`, and render contributions through `Slot`. The [installation guide](https://geek-lu.github.io/Forma/docs/installation) covers the complete host wiring.
+
 ## 🚀 Try the demo
 
 The demo is a realistic operations console assembled from independently built plugins.
+The npm packages above are all you need to use Forma in your own project; clone the repository only when you want to run this demo or contribute to Forma.
 
 - 🌐 [Open the live demo](https://geek-lu.github.io/Forma/)
 - 🧩 [Explore the plugin examples](./examples/plugins)
