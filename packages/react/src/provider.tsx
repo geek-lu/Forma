@@ -5,8 +5,8 @@
  */
 
 import {createContext, useContext, useMemo, type ReactNode} from 'react';
-import type {Loader, Manifest} from '@forma/loader';
-import type {ISlotService} from '@forma/slot';
+import type {Loader, Manifest} from '@forma-mf/loader';
+import type {ISlotService} from '@forma-mf/slot';
 
 type SlotReader = Pick<ISlotService, 'getSnapshot' | 'subscribe'>;
 type Host = Pick<Loader, 'applyManifest'> & {slot: SlotReader};

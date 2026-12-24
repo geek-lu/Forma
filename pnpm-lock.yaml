@@ -197,16 +197,16 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../ui
-      '@forma/react':
+      '@forma-mf/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@forma/runtime':
+      '@forma-mf/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
-      '@forma/service':
+      '@forma-mf/service':
         specifier: workspace:*
         version: link:../../packages/service
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../packages/slot
       cordis:
@@ -261,7 +261,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -288,10 +288,10 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/react':
+      '@forma-mf/react':
         specifier: workspace:*
         version: link:../../../../packages/react
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -318,7 +318,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -345,7 +345,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -372,7 +372,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -399,7 +399,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -426,7 +426,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -453,7 +453,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -480,7 +480,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -507,7 +507,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -534,10 +534,10 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/react':
+      '@forma-mf/react':
         specifier: workspace:*
         version: link:../../../../packages/react
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -564,7 +564,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -591,10 +591,10 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/react':
+      '@forma-mf/react':
         specifier: workspace:*
         version: link:../../../../packages/react
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -621,10 +621,10 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/react':
+      '@forma-mf/react':
         specifier: workspace:*
         version: link:../../../../packages/react
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -651,7 +651,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -687,7 +687,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -714,7 +714,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -741,7 +741,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -768,7 +768,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -795,7 +795,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -822,7 +822,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -849,7 +849,7 @@ importers:
       '@forma-example/ui':
         specifier: workspace:*
         version: link:../../../ui
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../../../../packages/slot
       '@types/react':
@@ -925,10 +925,10 @@ importers:
 
   packages/react:
     dependencies:
-      '@forma/loader':
+      '@forma-mf/loader':
         specifier: workspace:*
         version: link:../loader
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../slot
       react:
@@ -956,13 +956,13 @@ importers:
 
   packages/runtime:
     dependencies:
-      '@forma/loader':
+      '@forma-mf/loader':
         specifier: workspace:*
         version: link:../loader
-      '@forma/service':
+      '@forma-mf/service':
         specifier: workspace:*
         version: link:../service
-      '@forma/slot':
+      '@forma-mf/slot':
         specifier: workspace:*
         version: link:../slot
       cordis:

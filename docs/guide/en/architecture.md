@@ -22,7 +22,7 @@ docs/                     README assets and this guide
 
 ## Package responsibilities
 
-### @forma/runtime
+### @forma-mf/runtime
 
 `packages/runtime/src/Forma.ts` implements the `Forma` class, and `src/index.ts` exports `createForma`:
 
@@ -32,7 +32,7 @@ docs/                     README assets and this guide
 - registers disposal of the root Fiber and the Loader on an `AsyncDisposableStack` used by `dispose()`;
 - exposes `applyManifest`, `getActiveRecords`, `getFailures`, `getBusinessServices`, and `dispose`.
 
-### @forma/loader
+### @forma-mf/loader
 
 - `manifest.ts`: pure validation and planning. Validates a manifest object or JSON string, normalizes entries into URLs, enforces `entryPolicy`, and computes install/keep/replace/dispose actions from the current records.
 - `plugin.ts`: `loadPlugin` and `validatePlugin` check that a module exports `name` (non-empty string), `inject` (string array), and `apply` (function).
@@ -40,18 +40,18 @@ docs/                     README assets and this guide
 - `plugin-runtime.ts`: imports entries, validates plugin exports, mounts and disposes Fibers, tracks active records and business services, verifies activation, and restores old targets when a replacement fails.
 - `loader.ts`: serializes `applyManifest` calls through a promise queue, binds revisions to manifest content, and returns `ManifestResult`.
 
-### @forma/slot
+### @forma-mf/slot
 
 `slot-registry.ts` is a dependency-free registry: each registration has an `id`, `value`, `order`, and `sequence`; snapshots are immutable arrays sorted by descending `order` and then by registration sequence. `slot-service.ts` wraps the registry in a Cordis `Service` named `slot` and binds `register` to the calling plugin's Fiber through `this.ctx.effect(...)`, so registrations disappear when the Fiber is disposed.
 
-### @forma/react
+### @forma-mf/react
 
 - `provider.tsx`: `FormaProvider` supplies `Slot` with a reader (`getSnapshot`, `subscribe`) and `Manifest` with the host's `applyManifest`.
 - `manifest.tsx`: `Manifest` loads or accepts a manifest, merges it with the parent manifest scope, tracks revisions per host, applies it, and renders `fallback` or `errorFallback` states.
 - `slot.tsx`: `Slot` subscribes to a named slot with `useSyncExternalStore` and renders each registration as a React component inside an `ErrorBoundary`. When `globalThis.dev === true`, it also renders a fixed-position debug overlay that outlines each contribution and labels it by component `displayName`, without intercepting pointer events.
 - `ErrorBoundary.tsx`: internal per-registration error boundary (not exported).
 
-### @forma/service
+### @forma-mf/service
 
 An opt-in toolbox, never installed automatically by the runtime: `createHttp` (`http.ts`), `createStore` (`store.ts`), `createLogger` and `installLogger` (`logger.ts`), and `installServices` (`install.ts`). See [Services](./services.md).
 

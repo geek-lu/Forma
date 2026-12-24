@@ -1,10 +1,10 @@
 /**
- * [INPUT]: 依赖 @forma/service、宿主订单 Store、React Router 实例和 Root Context
+ * [INPUT]: 依赖 @forma-mf/service、宿主订单 Store、React Router 实例和 Root Context
  * [OUTPUT]: 注入共享服务，将去除部署 basename 的 React Router 应用内路径、导航与订阅能力暴露给插件
  * [POS]: 宿主服务装配层，隔离 Pages 部署前缀与插件路由契约，路由实例的生命周期由 main.tsx 管理
  */
 
-import {createHttp, installLogger, installServices} from '@forma/service';
+import {createHttp, installLogger, installServices} from '@forma-mf/service';
 import type {Context} from 'cordis';
 import type {createBrowserRouter} from 'react-router';
 import {createPlaygroundStore} from './data/orders';

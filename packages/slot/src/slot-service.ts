@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 Cordis Service、调用方的 ctx.effect、插槽配置和 createSlotRegistry
  * [OUTPUT]: 导出 SlotService、ISlotService，并扩展 Cordis Context.slot
- * [POS]: @forma/slot 的生命周期接入层，把注册清理绑定到调用插件的 Fiber
+ * [POS]: @forma-mf/slot 的生命周期接入层，把注册清理绑定到调用插件的 Fiber
  */
 
 import {Service, type Context} from 'cordis';

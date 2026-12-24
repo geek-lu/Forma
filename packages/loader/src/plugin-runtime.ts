@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 Cordis 根 Context、宿主导入函数、插件校验与清单动作
  * [OUTPUT]: 执行插件装卸、等待 Cordis 激活、报告未就绪依赖并按旧配置恢复失败的替换
- * [POS]: @forma/loader 的实例层，管理 Fiber 和运行记录，依赖关系由 Cordis 维护
+ * [POS]: @forma-mf/loader 的实例层，管理 Fiber 和运行记录，依赖关系由 Cordis 维护
  */
 
 import type {Context} from 'cordis';

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖外部清单、入口来源策略、PluginTarget 类型与 Loader 当前运行记录
  * [OUTPUT]: 提供清单与入口校验，以及 install、keep、replace、dispose 计划
- * [POS]: @forma/loader 的纯状态转换模块，不导入插件或操作 Fiber
+ * [POS]: @forma-mf/loader 的纯状态转换模块，不导入插件或操作 Fiber
  */
 
 import type {EntryPolicy, JsonValue, Manifest, ManifestAction, PluginTarget, RuntimeState} from './types.js';

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖宿主模块导出值与 Plugin 协议
  * [OUTPUT]: 提供远程插件导入和 name、inject、apply 校验
- * [POS]: @forma/loader 的插件协议守门层
+ * [POS]: @forma-mf/loader 的插件协议守门层
  */
 
 import type {Plugin} from './types.js';

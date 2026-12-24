@@ -20,7 +20,7 @@ Forma 插件是一个独立构建的模块，最终以 `System.register` 格式�
   },
   "devDependencies": {
     "@forma-example/ui": "workspace:*",
-    "@forma/slot": "workspace:*",
+    "@forma-mf/slot": "workspace:*",
     "@types/react": "^19.3.4",
     "cordis": "4.0.0-rc.15",
     "esbuild-loader": "^4.3.0",
@@ -86,7 +86,7 @@ module.exports = {
 
 这份配置的产物写入 `examples/cdn/plugins/order-panel/1.0.0/index.js`。`output.library.type` 与 `externalsType` 都设为 `system`，所以模块使用 System.register 包装，并且不会打包 `react`、`react/jsx-runtime` 和 `@forma-example/ui`。
 
-如果插件在运行时导入 `@forma/react`（例如自己渲染 `<Slot>`），要把 `@forma/react` 也加入 `externals`，并在宿主侧共享同名模块；真实例子见 `examples/plugins/orders/order-list/webpack.config.cjs` 与 `examples/playground/src/remote.ts`。仅用 `import type` 引入的类型模块（例如 `@forma/slot`、`cordis`）会被 TypeScript 擦除，不需要加入 externals。
+如果插件在运行时导入 `@forma-mf/react`（例如自己渲染 `<Slot>`），要把 `@forma-mf/react` 也加入 `externals`，并在宿主侧共享同名模块；真实例子见 `examples/plugins/orders/order-list/webpack.config.cjs` 与 `examples/playground/src/remote.ts`。仅用 `import type` 引入的类型模块（例如 `@forma-mf/slot`、`cordis`）会被 TypeScript 擦除，不需要加入 externals。
 
 ## 插件协议：name、inject 与 apply
 
@@ -104,7 +104,7 @@ Loader 的 `validatePlugin` 要求远程模块导出：
 
 ```tsx
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {Button} from '@forma-example/ui';
 
 export type OrderPanelConfig = {
@@ -157,7 +157,7 @@ export function apply(ctx: Context, config: OrderPanelConfig = {}) {
 }
 ```
 
-`import type {} from '@forma/slot'` 引入的是 `declare module 'cordis'` 对 `ctx.slot` 的类型扩展，不会产生运行时导入。`declare module 'cordis'` 中的 `BusinessServices` 把 `orderPanel` 加入 `ctx.business` 的类型；`ctx.provide('orderPanel', service)` 在运行时实际注册为 `business:orderPanel`，并在 Fiber 释放时自动从 `ctx.business` 移除。
+`import type {} from '@forma-mf/slot'` 引入的是 `declare module 'cordis'` 对 `ctx.slot` 的类型扩展，不会产生运行时导入。`declare module 'cordis'` 中的 `BusinessServices` 把 `orderPanel` 加入 `ctx.business` 的类型；`ctx.provide('orderPanel', service)` 在运行时实际注册为 `business:orderPanel`，并在 Fiber 释放时自动从 `ctx.business` 移除。
 
 `ctx.slot.register(slotName, value, options?)` 的 `value` 通常是 React 组件，也可以由宿主自定义渲染；`options` 支持 `{order?: number}`，`order` 越大越靠前，相同 `order` 按注册顺序排列。注册通过 `ctx.effect` 绑定到当前 Fiber，插件卸载时自动移除，不需要手动注销。`root` Slot 由 `createForma` 设为独占，只能存在一个注册项；其他 Slot 可以接受多个插件贡献。
 
@@ -167,7 +167,7 @@ export function apply(ctx: Context, config: OrderPanelConfig = {}) {
 
 ```tsx
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import type {} from '../../order-panel/src';
 import {Button} from '@forma-example/ui';
 
@@ -219,7 +219,7 @@ examples/cdn/plugins/order-panel/1.0.0/index.js
 }
 ```
 
-Manifest 的 `name` 与插件导出的 `name` 一致；`version` 与 Webpack 输出目录一致；`entry` 位于站点基路径下的 `/plugins/...`。宿主必须共享插件 externals 中列出的模块：Playground 在 `examples/playground/src/remote.ts` 中注册 `react`、`react/jsx-runtime`、`react/jsx-dev-runtime`、`@forma/react` 和 `@forma-example/ui`；开发时 Vite 把 `/plugins/*` 指向 `examples/cdn`，生产构建会把 `examples/cdn/plugins` 下的所有 `.js` 嵌入 `dist/plugins`。
+Manifest 的 `name` 与插件导出的 `name` 一致；`version` 与 Webpack 输出目录一致；`entry` 位于站点基路径下的 `/plugins/...`。宿主必须共享插件 externals 中列出的模块：Playground 在 `examples/playground/src/remote.ts` 中注册 `react`、`react/jsx-runtime`、`react/jsx-dev-runtime`、`@forma-mf/react` 和 `@forma-example/ui`；开发时 Vite 把 `/plugins/*` 指向 `examples/cdn`，生产构建会把 `examples/cdn/plugins` 下的所有 `.js` 嵌入 `dist/plugins`。
 
 ## 常见问题
 
@@ -227,4 +227,4 @@ Manifest 的 `name` 与插件导出的 `name` 一致；`version` 与 Webpack 输
 - **Loader 报告 `dependency` 失败。** 检查 `inject` 里的顶层服务是否已由宿主安装，业务服务提供方是否在同一份清单中；自定义顶层服务名是否传入了 `createForma` 的 `topLevelServices`。
 - **抛出“插件不能提供顶层服务”。** 顶层服务只能由宿主提供；插件应使用其他名字发布业务服务，实际会进入 `business:*` 命名空间。
 - **抛出“root 不可重复”。** `root` 是独占 Slot；只让一个插件注册它，替换布局时通过 Manifest 的 logicalId 触发 `replace`。
-- **运行时出现重复 React 或 `@forma/react` 未定义。** 插件把 React、JSX 运行时或共享 UI 标为 external 时，宿主必须在 SystemJS 中共享同名模块；如果只是类型导入，不要加入 externals。
+- **运行时出现重复 React 或 `@forma-mf/react` 未定义。** 插件把 React、JSX 运行时或共享 UI 标为 external 时，宿主必须在 SystemJS 中共享同名模块；如果只是类型导入，不要加入 externals。

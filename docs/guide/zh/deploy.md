@@ -13,7 +13,7 @@ pnpm build
 ```
 
 - `pnpm test` 执行 `pnpm exec vitest run`，覆盖 Slot 所有权、React 挂载、依赖激活、Manifest 替换、失败恢复、业务服务、HTTP、Store 和插件释放。
-- `pnpm build` 调用 `pnpm --filter @forma/playground build`。Playground 的 `prebuild` 会先运行 `build:packages` 和全部示例插件构建，再运行 `pnpm run typecheck && vite build`。
+- `pnpm build` 调用 `pnpm --filter @forma-mf/playground build`。Playground 的 `prebuild` 会先运行 `build:packages` 和全部示例插件构建，再运行 `pnpm run typecheck && vite build`。
 - 产物位于 `examples/playground/dist`。
 
 下面按顺序展示只构建运行时包、只构建一个插件、启动开发服务器和预览生产构建：
@@ -22,7 +22,7 @@ pnpm build
 pnpm --dir examples/playground run build:packages
 pnpm --filter @forma-example/order-detail build
 pnpm dev
-pnpm --filter @forma/playground preview
+pnpm --filter @forma-mf/playground preview
 ```
 
 预览子路径构建时，用与构建时相同的 `VITE_BASE_PATH` 启动 `preview`，否则页面资源会按错误的基路径请求。
@@ -67,7 +67,7 @@ examples/playground/dist/
 工作流做四件事：
 
 1. 检出代码，按 `pnpm/action-setup@v4` 安装 pnpm 12.30.1，按 `actions/setup-node@v4` 安装 Node 22，并执行 `pnpm install --frozen-lockfile`。
-2. 根据仓库类型设置 `VITE_BASE_PATH`：仓库名以 `.github.io` 结尾时设为 `/`，否则设为 `/<仓库名>/`；然后执行 `pnpm --filter @forma/playground build`。
+2. 根据仓库类型设置 `VITE_BASE_PATH`：仓库名以 `.github.io` 结尾时设为 `/`，否则设为 `/<仓库名>/`；然后执行 `pnpm --filter @forma-mf/playground build`。
 3. 用 `actions/upload-pages-artifact@v3` 上传 `examples/playground/dist`。
 4. 用 `actions/deploy-pages@v4` 发布到 `github-pages` 环境。
 
@@ -85,7 +85,7 @@ examples/playground/dist/
 
 - 用户站点仓库（例如 `username.github.io`）部署在 `/`。
 - 普通项目仓库（例如 `geek-lu/Forma`）部署在 `/Forma/`。
-- 你可以在本地或 CI 中用 `VITE_BASE_PATH` 显式覆盖，例如 `VITE_BASE_PATH=/Forma/ pnpm --filter @forma/playground build`。按工作流和 `<base>` 的用法，保留结尾的 `/` 更稳妥。
+- 你可以在本地或 CI 中用 `VITE_BASE_PATH` 显式覆盖，例如 `VITE_BASE_PATH=/Forma/ pnpm --filter @forma-mf/playground build`。按工作流和 `<base>` 的用法，保留结尾的 `/` 更稳妥。
 
 运行时宿主也围绕 `document.baseURI` 工作：
 
@@ -114,8 +114,8 @@ find examples/playground/dist/plugins -name index.js | sort
 2. 在本地按部署基路径预览。例如项目站点：
 
 ```bash
-VITE_BASE_PATH=/Forma/ pnpm --filter @forma/playground build
-VITE_BASE_PATH=/Forma/ pnpm --filter @forma/playground preview
+VITE_BASE_PATH=/Forma/ pnpm --filter @forma-mf/playground build
+VITE_BASE_PATH=/Forma/ pnpm --filter @forma-mf/playground preview
 ```
 
 3. 打开页面，进入订单页并刷新，确认：

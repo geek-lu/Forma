@@ -1,16 +1,16 @@
 /**
  * [INPUT]: 依赖 Cordis、SlotService、Loader、I18n 工厂、宿主导入函数与入口来源策略
  * [OUTPUT]: 组装 root、slot、i18n、Loader，并暴露清单应用、失败与 active record 查询
- * [POS]: @forma/runtime 的装配层，不解释插件协议或 UI
+ * [POS]: @forma-mf/runtime 的装配层，不解释插件协议或 UI
  */
 
-import {createLoader, DEFAULT_TOP_LEVEL_SERVICES} from '@forma/loader';
-import {createI18n} from '@forma/service';
-import {SlotService} from '@forma/slot';
+import {createLoader, DEFAULT_TOP_LEVEL_SERVICES} from '@forma-mf/loader';
+import {createI18n} from '@forma-mf/service';
+import {SlotService} from '@forma-mf/slot';
 import {Context} from 'cordis';
 
-import type {Loader} from '@forma/loader';
-import type {ActiveRecord, ManifestFailure, ManifestResult} from '@forma/loader';
+import type {Loader} from '@forma-mf/loader';
+import type {ActiveRecord, ManifestFailure, ManifestResult} from '@forma-mf/loader';
 import type {Forma as IForma, FormaOptions} from './types.js';
 
 export class Forma implements IForma {

@@ -4,7 +4,7 @@
  * [POS]: playground 的插件生命周期测试，不挂载 React 组件
  */
 
-import {SlotService} from '@forma/slot';
+import {SlotService} from '@forma-mf/slot';
 import {Context} from 'cordis';
 import {describe, it, expect} from 'vitest';
 import * as app from '../../plugins/workspace/app/src';

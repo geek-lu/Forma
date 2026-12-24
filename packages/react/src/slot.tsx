@@ -14,7 +14,7 @@ import {
 } from 'react';
 import type {ComponentType} from 'react';
 import {createPortal} from 'react-dom';
-import type {SlotRegistration} from '@forma/slot';
+import type {SlotRegistration} from '@forma-mf/slot';
 import {useSlotService} from './provider.js';
 import {ErrorBoundary} from './ErrorBoundary.js';
 

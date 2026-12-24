@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 接收插槽名称、值、排序权重、独占插槽配置和变化监听器
  * [OUTPUT]: 提供 createSlotRegistry、ISlotRegistry、SlotRegistration 与清理类型
- * [POS]: @forma/slot 的纯数据层，不依赖 Cordis 或 React
+ * [POS]: @forma-mf/slot 的纯数据层，不依赖 Cordis 或 React
  */
 
 export type SlotRegistration<T = unknown> = Readonly<{

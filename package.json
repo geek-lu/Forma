@@ -5,8 +5,8 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "dev": "pnpm --filter @forma/playground dev",
-    "build": "pnpm --filter @forma/playground build",
+    "dev": "pnpm --filter @forma-mf/playground dev",
+    "build": "pnpm --filter @forma-mf/playground build",
     "test": "pnpm exec vitest run",
     "build:packages": "pnpm --filter './packages/*' run build",
     "publish:packages": "pnpm -r --filter './packages/*' publish --access public"

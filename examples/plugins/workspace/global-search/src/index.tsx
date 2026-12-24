@@ -7,7 +7,7 @@
 import {useCallback, useEffect, useState, useSyncExternalStore} from 'react';
 import type {KeyboardEvent as ReactKeyboardEvent, ReactNode} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import type {} from '../../../orders/order-detail/src';
 import {
     ArrowRightIcon,

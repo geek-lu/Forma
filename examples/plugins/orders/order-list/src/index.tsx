@@ -1,13 +1,13 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、宿主注入的 store/slot/business.orderDetail/business.locale、共享 shadcn 组件与 LocaleProvider/useLocale、order-detail 公开类型与 @forma/react Slot
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、宿主注入的 store/slot/business.orderDetail/business.locale、共享 shadcn 组件与 LocaleProvider/useLocale、order-detail 公开类型与 @forma-mf/react Slot
  * [OUTPUT]: 通过 inject 获取 store、slot、详情服务与语言服务，订阅共享订单和当前详情状态，并渲染由 LocaleProvider 包裹的订单表
  * [POS]: 订单领域，订单列表插件入口，面向 business.orderDetail 接口并把详情操作委托给 order-actions 插槽
  */
 
 import {useCallback, useEffect, useMemo, useState, useSyncExternalStore} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
-import {Slot} from '@forma/react';
+import type {} from '@forma-mf/slot';
+import {Slot} from '@forma-mf/react';
 import {
     Badge,
     Button,

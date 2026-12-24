@@ -4,11 +4,11 @@ Forma 区分两类协作能力：宿主提供的**顶层服务**和插件提供�
 
 ## 通过 installServices 显式安装顶层服务
 
-`@forma/service` 的 `installServices(root, bindings)` 接收 Root Context 和服务绑定对象，对每个绑定调用 `root.provide(name, value)`，并返回一个异步释放函数。释放函数是幂等的，按绑定的逆序释放服务。
+`@forma-mf/service` 的 `installServices(root, bindings)` 接收 Root Context 和服务绑定对象，对每个绑定调用 `root.provide(name, value)`，并返回一个异步释放函数。释放函数是幂等的，按绑定的逆序释放服务。
 
 ```ts
-import {createForma} from '@forma/runtime';
-import {createHttp, createStore, installLogger, installServices} from '@forma/service';
+import {createForma} from '@forma-mf/runtime';
+import {createHttp, createStore, installLogger, installServices} from '@forma-mf/service';
 
 const forma = createForma({importModule, entryPolicy});
 
@@ -37,7 +37,7 @@ const forma = createForma({
 `createHttp(options?)` 返回实现了 `request`、`get`、`post` 的服务。可选配置包括 `baseUrl`、`fetch`、`transport`、`requestInterceptors` 和 `responseInterceptors`。
 
 ```ts
-import {createHttp} from '@forma/service';
+import {createHttp} from '@forma-mf/service';
 
 const http = createHttp({
   baseUrl: 'https://api.example.com/',
@@ -79,7 +79,7 @@ const orders = await http.get<Order[]>('/orders');
 | `listenerCount()` | 统计当前前缀下注册的监听器数量 |
 
 ```ts
-import {createStore} from '@forma/service';
+import {createStore} from '@forma-mf/service';
 
 const store = createStore();
 const orders = store.namespace('orders');
@@ -102,7 +102,7 @@ stop();
 `installLogger(root, options?)` 给 Cordis 的 Root Logger 添加一个 exporter，决定日志如何输出。它不是“创建 logger 服务”：Cordis 已经内建 `ctx.logger`。返回值是一个无参释放函数。
 
 ```ts
-import {createLogger, installLogger} from '@forma/service';
+import {createLogger, installLogger} from '@forma-mf/service';
 
 const disposeLogger = installLogger(forma.root, {
   scope: 'host',
@@ -119,7 +119,7 @@ log.info('loaded', {count: 3});
 
 ## Router 服务契约
 
-`router` **不是** `@forma/service` 导出的实现，而是宿主提供的契约。Playground 在 `examples/playground/src/services.ts` 中用 `routerService(router, basename)` 把 React Router 适配成下面这个对象，再通过 `installServices` 以 `router` 名字安装：
+`router` **不是** `@forma-mf/service` 导出的实现，而是宿主提供的契约。Playground 在 `examples/playground/src/services.ts` 中用 `routerService(router, basename)` 把 React Router 适配成下面这个对象，再通过 `installServices` 以 `router` 名字安装：
 
 ```ts
 type RouterService = {
@@ -144,7 +144,7 @@ type RouterService = {
 ```tsx
 import {useSyncExternalStore} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 
 type RouterLike = {
   getPath(): string;
@@ -175,7 +175,7 @@ export function apply(ctx: Context & {router: RouterLike}) {
 
 ## Events 事件总线
 
-`@forma/service` 没有导出事件总线工厂；事件总线是 Cordis 内建的 `ctx.events`（`EventsService`）。Playground 在 `installServices` 中显式写入 `events: forma.root.events`，而默认顶层服务列表也包含 `events`，因此插件可以声明 `inject: ['events']`。
+`@forma-mf/service` 没有导出事件总线工厂；事件总线是 Cordis 内建的 `ctx.events`（`EventsService`）。Playground 在 `installServices` 中显式写入 `events: forma.root.events`，而默认顶层服务列表也包含 `events`，因此插件可以声明 `inject: ['events']`。
 
 事件类型通过扩展 Cordis 的 `Events` 接口声明。监听器优先用 `ctx.on` / `ctx.once` 注册：它们挂在当前插件 Fiber 上，卸载时自动移除。
 

@@ -1,10 +1,10 @@
 /**
- * [INPUT]: 依赖订单领域 order-detail 公开的 Order 类型和 @forma/service 的 Store
+ * [INPUT]: 依赖订单领域 order-detail 公开的 Order 类型和 @forma-mf/service 的 Store
  * [OUTPUT]: 为每个宿主创建持有独立演示订单快照的 Store
  * [POS]: 运营台演示数据入口，供服务装配和订单集成测试共用
  */
 
-import {createStore} from '@forma/service';
+import {createStore} from '@forma-mf/service';
 import type {Order} from '../../../plugins/orders/order-detail/src';
 
 const seedOrders: Order[] = [

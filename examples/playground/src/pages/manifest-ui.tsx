@@ -1,11 +1,11 @@
 /**
- * [INPUT]: 依赖 @forma/react 的 ManifestErrorProps、共享界面组件与 useLocale
+ * [INPUT]: 依赖 @forma-mf/react 的 ManifestErrorProps、共享界面组件与 useLocale
  * [OUTPUT]: 提供 PageLoading、manifestUI 和按站点语言显示文案的 ManifestAlert
- * [POS]: 运营台清单反馈视图，渲染时位于 app 插件的 LocaleProvider 内，插件装配由 @forma/react 的 Manifest 负责
+ * [POS]: 运营台清单反馈视图，渲染时位于 app 插件的 LocaleProvider 内，插件装配由 @forma-mf/react 的 Manifest 负责
  */
 
 import {useEffect} from 'react';
-import type {ManifestErrorProps} from '@forma/react';
+import type {ManifestErrorProps} from '@forma-mf/react';
 import {Alert, AlertDescription, AlertTitle, Button, useLocale} from '@forma-example/ui';
 
 export function PageLoading() {

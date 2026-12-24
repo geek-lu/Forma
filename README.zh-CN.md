@@ -34,17 +34,17 @@ Forma 把前端页面变成一组可以持续演进的运行时组合。宿主�
 在自己的 React 项目里直接使用 npm 包，不需要克隆本仓库。
 
 ```bash
-npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+npm install @forma-mf/runtime @forma-mf/react @forma-mf/service cordis@4.0.0-rc.15 react react-dom
 ```
 
 需要编写插件并使用 `ctx.slot` 类型扩展时，再安装：
 
 ```bash
-npm install @forma/slot
+npm install @forma-mf/slot
 ```
 
 ```ts
-import {createForma} from '@forma/runtime';
+import {createForma} from '@forma-mf/runtime';
 
 declare const System: {import(url: string): Promise<unknown>};
 
@@ -202,14 +202,14 @@ Manifest
 Manifest
    │
    ▼
-@forma/runtime ── 组装宿主运行时
+@forma-mf/runtime ── 组装宿主运行时
    │
    ▼
-@forma/loader ── 加载入口并管理插件 Fiber
+@forma-mf/loader ── 加载入口并管理插件 Fiber
    │
-   ├── @forma/slot ── 命名插槽注册表
-   ├── @forma/react ── React 渲染适配器
-   └── @forma/service ── 可选 HTTP、I18n、Store、Events、Logger 工具
+   ├── @forma-mf/slot ── 命名插槽注册表
+   ├── @forma-mf/react ── React 渲染适配器
+   └── @forma-mf/service ── 可选 HTTP、I18n、Store、Events、Logger 工具
 ```
 
 Forma 不会强制安装所有服务。宿主只选择需要的能力，并将它们注入 Root Context。
@@ -222,10 +222,10 @@ Forma 使用 [Cordis](https://github.com/cordiverse/cordis) 作为插件内核�
 
 | Forma 包 | 用到的 Cordis API | 源码 |
 | --- | --- | --- |
-| `@forma/runtime` | `new Context()`、`root.fiber.dispose()`、`declare module 'cordis'`（`Context.business`） | [`Forma.ts`](./packages/runtime/src/Forma.ts)、[`types.ts`](./packages/runtime/src/types.ts) |
-| `@forma/loader` | `root.use(plugin, config)`、`await fiber`、`fiber.isReady`、`fiber.inertia`、`fiber.dispose()`、`root.get()`、`ctx.provide()`、`ctx.effect()` | [`plugin-runtime.ts`](./packages/loader/src/plugin-runtime.ts)、[`business.ts`](./packages/loader/src/business.ts) |
-| `@forma/slot` | `extends Service`、`super(ctx, name)`、`ctx.effect()`、`declare module 'cordis'`（`Context.slot`） | [`slot-service.ts`](./packages/slot/src/slot-service.ts) |
-| `@forma/service` | `root.provide()`、`root.logger.exporter()`、`CordisLogger.format()` | [`install.ts`](./packages/service/src/install.ts)、[`logger.ts`](./packages/service/src/logger.ts) |
+| `@forma-mf/runtime` | `new Context()`、`root.fiber.dispose()`、`declare module 'cordis'`（`Context.business`） | [`Forma.ts`](./packages/runtime/src/Forma.ts)、[`types.ts`](./packages/runtime/src/types.ts) |
+| `@forma-mf/loader` | `root.use(plugin, config)`、`await fiber`、`fiber.isReady`、`fiber.inertia`、`fiber.dispose()`、`root.get()`、`ctx.provide()`、`ctx.effect()` | [`plugin-runtime.ts`](./packages/loader/src/plugin-runtime.ts)、[`business.ts`](./packages/loader/src/business.ts) |
+| `@forma-mf/slot` | `extends Service`、`super(ctx, name)`、`ctx.effect()`、`declare module 'cordis'`（`Context.slot`） | [`slot-service.ts`](./packages/slot/src/slot-service.ts) |
+| `@forma-mf/service` | `root.provide()`、`root.logger.exporter()`、`CordisLogger.format()` | [`install.ts`](./packages/service/src/install.ts)、[`logger.ts`](./packages/service/src/logger.ts) |
 
 Forma 固定依赖 `cordis@4.0.0-rc.15`（MIT，[cordiverse/cordis](https://github.com/cordiverse/cordis)）。Cordis 负责依赖激活、暂停/恢复与销毁；Forma 在其上补齐 Manifest 驱动加载、`business:*` 服务作用域、Slot 注册与 React 渲染。
 
@@ -233,11 +233,11 @@ Forma 固定依赖 `cordis@4.0.0-rc.15`（MIT，[cordiverse/cordis](https://gith
 
 | 包 | 职责 |
 | --- | --- |
-| `@forma/slot` | 管理 Slot 注册项、订阅和清理 |
-| `@forma/react` | 将 Slot 注册项渲染到 React 树 |
-| `@forma/loader` | 校验 Manifest、加载入口、激活 Fiber 并报告失败 |
-| `@forma/runtime` | 组装宿主运行时并应用 Manifest |
-| `@forma/service` | 可选的 HTTP、I18n、Store、Events 和 Logger 服务 |
+| `@forma-mf/slot` | 管理 Slot 注册项、订阅和清理 |
+| `@forma-mf/react` | 将 Slot 注册项渲染到 React 树 |
+| `@forma-mf/loader` | 校验 Manifest、加载入口、激活 Fiber 并报告失败 |
+| `@forma-mf/runtime` | 组装宿主运行时并应用 Manifest |
+| `@forma-mf/service` | 可选的 HTTP、I18n、Store、Events 和 Logger 服务 |
 
 当前项目以 pnpm workspace 形式维护，源码是 API 的唯一事实来源，npm 发布面仍在整理中。
 

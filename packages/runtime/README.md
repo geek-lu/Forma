@@ -1,17 +1,17 @@
-# @forma/runtime
+# @forma-mf/runtime
 
 Lifecycle-first runtime composition foundation for React micro-frontends: `createForma` assembles the Cordis root context, Slot service, optional I18n service, and manifest loader.
 
 ## Install
 
 ```sh
-npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+npm install @forma-mf/runtime @forma-mf/react @forma-mf/service cordis@4.0.0-rc.15 react react-dom
 ```
 
 ## Usage
 
 ```ts
-import {createForma} from '@forma/runtime';
+import {createForma} from '@forma-mf/runtime';
 
 declare const System: {import(url: string): Promise<unknown>};
 

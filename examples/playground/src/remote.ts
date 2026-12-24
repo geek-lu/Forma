@@ -1,11 +1,11 @@
 /**
- * [INPUT]: 依赖浏览器 SystemJS、宿主 React、JSX 运行时、@forma/react 与共享 UI
+ * [INPUT]: 依赖浏览器 SystemJS、宿主 React、JSX 运行时、@forma-mf/react 与共享 UI
  * [OUTPUT]: 提供只注册一次的宿主共享模块和远程入口导入函数
  * [POS]: 宿主的浏览器模块边界，不管理插件 Fiber 生命周期
  */
 
 import * as formaUi from '@forma-example/ui';
-import * as formaReact from '@forma/react';
+import * as formaReact from '@forma-mf/react';
 import * as React from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
 import * as jsxDevRuntime from 'react/jsx-dev-runtime';
@@ -47,7 +47,7 @@ export function shareReactModulesOnce() {
     shareModule('react', React);
     shareModule('react/jsx-runtime', jsxRuntime);
     shareModule('react/jsx-dev-runtime', jsxDevRuntime);
-    shareModule('@forma/react', formaReact);
+    shareModule('@forma-mf/react', formaReact);
     shareModule('@forma-example/ui', formaUi);
     shared = true;
 }

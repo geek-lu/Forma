@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 接收日志方法、scope 前缀和颜色开关
  * [OUTPUT]: 导出结构化 Logger 工厂与 Root Cordis Logger exporter 安装器
- * [POS]: @forma/service 的日志层，保持输出目标可替换
+ * [POS]: @forma-mf/service 的日志层，保持输出目标可替换
  */
 
 import {Logger as CordisLogger, type Context} from 'cordis';

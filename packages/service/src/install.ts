@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 接收 Cordis Root Context 和业务方选择的服务绑定
  * [OUTPUT]: 提供显式灌注内置或自定义服务的 installServices 函数
- * [POS]: @forma/service 的装配工具，不自动创建或安装任何服务
+ * [POS]: @forma-mf/service 的装配工具，不自动创建或安装任何服务
  */
 
 import type {Context} from 'cordis';

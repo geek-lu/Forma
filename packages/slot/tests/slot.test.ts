@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 Vitest、Cordis Context 与 @forma/slot 公共入口
+ * [INPUT]: 依赖 Vitest、Cordis Context 与 @forma-mf/slot 公共入口
  * [OUTPUT]: 验证注册表行为、独占规则和 Cordis Fiber 所有权清理
- * [POS]: @forma/slot 的公共契约测试，覆盖纯数据层与生命周期接入层
+ * [POS]: @forma-mf/slot 的公共契约测试，覆盖纯数据层与生命周期接入层
  */
 
 import {describe, expect, it} from 'vitest';

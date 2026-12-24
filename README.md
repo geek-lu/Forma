@@ -36,17 +36,17 @@ Forma turns a front-end page into a living composition. The host owns the frame,
 Use Forma as npm packages in your own React project — no repository clone required.
 
 ```bash
-npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+npm install @forma-mf/runtime @forma-mf/react @forma-mf/service cordis@4.0.0-rc.15 react react-dom
 ```
 
-Install `@forma/slot` directly when you author plugins and need the `ctx.slot` type augmentation:
+Install `@forma-mf/slot` directly when you author plugins and need the `ctx.slot` type augmentation:
 
 ```bash
-npm install @forma/slot
+npm install @forma-mf/slot
 ```
 
 ```ts
-import {createForma} from '@forma/runtime';
+import {createForma} from '@forma-mf/runtime';
 
 declare const System: {import(url: string): Promise<unknown>};
 
@@ -202,14 +202,14 @@ This is the useful shape of Forma. The page is still React, the plugin is still 
 Manifest
    │
    ▼
-@forma/runtime ── assembles the host context
+@forma-mf/runtime ── assembles the host context
    │
    ▼
-@forma/loader ── resolves entries and manages plugin Fibers
+@forma-mf/loader ── resolves entries and manages plugin Fibers
    │
-   ├── @forma/slot ── named UI contribution registry
-   ├── @forma/react ── React rendering adapter
-   └── @forma/service ── optional HTTP, I18n, Store, Events, and Logger utilities
+   ├── @forma-mf/slot ── named UI contribution registry
+   ├── @forma-mf/react ── React rendering adapter
+   └── @forma-mf/service ── optional HTTP, I18n, Store, Events, and Logger utilities
 ```
 
 Forma does not force every application to install every service. The host chooses the capabilities it needs and provides them to the root context.
@@ -222,10 +222,10 @@ Forma uses [Cordis](https://github.com/cordiverse/cordis) as its plugin kernel i
 
 | Forma package | Cordis API in use | Source |
 | --- | --- | --- |
-| `@forma/runtime` | `new Context()`, `root.fiber.dispose()`, `declare module 'cordis'` (`Context.business`) | [`Forma.ts`](./packages/runtime/src/Forma.ts), [`types.ts`](./packages/runtime/src/types.ts) |
-| `@forma/loader` | `root.use(plugin, config)`, `await fiber`, `fiber.isReady`, `fiber.inertia`, `fiber.dispose()`, `root.get()`, `ctx.provide()`, `ctx.effect()` | [`plugin-runtime.ts`](./packages/loader/src/plugin-runtime.ts), [`business.ts`](./packages/loader/src/business.ts) |
-| `@forma/slot` | `extends Service`, `super(ctx, name)`, `ctx.effect()`, `declare module 'cordis'` (`Context.slot`) | [`slot-service.ts`](./packages/slot/src/slot-service.ts) |
-| `@forma/service` | `root.provide()`, `root.logger.exporter()`, `CordisLogger.format()` | [`install.ts`](./packages/service/src/install.ts), [`logger.ts`](./packages/service/src/logger.ts) |
+| `@forma-mf/runtime` | `new Context()`, `root.fiber.dispose()`, `declare module 'cordis'` (`Context.business`) | [`Forma.ts`](./packages/runtime/src/Forma.ts), [`types.ts`](./packages/runtime/src/types.ts) |
+| `@forma-mf/loader` | `root.use(plugin, config)`, `await fiber`, `fiber.isReady`, `fiber.inertia`, `fiber.dispose()`, `root.get()`, `ctx.provide()`, `ctx.effect()` | [`plugin-runtime.ts`](./packages/loader/src/plugin-runtime.ts), [`business.ts`](./packages/loader/src/business.ts) |
+| `@forma-mf/slot` | `extends Service`, `super(ctx, name)`, `ctx.effect()`, `declare module 'cordis'` (`Context.slot`) | [`slot-service.ts`](./packages/slot/src/slot-service.ts) |
+| `@forma-mf/service` | `root.provide()`, `root.logger.exporter()`, `CordisLogger.format()` | [`install.ts`](./packages/service/src/install.ts), [`logger.ts`](./packages/service/src/logger.ts) |
 
 Forma pins `cordis@4.0.0-rc.15` (MIT, [cordiverse/cordis](https://github.com/cordiverse/cordis)). Cordis owns dependency activation, pause/resume, and disposal; Forma adds manifest-driven loading, `business:*` service scoping, Slot registration, and React rendering on top.
 
@@ -233,11 +233,11 @@ Forma pins `cordis@4.0.0-rc.15` (MIT, [cordiverse/cordis](https://github.com/cor
 
 | Package | Responsibility |
 | --- | --- |
-| `@forma/slot` | Register, observe, and clean up contributions by slot name |
-| `@forma/react` | Render slot registrations and connect them to React |
-| `@forma/loader` | Validate manifests, load entries, activate Fibers, and report failures |
-| `@forma/runtime` | Assemble the host runtime and apply manifests |
-| `@forma/service` | Optional host-installed HTTP, I18n, Store, Events, and Logger services |
+| `@forma-mf/slot` | Register, observe, and clean up contributions by slot name |
+| `@forma-mf/react` | Render slot registrations and connect them to React |
+| `@forma-mf/loader` | Validate manifests, load entries, activate Fibers, and report failures |
+| `@forma-mf/runtime` | Assemble the host runtime and apply manifests |
+| `@forma-mf/service` | Optional host-installed HTTP, I18n, Store, Events, and Logger services |
 
 The packages are currently maintained as a pnpm workspace. The repository is the source of truth for the API while the package publishing surface is being finalized.
 

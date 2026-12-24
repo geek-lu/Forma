@@ -1,15 +1,15 @@
-# @forma/service
+# @forma-mf/service
 
 Optional host services for Forma: HTTP, I18n, Store, Logger, and `installServices`.
 
 ## Install
 
 ```sh
-npm install @forma/service cordis
+npm install @forma-mf/service cordis
 ```
 
 ```ts
-import {createHttp, createStore, installServices} from '@forma/service';
+import {createHttp, createStore, installServices} from '@forma-mf/service';
 
 const disposeServices = installServices(forma.root, {
     http: createHttp({baseUrl: location.origin}),

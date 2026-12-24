@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 Cordis 根 Context、入口来源策略和宿主提供的模块导入函数
  * [OUTPUT]: 提供串行应用清单、绑定修订号与清单内容、查询插件记录与失败结果
- * [POS]: @forma/loader 的调度层，执行计划交给 PluginRuntime，依赖激活交给 Cordis
+ * [POS]: @forma-mf/loader 的调度层，执行计划交给 PluginRuntime，依赖激活交给 Cordis
  */
 
 import type {Context} from 'cordis';

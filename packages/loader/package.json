@@ -21,7 +21,7 @@
   "files": [
     "dist"
   ],
-  "name": "@forma/loader",
+  "name": "@forma-mf/loader",
   "description": "Manifest validation, remote entry loading, and Cordis Fiber lifecycle for Forma.",
   "keywords": [
     "forma",

@@ -1,6 +1,6 @@
 # Manifest 与入口加载
 
-Manifest 描述“当前页面的运行时由哪些插件组成”。它只包含版本、入口和配置，不包含组件实现；插件的导入、激活、替换、恢复和销毁都由 `@forma/loader` 处理。
+Manifest 描述“当前页面的运行时由哪些插件组成”。它只包含版本、入口和配置，不包含组件实现；插件的导入、激活、替换、恢复和销毁都由 `@forma-mf/loader` 处理。
 
 ## Manifest 的结构
 
@@ -80,7 +80,7 @@ type PluginTarget = {
 `EntryPolicy` 是宿主对入口来源的显式约束，与 Manifest JSON 从哪里下载无关：
 
 ```ts
-import type {EntryPolicy} from '@forma/runtime';
+import type {EntryPolicy} from '@forma-mf/runtime';
 
 const entryPolicy: EntryPolicy = {
   baseUrl: new URL('.', document.baseURI).href,
@@ -129,8 +129,8 @@ React 的 `<Manifest>` 在这个基础上提供了更适合页面的行为：
 典型的页面用法如下，来自 `examples/playground/src/pages/layout.tsx` 与 `home.tsx` 的模式：
 
 ```tsx
-import {Manifest, Slot} from '@forma/react';
-import type {ManifestErrorProps} from '@forma/react';
+import {Manifest, Slot} from '@forma-mf/react';
+import type {ManifestErrorProps} from '@forma-mf/react';
 import shared from './manifests/shared.json';
 
 function ManifestAlert({error, failures, retry}: ManifestErrorProps) {
@@ -182,7 +182,7 @@ Loader 处理失败的基本目标是：**尽量不影响仍在工作的旧插�
 ## 在代码中直接应用清单
 
 ```ts
-import {createForma} from '@forma/runtime';
+import {createForma} from '@forma-mf/runtime';
 
 const forma = createForma({importModule, entryPolicy});
 

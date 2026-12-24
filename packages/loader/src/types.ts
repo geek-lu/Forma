@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 Cordis Fiber、Context 与 JSON-safe 配置值
  * [OUTPUT]: 定义 name、inject、apply 插件协议及清单、运行记录与失败结果类型
- * [POS]: @forma/loader 的协议边界，供 manifest、runtime 和宿主测试共享
+ * [POS]: @forma-mf/loader 的协议边界，供 manifest、runtime 和宿主测试共享
  */
 
 import type {Fiber, Context} from 'cordis';

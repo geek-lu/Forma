@@ -21,7 +21,7 @@
   "files": [
     "dist"
   ],
-  "name": "@forma/react",
+  "name": "@forma-mf/react",
   "description": "React rendering adapter for Forma slots and manifests.",
   "keywords": [
     "forma",
@@ -42,8 +42,8 @@
     "test": "vitest run --expect.requireAssertions"
   },
   "dependencies": {
-    "@forma/loader": "workspace:*",
-    "@forma/slot": "workspace:*"
+    "@forma-mf/loader": "workspace:*",
+    "@forma-mf/slot": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",

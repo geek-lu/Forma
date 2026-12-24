@@ -1,12 +1,12 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 读取的 slot/store/business.locale、共享 UI 的 Card/PackageIcon/LocaleProvider/useLocale 与共享订单 Store
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、插件从 ctx 读取的 slot/store/business.locale、共享 UI 的 Card/PackageIcon/LocaleProvider/useLocale 与共享订单 Store
  * [OUTPUT]: 导出 home-status 插件协议，向 home-status 插槽注册由 LocaleProvider 包裹的订单状态分布卡片
  * [POS]: 订单领域，首页订单状态分布卡片插件，只读订单 Store 计算各状态数量与占比
  */
 
 import {useCallback, useSyncExternalStore} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {
     Card,
     CardContent,

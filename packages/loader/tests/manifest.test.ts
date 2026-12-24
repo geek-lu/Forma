@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖清单校验、计划函数与运行记录类型
  * [OUTPUT]: 验证入口来源、目标字段与增删换版的动作
- * [POS]: @forma/loader 的清单纯函数测试
+ * [POS]: @forma-mf/loader 的清单纯函数测试
  */
 
 import {describe, expect, it} from 'vitest';

@@ -1,11 +1,11 @@
 /**
- * [INPUT]: 依赖宿主传入的 React children、共享 UI 的 Button/Separator/图标与 useLocale、@forma/react Slot
+ * [INPUT]: 依赖宿主传入的 React children、共享 UI 的 Button/Separator/图标与 useLocale、@forma-mf/react Slot
  * [OUTPUT]: 导出 AdminApp，渲染视口内固定壳层：侧边栏、顶栏、带 8px 内边距的内部滚动主区域与固定插槽，壳层文案随站点语言切换
  * [POS]: 工作台领域，app 插件的常驻布局，主内容由宿主的 Outlet 填充；首页、导航、页签、通知、头像与底部快捷功能由其他插件注入
  */
 
 import {useCallback, useEffect, useState, type ReactNode} from 'react';
-import {Slot} from '@forma/react';
+import {Slot} from '@forma-mf/react';
 import {
     Button,
     MenuIcon,

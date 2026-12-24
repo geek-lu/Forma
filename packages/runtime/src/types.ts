@@ -1,13 +1,13 @@
 /**
- * [INPUT]: 依赖 Cordis Context、I18nService、SlotService 与 @forma/loader 的公开类型
+ * [INPUT]: 依赖 Cordis Context、I18nService、SlotService 与 @forma-mf/loader 的公开类型
  * [OUTPUT]: 定义 FormaOptions、i18n Context 类型与运行时公开的 Forma 接口
- * [POS]: @forma/runtime 的公开类型层
+ * [POS]: @forma-mf/runtime 的公开类型层
  */
 
 import type {Context} from "cordis";
-import type {I18nOptions, I18nService} from '@forma/service';
-import type {SlotService} from '@forma/slot';
-import type {ActiveRecord, EntryPolicy, ManifestFailure, ManifestResult} from '@forma/loader';
+import type {I18nOptions, I18nService} from '@forma-mf/service';
+import type {SlotService} from '@forma-mf/slot';
+import type {ActiveRecord, EntryPolicy, ManifestFailure, ManifestResult} from '@forma-mf/loader';
 
 declare module 'cordis' {
     interface BusinessServices {}

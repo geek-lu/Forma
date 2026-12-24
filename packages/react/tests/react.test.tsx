@@ -2,10 +2,10 @@
 /**
  * [INPUT]: 依赖 React、Cordis、SlotService、Testing Library 和适配器源码入口
  * [OUTPUT]: 验证包入口、只读插槽接口、DOM 层级、订阅更新、错误隔离与 Fiber 清理
- * [POS]: @forma/react 的 DOM 契约测试，使用真实服务，不依赖 playground
+ * [POS]: @forma-mf/react 的 DOM 契约测试，使用真实服务，不依赖 playground
  */
 
-import {SlotService} from '@forma/slot';
+import {SlotService} from '@forma-mf/slot';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {Context} from 'cordis';
 import {useState, type ComponentType} from 'react';

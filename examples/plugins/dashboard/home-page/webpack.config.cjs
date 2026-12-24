@@ -16,7 +16,7 @@ module.exports = {
         library: {type: 'system'},
     },
     externalsType: 'system',
-    externals: ['react', 'react/jsx-runtime', '@forma/react', '@forma-example/ui'],
+    externals: ['react', 'react/jsx-runtime', '@forma-mf/react', '@forma-example/ui'],
     resolve: {extensions: ['.tsx', '.ts', '.js']},
     module: {
         rules: [{

@@ -1,13 +1,13 @@
 /**
- * [INPUT]: 依赖 Cordis Context、插件从 ctx 获取的 slot/router/locale、@forma/react 的 Slot 与 @forma-example/ui 的 LocaleProvider/useLocale/组件和图标
+ * [INPUT]: 依赖 Cordis Context、插件从 ctx 获取的 slot/router/locale、@forma-mf/react 的 Slot 与 @forma-example/ui 的 LocaleProvider/useLocale/组件和图标
  * [OUTPUT]: 导出 account-menu 插件协议，向 topbar-account 注册随站点语言切换的头像账号菜单，并在菜单内暴露 account-menu-items 子插槽
  * [POS]: 工作台领域，顶栏账号入口插件，菜单导航走本地 Router，退出登录仅打开本地演示 Dialog
  */
 
 import {useState} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
-import {Slot} from '@forma/react';
+import type {} from '@forma-mf/slot';
+import {Slot} from '@forma-mf/react';
 import {
     Avatar,
     AvatarFallback,

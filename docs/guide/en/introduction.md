@@ -46,28 +46,28 @@ The plugin owns its lifecycle.
 Manifest (JSON or React <Manifest>)
    |
    v
-@forma/runtime  createForma() -> root Context, SlotService, Loader
+@forma-mf/runtime  createForma() -> root Context, SlotService, Loader
    |
    v
-@forma/loader   validates manifests, imports entries, plans install/keep/replace/dispose
+@forma-mf/loader   validates manifests, imports entries, plans install/keep/replace/dispose
    |
    v
 Cordis Fiber    one per plugin; dependency-driven activation, pause, resume, disposal
    |
-   +-- @forma/slot     named UI contribution registry, bound to the plugin Fiber
-   +-- @forma/react    FormaProvider, Manifest, Slot render the registry in React
-   +-- @forma/service  optional HTTP, Store, and Logger utilities plus installServices
+   +-- @forma-mf/slot     named UI contribution registry, bound to the plugin Fiber
+   +-- @forma-mf/react    FormaProvider, Manifest, Slot render the registry in React
+   +-- @forma-mf/service  optional HTTP, Store, and Logger utilities plus installServices
 ```
 
 | Package | Path | Responsibility |
 | --- | --- | --- |
-| `@forma/runtime` | `packages/runtime` | Assembles the root Cordis `Context`, the Slot service, and the Loader; exposes `createForma` |
-| `@forma/loader` | `packages/loader` | Validates manifests, resolves entries, imports plugins, scopes business services, and manages Fibers |
-| `@forma/slot` | `packages/slot` | Registers, orders, and cleans up contributions by slot name |
-| `@forma/react` | `packages/react` | Provides `FormaProvider`, `Manifest`, and `Slot` for React trees |
-| `@forma/service` | `packages/service` | Optional host utilities: `createHttp`, `createStore`, `createLogger`, `installLogger`, `installServices` |
+| `@forma-mf/runtime` | `packages/runtime` | Assembles the root Cordis `Context`, the Slot service, and the Loader; exposes `createForma` |
+| `@forma-mf/loader` | `packages/loader` | Validates manifests, resolves entries, imports plugins, scopes business services, and manages Fibers |
+| `@forma-mf/slot` | `packages/slot` | Registers, orders, and cleans up contributions by slot name |
+| `@forma-mf/react` | `packages/react` | Provides `FormaProvider`, `Manifest`, and `Slot` for React trees |
+| `@forma-mf/service` | `packages/service` | Optional host utilities: `createHttp`, `createStore`, `createLogger`, `installLogger`, `installServices` |
 
-`@forma/loader` is not normally listed in a host's dependencies. It is installed transitively as a dependency of `@forma/runtime` and `@forma/react`.
+`@forma-mf/loader` is not normally listed in a host's dependencies. It is installed transitively as a dependency of `@forma-mf/runtime` and `@forma-mf/react`.
 
 ## The runtime model in one example
 

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 汇总插件校验、清单计划、Loader 执行层和公开类型
  * [OUTPUT]: 提供 createLoader、loadPlugin、validatePlugin、validateManifest 与 planManifest
- * [POS]: @forma/loader 的唯一公共入口，内部职责由独立模块实现
+ * [POS]: @forma-mf/loader 的唯一公共入口，内部职责由独立模块实现
  */
 export {createLoader} from './loader.js';
 export type {Loader} from './loader.js';

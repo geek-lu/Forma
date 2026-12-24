@@ -67,7 +67,7 @@ Manifest entries point at pre-built plugin bundles, not source files. The reposi
 
 - Webpack builds each plugin as a System.register module (`library: {type: 'system'}`) into `examples/cdn/plugins/<plugin-id>/<version>/index.js`; see [Plugins](./plugins.md).
 - The manifest references it by its site-relative path, `/plugins/<plugin-id>/<version>/index.js`. Versioned directories let several versions of the same plugin coexist in `examples/cdn/plugins`.
-- The Loader only knows the host's `importModule(entry)` function. The playground's implementation (`examples/playground/src/remote.ts`) loads a vendored SystemJS (`examples/playground/public/system.min.js`), registers shared modules (`react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `@forma/react`, `@forma-example/ui`), and imports the URL. When an import fails it calls `System.delete(url)` so the same URL can be retried later.
+- The Loader only knows the host's `importModule(entry)` function. The playground's implementation (`examples/playground/src/remote.ts`) loads a vendored SystemJS (`examples/playground/public/system.min.js`), registers shared modules (`react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `@forma-mf/react`, `@forma-example/ui`), and imports the URL. When an import fails it calls `System.delete(url)` so the same URL can be retried later.
 
 ## Revisions and manifest identity
 
@@ -137,8 +137,8 @@ Each failure is a `ManifestFailure`: `{logicalId, action, target, phase, error}`
 ```
 
 ```ts
-import {createForma} from '@forma/runtime';
-import type {Manifest} from '@forma/loader';
+import {createForma} from '@forma-mf/runtime';
+import type {Manifest} from '@forma-mf/loader';
 
 declare const System: {import(url: string): Promise<unknown>};
 
@@ -176,4 +176,4 @@ for (const failure of result.failures) {
 }
 ```
 
-Here the entries resolve to `https://app.example.com/forma/plugins/...`, and `order-detail` receives `{apiBaseUrl: '/api'}` as the second argument to `apply`. The `Manifest` type is exported from `@forma/loader`; hosts using React can pass the same object to `<Manifest value={...}>` without importing the loader's type.
+Here the entries resolve to `https://app.example.com/forma/plugins/...`, and `order-detail` receives `{apiBaseUrl: '/api'}` as the second argument to `apply`. The `Manifest` type is exported from `@forma-mf/loader`; hosts using React can pass the same object to `<Manifest value={...}>` without importing the loader's type.

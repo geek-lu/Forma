@@ -6,7 +6,7 @@
 
 import {useState} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {
     AlarmClockIcon,
     Badge,

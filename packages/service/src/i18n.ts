@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 接收宿主的语言、回退语言、预加载资源与异步资源加载器
  * [OUTPUT]: 提供 I18nService、资源类型和 createI18n 工厂
- * [POS]: @forma/service 的国际化基础能力，语言资源由插件按命名空间注册
+ * [POS]: @forma-mf/service 的国际化基础能力，语言资源由插件按命名空间注册
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 

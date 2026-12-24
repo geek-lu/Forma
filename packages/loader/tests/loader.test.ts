@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 createLoader、真实 Cordis Context、假插件和假模块导入器
  * [OUTPUT]: 验证清单执行、延迟激活与依赖诊断、Fiber 生命周期、失败恢复、逐项提交和串行化行为
- * [POS]: @forma/loader 的执行层回归测试，不访问浏览器或网络
+ * [POS]: @forma-mf/loader 的执行层回归测试，不访问浏览器或网络
  */
 
 import {afterEach, describe, expect, it} from 'vitest';

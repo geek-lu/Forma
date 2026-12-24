@@ -4,7 +4,7 @@
  * [POS]: 订单详情插件入口，装配业务服务和视图
  */
 
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {LocaleProvider, type LocaleService} from '@forma-example/ui';
 import type {DetailContext, OrderDetailConfig} from './types';
 import {createOrderDetail} from './service';

@@ -1,12 +1,12 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 获取的 slot/router/locale、共享 UI 的 LocaleProvider/useLocale、cn 与 XIcon
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、插件从 ctx 获取的 slot/router/locale、共享 UI 的 LocaleProvider/useLocale、cn 与 XIcon
  * [OUTPUT]: 导出 workspace-tabs 插件协议，激活时向 topbar-tabs 注册与路由同步、标题随站点语言重算的可关闭页签
  * [POS]: 工作台领域，顶栏页签远程插件，把路由规范化为唯一 tabPath，页签仅在内存维护且不持久化
  */
 
 import {useCallback, useEffect, useState, useSyncExternalStore} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {LocaleProvider, XIcon, cn, useLocale, type LocaleService} from '@forma-example/ui';
 
 export const name = 'workspace-tabs';

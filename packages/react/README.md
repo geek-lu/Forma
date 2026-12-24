@@ -1,17 +1,17 @@
-# @forma/react
+# @forma-mf/react
 
 React rendering adapter for Forma: `FormaProvider`, `Manifest`, and `Slot`.
 
 ## Install
 
 ```sh
-npm install @forma/react @forma/runtime cordis react react-dom
+npm install @forma-mf/react @forma-mf/runtime cordis react react-dom
 ```
 
 ## Usage
 
 ```tsx
-import {FormaProvider, Manifest, Slot} from '@forma/react';
+import {FormaProvider, Manifest, Slot} from '@forma-mf/react';
 
 <FormaProvider forma={forma}>
     <Manifest value={manifest}>

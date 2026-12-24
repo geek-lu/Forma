@@ -9,10 +9,10 @@ import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing
 import {Fragment, createElement} from 'react';
 import {createMemoryRouter} from 'react-router';
 import {routerService} from '../src/services';
-import {FormaProvider, Slot} from '@forma/react';
-import {createForma} from '@forma/runtime';
-import type {Forma} from '@forma/runtime';
-import {createHttp, type HttpResponse} from '@forma/service';
+import {FormaProvider, Slot} from '@forma-mf/react';
+import {createForma} from '@forma-mf/runtime';
+import type {Forma} from '@forma-mf/runtime';
+import {createHttp, type HttpResponse} from '@forma-mf/service';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import * as orderDetail from '../../plugins/orders/order-detail/src';
 import * as orderList from '../../plugins/orders/order-list/src';

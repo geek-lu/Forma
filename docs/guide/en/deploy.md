@@ -13,8 +13,8 @@ The project requires Node.js 22+ and pnpm 12+ (CI uses Node 22 and pnpm 12.30.1)
 | `pnpm dev` | Builds libraries and plugins, then starts the Vite dev server for the playground |
 | `pnpm build` | Builds libraries and plugins, type-checks the playground, and runs `vite build` into `examples/playground/dist` |
 | `pnpm test` | Runs `pnpm exec vitest run` across the repository |
-| `pnpm --filter @forma/playground preview` | Serves the production build locally after `pnpm build` |
-| `pnpm --filter @forma/playground run build:packages` | Builds only the five workspace libraries with `tsc` |
+| `pnpm --filter @forma-mf/playground preview` | Serves the production build locally after `pnpm build` |
+| `pnpm --filter @forma-mf/playground run build:packages` | Builds only the five workspace libraries with `tsc` |
 | `pnpm --filter @forma-example/order-detail build` | Type-checks and bundles one plugin with Webpack |
 
 `pnpm build` is the single command to produce a deployable site: the playground's `prebuild` script rebuilds the library packages and every plugin, then its `build` script runs `tsc -p tsconfig.json` and `vite build`.
@@ -42,7 +42,7 @@ The workflow is `.github/workflows/deploy-pages.yml`:
 - **Triggers:** push to `main` and manual `workflow_dispatch`.
 - **Permissions:** `contents: read`, `pages: write`, `id-token: write`.
 - **Concurrency:** group `pages` with `cancel-in-progress: true`.
-- **build job:** checkout, `pnpm/action-setup@v4` with version `12.30.1`, `actions/setup-node@v4` with Node 22 and pnpm cache, `pnpm install --frozen-lockfile`, then `pnpm --filter @forma/playground build` with `VITE_BASE_PATH` exported first, and finally `actions/upload-pages-artifact@v3` for the path `examples/playground/dist`.
+- **build job:** checkout, `pnpm/action-setup@v4` with version `12.30.1`, `actions/setup-node@v4` with Node 22 and pnpm cache, `pnpm install --frozen-lockfile`, then `pnpm --filter @forma-mf/playground build` with `VITE_BASE_PATH` exported first, and finally `actions/upload-pages-artifact@v3` for the path `examples/playground/dist`.
 - **deploy job:** needs the build job, targets the `github-pages` environment, and runs `actions/deploy-pages@v4`.
 
 To enable it: push the repository to GitHub, open **Settings -> Pages**, choose **GitHub Actions** as the source, then push to `main` or run **Deploy playground to GitHub Pages** manually from the Actions tab. The live demo linked from `README.md` is a deployment of this workflow.
@@ -87,7 +87,7 @@ If `examples/playground/dist/404.html` is missing from the Pages artifact, deep 
    - `examples/playground/dist/index.html` exists and its `<base href>"` matches the intended base;
    - `examples/playground/dist/404.html` exists and matches `index.html`;
    - `examples/playground/dist/plugins/<plugin-id>/<version>/index.js` exists for every entry in the manifests you use.
-3. Serve the build locally with `pnpm --filter @forma/playground preview` and open the printed URL.
+3. Serve the build locally with `pnpm --filter @forma-mf/playground preview` and open the printed URL.
 4. In the browser's Network panel, confirm `system.min.js` loads, each plugin request goes to `<base>plugins/<plugin-id>/<version>/index.js` and returns JavaScript, and no manifest entry returns 404.
 5. Exercise the UI: the shell renders from the `app` plugin, navigating between routes swaps the route-scoped plugins, the order detail drawer opens through `ctx.business.orderDetail`, and Slot outlines with component labels are visible (`globalThis.dev = true` is set in `src/main.tsx`, so the outlines are present in production builds too).
 6. On the deployed site, open a deep link directly (for example `/order` under the repository path) to confirm the 404 fallback works.

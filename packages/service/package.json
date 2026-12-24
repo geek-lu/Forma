@@ -21,7 +21,7 @@
   "files": [
     "dist"
   ],
-  "name": "@forma/service",
+  "name": "@forma-mf/service",
   "description": "Optional HTTP, I18n, Store, and Logger services for Forma hosts.",
   "keywords": [
     "forma",

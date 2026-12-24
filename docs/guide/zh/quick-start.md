@@ -13,19 +13,19 @@
 ## 1. 安装 npm 包
 
 ```sh
-npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+npm install @forma-mf/runtime @forma-mf/react @forma-mf/service cordis@4.0.0-rc.15 react react-dom
 ```
 
 需要编写插件并使用 `ctx.slot` 类型扩展时，再直接安装：
 
 ```sh
-npm install @forma/slot
+npm install @forma-mf/slot
 ```
 
 ## 2. 创建运行时
 
 ```ts
-import {createForma} from '@forma/runtime';
+import {createForma} from '@forma-mf/runtime';
 
 declare const System: {import(url: string): Promise<unknown>};
 
@@ -44,7 +44,7 @@ export const forma = createForma({
 
 ```tsx
 import {createRoot} from 'react-dom/client';
-import {FormaProvider, Manifest, Slot} from '@forma/react';
+import {FormaProvider, Manifest, Slot} from '@forma-mf/react';
 import {forma} from './forma';
 
 const manifest = {
@@ -69,7 +69,7 @@ Manifest 选择要激活的插件。每个插件入口都是版本化的远程�
 Runtime 不会强制宿主安装 HTTP、Store、Router 等能力，只安装插件实际 `inject` 的服务：
 
 ```ts
-import {createHttp, createStore, installServices} from '@forma/service';
+import {createHttp, createStore, installServices} from '@forma-mf/service';
 
 const disposeServices = installServices(forma.root, {
     http: createHttp({baseUrl: location.origin}),

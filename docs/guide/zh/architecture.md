@@ -19,7 +19,7 @@ Forma 只做四件事：组装一个 Cordis Root Context、提供 Slot 注册表
 
 ## 各包职责
 
-### @forma/runtime：组装宿主运行时
+### @forma-mf/runtime：组装宿主运行时
 
 `packages/runtime/src/Forma.ts` 中的 `Forma` 构造时创建：
 
@@ -30,7 +30,7 @@ Forma 只做四件事：组装一个 Cordis Root Context、提供 Slot 注册表
 
 公开入口 `packages/runtime/src/index.ts` 只导出 `createForma`、`Forma`、`FormaOptions`、`EntryPolicy`、`ManifestFailure` 和 `ManifestResult`。`Forma` 暴露 `applyManifest`、`getActiveRecords`、`getFailures`、`getBusinessServices` 和 `dispose`。
 
-### @forma/loader：清单与插件生命周期
+### @forma-mf/loader：清单与插件生命周期
 
 `packages/loader/src/loader.ts` 是调度层：校验 Manifest、用队列串行化 `applyManifest`、绑定 revision 与清单指纹、保存最近一次失败。它把执行交给 `packages/loader/src/plugin-runtime.ts` 的 `PluginRuntime`：
 
@@ -42,13 +42,13 @@ Forma 只做四件事：组装一个 Cordis Root Context、提供 Slot 注册表
 
 `packages/loader/src/manifest.ts` 是纯状态转换层：`validateManifest` 负责入口策略、JSON-safe 校验与入口解析，`planManifest` 生成 `install`、`keep`、`replace`、`dispose` 动作，不导入插件也不操作 Fiber。
 
-### @forma/slot：命名插槽注册表
+### @forma-mf/slot：命名插槽注册表
 
 `packages/slot/src/slot-registry.ts` 保存每个 Slot 名称下的注册项，按 `order` 降序、相同 `order` 按注册先后排序，并通过订阅通知变化。`SlotService`（`packages/slot/src/slot-service.ts`）把 `register` 包在 `ctx.effect` 中，因此注册项的生命周期绑定到调用插件的 Fiber。
 
 `createForma` 创建 SlotService 时把 `root` 设为独占 Slot：同一时间只允许一个注册项，重复注册会抛出 `root 不可重复`。其他 Slot 默认可注册多个值。`register` 的第三个参数支持 `{order?: number}`，数值越大越靠前。
 
-### @forma/react：React 适配层
+### @forma-mf/react：React 适配层
 
 `packages/react/src/provider.tsx` 提供 `FormaProvider`，它接受 `forma`（同时提供 Slot 与清单提交能力）或仅提供 `slot`（仅渲染插槽）两种互斥形式。
 
@@ -62,7 +62,7 @@ Forma 只做四件事：组装一个 Cordis Root Context、提供 Slot 注册表
 
 `packages/react/src/slot.tsx` 的 `Slot` 通过 `useSyncExternalStore` 订阅 Slot 快照并渲染注册项；每个注册项包在独立的 `ErrorBoundary` 中。`globalThis.dev === true` 时，它额外通过 Portal 绘制不拦截交互的彩色边框与组件名角标。`examples/playground/src/main.tsx` 打开了这个开关，因此演示站在线上也显示 Slot 边界。
 
-### @forma/service：可选能力工具箱
+### @forma-mf/service：可选能力工具箱
 
 `packages/service/src/index.ts` 导出 HTTP、Store、Logger 和 `installServices`。Runtime 不会自动安装这些能力；宿主决定安装哪些、以什么实现安装。`installServices` 只是逐个调用 `root.provide(name, value)` 并返回一个逆序释放器。
 

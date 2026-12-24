@@ -18,7 +18,7 @@ A minimal view plugin looks like this:
 
 ```tsx
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 
 export const name = 'hello';
 export const inject = ['slot'];
@@ -32,7 +32,7 @@ export function apply(ctx: Context, config: {greeting?: string} = {}) {
 }
 ```
 
-The `import type {} from '@forma/slot'` line is what brings the `Context.slot` augmentation into TypeScript. Plugins run in the browser and are rendered by React, so `tsx` and the automatic JSX runtime are used throughout the examples.
+The `import type {} from '@forma-mf/slot'` line is what brings the `Context.slot` augmentation into TypeScript. Plugins run in the browser and are rendered by React, so `tsx` and the automatic JSX runtime are used throughout the examples.
 
 ## Create a plugin package
 
@@ -52,7 +52,7 @@ The repository convention is `examples/plugins/<domain>/<plugin-id>/`; the `exam
   },
   "devDependencies": {
     "@forma-example/ui": "workspace:*",
-    "@forma/slot": "workspace:*",
+    "@forma-mf/slot": "workspace:*",
     "@types/react": "^19.3.4",
     "cordis": "4.0.0-rc.15",
     "react": "^19.3.1",
@@ -63,7 +63,7 @@ The repository convention is `examples/plugins/<domain>/<plugin-id>/`; the `exam
 }
 ```
 
-React, Cordis, `@forma/slot`, and `@forma-example/ui` are development-time inputs only: they are externalized from the bundle and supplied by the host at runtime. If your plugin imports `Slot` from `@forma/react`, also add `"@forma/react": "workspace:*"` to devDependencies. The version field drives the output directory, so bump it whenever the bundle changes.
+React, Cordis, `@forma-mf/slot`, and `@forma-example/ui` are development-time inputs only: they are externalized from the bundle and supplied by the host at runtime. If your plugin imports `Slot` from `@forma-mf/react`, also add `"@forma-mf/react": "workspace:*"` to devDependencies. The version field drives the output directory, so bump it whenever the bundle changes.
 
 ### tsconfig.json
 
@@ -116,7 +116,7 @@ Key points:
 
 - `library: {type: 'system'}` emits a System.register bundle; the host loads it through SystemJS.
 - Three directories up from `examples/plugins/orders/order-note` is `examples`, so the output lands in `examples/cdn/plugins/order-note/<version>/index.js`. Copy this pattern from `examples/plugins/orders/order-actions/webpack.config.cjs`.
-- `externals` keeps host-provided modules out of the bundle. The base list is `react`, `react/jsx-runtime`, and `@forma-example/ui`. Add `@forma/react` when you import `Slot` from it, as `examples/plugins/orders/order-list/webpack.config.cjs` does. Every external must be registered in the host before the plugin is imported; the playground registers `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `@forma/react`, and `@forma-example/ui` in `examples/playground/src/remote.ts`. If your plugin externalizes a module the host does not share, loading it fails.
+- `externals` keeps host-provided modules out of the bundle. The base list is `react`, `react/jsx-runtime`, and `@forma-example/ui`. Add `@forma-mf/react` when you import `Slot` from it, as `examples/plugins/orders/order-list/webpack.config.cjs` does. Every external must be registered in the host before the plugin is imported; the playground registers `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`, `@forma-mf/react`, and `@forma-example/ui` in `examples/playground/src/remote.ts`. If your plugin externalizes a module the host does not share, loading it fails.
 
 ### Install and build
 
@@ -134,7 +134,7 @@ A slot is a named list of React components. The plugin that renders a region dec
 ```tsx
 // examples/plugins/orders/order-note/src/index.tsx
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {Button} from '@forma-example/ui';
 
 export const name = 'order-note';
@@ -218,7 +218,7 @@ Consumers depend on the interface, not on the provider's implementation. They li
 ```tsx
 // examples/plugins/orders/order-note/src/index.tsx
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import type {} from '../order-notes/src';
 
 export const name = 'order-note';

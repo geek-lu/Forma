@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 接收键值、命名空间和订阅监听器
  * [OUTPUT]: 导出非 React 的稳定 Store、命名空间 Store 和创建工厂
- * [POS]: @forma/service 的状态层，支持插件私有和页面共享命名空间
+ * [POS]: @forma-mf/service 的状态层，支持插件私有和页面共享命名空间
  */
 
 export type StoreListener = () => void;

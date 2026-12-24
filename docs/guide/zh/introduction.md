@@ -2,7 +2,7 @@
 
 Forma 是一个基于 Cordis、React 和 SystemJS 的微前端插件运行时，面向由多个团队或多个发布单元共同维护同一页面的前端系统。它把页面拆成独立插件：插件通过命名 Slot 贡献界面，通过业务服务暴露能力，宿主应用提供基础设施，Manifest 决定当前需要加载哪些插件。
 
-当前仓库处于早期阶段，运行时契约和示例保持小而清晰，API 可能继续演进。Forma 通过 npm 提供 `@forma/runtime`、`@forma/react`、`@forma/service`、`@forma/slot` 与 `@forma/loader` 等包；宿主项目可以直接安装使用，不需要克隆本仓库。
+当前仓库处于早期阶段，运行时契约和示例保持小而清晰，API 可能继续演进。Forma 通过 npm 提供 `@forma-mf/runtime`、`@forma-mf/react`、`@forma-mf/service`、`@forma-mf/slot` 与 `@forma-mf/loader` 等包；宿主项目可以直接安装使用，不需要克隆本仓库。
 
 ## 为什么需要 Forma
 
@@ -26,18 +26,18 @@ Forma 把这些边界落到运行时：
 Manifest（revision + plugins）
    │
    ▼
-@forma/runtime ── createForma：root Context + SlotService + Loader
+@forma-mf/runtime ── createForma：root Context + SlotService + Loader
    │
    ▼
-@forma/loader ── 校验清单、规划动作、导入入口、管理插件 Fiber
+@forma-mf/loader ── 校验清单、规划动作、导入入口、管理插件 Fiber
    │
    ├── Cordis Context ── 依赖注入与 Fiber 生命周期
-   ├── @forma/slot ── 命名插槽注册表与清理
-   ├── @forma/react ── FormaProvider、Manifest、Slot
-   └── @forma/service ── 可选 HTTP、Store、Logger、installServices
+   ├── @forma-mf/slot ── 命名插槽注册表与清理
+   ├── @forma-mf/react ── FormaProvider、Manifest、Slot
+   └── @forma-mf/service ── 可选 HTTP、Store、Logger、installServices
 ```
 
-宿主提供 `importModule(entry)` 决定远程入口如何导入；Playground 使用 SystemJS，并通过 `examples/playground/src/remote.ts` 注册 React、JSX 运行时、`@forma/react` 和共享 UI 模块。Loader 负责把 Manifest 中的逻辑插件目标变成 Cordis Fiber，并把失败汇总为 `ManifestFailure`。
+宿主提供 `importModule(entry)` 决定远程入口如何导入；Playground 使用 SystemJS，并通过 `examples/playground/src/remote.ts` 注册 React、JSX 运行时、`@forma-mf/react` 和共享 UI 模块。Loader 负责把 Manifest 中的逻辑插件目标变成 Cordis Fiber，并把失败汇总为 `ManifestFailure`。
 
 ## 本指南的阅读路线
 

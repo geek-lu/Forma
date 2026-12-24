@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@forma-example/ui": "workspace:*",
-    "@forma/slot": "workspace:*",
+    "@forma-mf/slot": "workspace:*",
     "@types/react": "^19.3.4",
     "cordis": "4.0.0-rc.15",
     "react": "^19.3.1",

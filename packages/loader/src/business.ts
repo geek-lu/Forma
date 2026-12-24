@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 Cordis Context 与插件协议
  * [OUTPUT]: 规范化业务服务名称，并把插件 Context 限制在 business 命名空间
- * [POS]: @forma/loader 的插件边界层，保证所有插件服务经过统一作用域
+ * [POS]: @forma-mf/loader 的插件边界层，保证所有插件服务经过统一作用域
  */
 
 import type {Plugin} from './types.js';

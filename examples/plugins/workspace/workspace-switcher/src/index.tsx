@@ -1,12 +1,12 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 读取的 slot/router/store/locale、共享 UI 的 LocaleProvider/useLocale、DropdownMenu/Button 与图标
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、插件从 ctx 读取的 slot/router/store/locale、共享 UI 的 LocaleProvider/useLocale、DropdownMenu/Button 与图标
  * [OUTPUT]: 导出 workspace-switcher 插件协议，向 sidebar-top 注册按站点语言显示名称/区域的工作区切换器并维护 Store 中的 workspace
  * [POS]: 工作台领域，侧边栏顶部工作区上下文插件，切换结果由共享 Store 通知其他订阅方
  */
 
 import {useCallback, useSyncExternalStore} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {
     Button,
     CheckIcon,

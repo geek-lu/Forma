@@ -1,11 +1,11 @@
 /**
- * [INPUT]: 依赖共享 UI 的 Button/CalendarIcon/ArrowRightIcon/useLocale、@forma/react Slot、查看订单回调与首页卡片插槽
+ * [INPUT]: 依赖共享 UI 的 Button/CalendarIcon/ArrowRightIcon/useLocale、@forma-mf/react Slot、查看订单回调与首页卡片插槽
  * [OUTPUT]: 导出 HomePageProps 与按语言渲染的 HomePage 布局：日期与订单入口 + home-kpis/home-trend/home-status/home-recent-orders 插槽
  * [POS]: 数据看板领域，home-page 插件的首页布局容器，卡片内容由独立 home-* 插件注入
  */
 
 import {useMemo} from 'react';
-import {Slot} from '@forma/react';
+import {Slot} from '@forma-mf/react';
 import {ArrowRightIcon, Button, CalendarIcon, useLocale} from '@forma-example/ui';
 
 export type HomePageProps = {onViewOrders: () => void};

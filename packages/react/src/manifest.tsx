@@ -5,7 +5,7 @@
  */
 
 import {useContext, useEffect, useMemo, useState, type ComponentType, type ReactNode} from 'react';
-import type {Manifest as Target, ManifestFailure} from '@forma/loader';
+import type {Manifest as Target, ManifestFailure} from '@forma-mf/loader';
 import {ManifestContext} from './provider.js';
 
 export type ManifestValue = {plugins: Target['plugins']; revision?: number};

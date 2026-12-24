@@ -1,12 +1,12 @@
 /**
  * [INPUT]: 依赖 createForma、真实 Cordis Context、SlotService 类型扩展和假插件
  * [OUTPUT]: 验证 Runtime 的清单幂等、修订顺序、失败恢复、清理与整体释放
- * [POS]: @forma/runtime 的集成测试，使用真实 Loader、Slot 与 Cordis Fiber
+ * [POS]: @forma-mf/runtime 的集成测试，使用真实 Loader、Slot 与 Cordis Fiber
  */
 
 import type {Context, Fiber} from 'cordis';
-import type {EntryPolicy, Plugin} from '@forma/loader';
-import type {} from '@forma/slot';
+import type {EntryPolicy, Plugin} from '@forma-mf/loader';
+import type {} from '@forma-mf/slot';
 import {afterEach, describe, expect, it} from 'vitest';
 import {createForma} from '../src';
 import type {Forma} from '../src';

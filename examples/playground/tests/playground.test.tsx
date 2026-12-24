@@ -6,9 +6,9 @@
  */
 
 import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
-import {FormaProvider} from '@forma/react';
-import {createForma} from '@forma/runtime';
-import type {Forma, ManifestFailure} from '@forma/runtime';
+import {FormaProvider} from '@forma-mf/react';
+import {createForma} from '@forma-mf/runtime';
+import type {Forma, ManifestFailure} from '@forma-mf/runtime';
 import {createBrowserRouter, RouterProvider} from 'react-router';
 import {afterAll, afterEach, beforeAll, beforeEach, expect, it, vi} from 'vitest';
 import * as placeholder from '../../plugins/workspace/app/src/placeholder';

@@ -6,7 +6,7 @@
 -->
 <svg width="1000" height="854" viewBox="0 0 1000 854" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cordis-zh-title cordis-zh-desc">
   <title id="cordis-zh-title">Forma 如何使用 Cordis</title>
-  <desc id="cordis-zh-desc">分层示意图：宿主与插件输入到 Forma 各包（@forma/runtime、@forma/loader、@forma/slot、@forma/service），它们构建在 Cordis 内核之上：Context 与服务、通过 inject 的依赖注入，以及通过 root.use 与 fiber.dispose 管理的 Fiber 生命周期。</desc>
+  <desc id="cordis-zh-desc">分层示意图：宿主与插件输入到 Forma 各包（@forma-mf/runtime、@forma-mf/loader、@forma-mf/slot、@forma-mf/service），它们构建在 Cordis 内核之上：Context 与服务、通过 inject 的依赖注入，以及通过 root.use 与 fiber.dispose 管理的 Fiber 生命周期。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#475569"/>
@@ -64,11 +64,11 @@
 
   <!-- 第二行：Forma 各包 -->
   <text x="36" y="288" class="section">FORMA 包 · CORDIS 集成层</text>
-  <text x="964" y="288" text-anchor="end" font-size="10" fill="#64748B">@forma/react 仅读取 Slot 快照（不直接调用 Cordis API）</text>
+  <text x="964" y="288" text-anchor="end" font-size="10" fill="#64748B">@forma-mf/react 仅读取 Slot 快照（不直接调用 Cordis API）</text>
 
   <!-- runtime -->
   <rect x="36" y="298" width="220" height="242" rx="14" class="card"/>
-  <text x="52" y="324" class="mono pkg" fill="#A78BFA">@forma/runtime</text>
+  <text x="52" y="324" class="mono pkg" fill="#A78BFA">@forma-mf/runtime</text>
   <text x="52" y="341" class="sub">宿主组装</text>
   <line x1="52" y1="350" x2="240" y2="350" stroke="#223047" stroke-width="1"/>
   <text x="52" y="374" class="mono code">new Context()</text>
@@ -82,7 +82,7 @@
 
   <!-- loader -->
   <rect x="272" y="298" width="220" height="242" rx="14" class="card"/>
-  <text x="288" y="324" class="mono pkg" fill="#38BDF8">@forma/loader</text>
+  <text x="288" y="324" class="mono pkg" fill="#38BDF8">@forma-mf/loader</text>
   <text x="288" y="341" class="sub">FIBER · 依赖驱动</text>
   <line x1="288" y1="350" x2="476" y2="350" stroke="#223047" stroke-width="1"/>
   <text x="288" y="374" class="mono code">root.use(plugin, config)</text>
@@ -96,7 +96,7 @@
 
   <!-- slot -->
   <rect x="508" y="298" width="220" height="242" rx="14" class="card"/>
-  <text x="524" y="324" class="mono pkg" fill="#34D399">@forma/slot</text>
+  <text x="524" y="324" class="mono pkg" fill="#34D399">@forma-mf/slot</text>
   <text x="524" y="341" class="sub">服务 · EFFECT 清理</text>
   <line x1="524" y1="350" x2="712" y2="350" stroke="#223047" stroke-width="1"/>
   <text x="524" y="374" class="mono code">SlotService extends Service</text>
@@ -110,7 +110,7 @@
 
   <!-- service -->
   <rect x="744" y="298" width="220" height="242" rx="14" class="card"/>
-  <text x="760" y="324" class="mono pkg" fill="#FBBF24">@forma/service</text>
+  <text x="760" y="324" class="mono pkg" fill="#FBBF24">@forma-mf/service</text>
   <text x="760" y="341" class="sub">可选宿主服务</text>
   <line x1="760" y1="350" x2="948" y2="350" stroke="#223047" stroke-width="1"/>
   <text x="760" y="374" class="mono code">root.provide(name, value)</text>
@@ -166,7 +166,7 @@
 
   <rect x="36" y="780" width="172" height="44" rx="12" class="card"/>
   <text x="122" y="799" text-anchor="middle" class="mono chipline">manifest → import</text>
-  <text x="122" y="814" text-anchor="middle" class="chipdesc">由 @forma/loader 导入</text>
+  <text x="122" y="814" text-anchor="middle" class="chipdesc">由 @forma-mf/loader 导入</text>
   <path d="M215 798L219 802L215 806" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
   <rect x="225" y="780" width="172" height="44" rx="12" class="card"/>

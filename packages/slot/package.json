@@ -21,7 +21,7 @@
   "files": [
     "dist"
   ],
-  "name": "@forma/slot",
+  "name": "@forma-mf/slot",
   "description": "Named UI contribution registry and Cordis slot service for Forma.",
   "keywords": [
     "forma",

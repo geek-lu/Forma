@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 获取的 slot/router/locale、共享 UI 的 LocaleProvider/useLocale、导航图标、ChevronDownIcon 与 cn
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、插件从 ctx 获取的 slot/router/locale、共享 UI 的 LocaleProvider/useLocale、导航图标、ChevronDownIcon 与 cn
  * [OUTPUT]: 导出 workspace-menu 插件协议，激活时向 sidebar-menu 注册随站点语言切换的可折叠分组导航与路由高亮
  * [POS]: 工作台领域，侧边栏主导航远程插件，按路由自动展开当前分组，菜单分组为模块常量
  */
@@ -7,7 +7,7 @@
 import {useCallback, useEffect, useState, useSyncExternalStore} from 'react';
 import type {ComponentType, SVGProps} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {
     BarChart3Icon,
     BoxesIcon,

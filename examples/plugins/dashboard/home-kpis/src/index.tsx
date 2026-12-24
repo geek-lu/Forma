@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 读取的 slot/store/locale、共享 UI 的 Card/Badge/图标/LocaleProvider/useLocale 与共享订单 Store
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、插件从 ctx 读取的 slot/store/locale、共享 UI 的 Card/Badge/图标/LocaleProvider/useLocale 与共享订单 Store
  * [OUTPUT]: 导出 home-kpis 插件协议，向 home-kpis 插槽注册经 LocaleProvider 包裹的四张本地化 KPI 指标卡
  * [POS]: 数据看板领域，首页关键指标卡片插件，只读订单 Store 计算成交额、订单数、待发货与履约完成率
  */
@@ -7,7 +7,7 @@
 import {useCallback, useSyncExternalStore} from 'react';
 import type {ReactNode} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {
     Badge,
     Card,

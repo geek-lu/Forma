@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 读取的 slot/router/store/business.locale、共享 UI 的 Dialog/Button/Input/LocaleProvider/useLocale 与图标
+ * [INPUT]: 依赖 Cordis Context、@forma-mf/slot 类型扩展、插件从 ctx 读取的 slot/router/store/business.locale、共享 UI 的 Dialog/Button/Input/LocaleProvider/useLocale 与图标
  * [OUTPUT]: 导出 quick-actions 插件协议，激活时向 sidebar-footer 注册由 LocaleProvider 包裹的新建订单、导出订单与系统设置入口
  * [POS]: 订单领域，侧边栏底部快捷功能远程插件，通过共享 Store 写入订单并导出 CSV，不导入其他插件源码
  */
@@ -7,7 +7,7 @@
 import {useId, useState} from 'react';
 import type {FormEvent} from 'react';
 import type {Context} from 'cordis';
-import type {} from '@forma/slot';
+import type {} from '@forma-mf/slot';
 import {
     Button,
     Dialog,

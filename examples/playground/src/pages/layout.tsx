@@ -4,7 +4,7 @@
  * [POS]: 宿主顶层布局，负责挂载共享插件
  */
 
-import {Manifest, Slot} from '@forma/react';
+import {Manifest, Slot} from '@forma-mf/react';
 import {Outlet} from 'react-router';
 import shared from '../manifests/shared.json';
 import {manifestUI} from './manifest-ui';

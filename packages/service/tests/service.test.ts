@@ -2,7 +2,7 @@ import {describe, expect, it, vi} from 'vitest';
 import {Context} from 'cordis';
 import {createHttp, createI18n, createStore, installServices} from '../src/index.js';
 
-describe('@forma/service', () => {
+describe('@forma-mf/service', () => {
     it('按命名空间查找语言包，支持回退、插值和切换订阅', async () => {
         const i18n = createI18n({
             locale: 'zh-CN',

@@ -1,13 +1,13 @@
 # Services
 
-Forma's runtime installs only the Slot service. Everything else a plugin can depend on (`http`, `store`, `router`, `events`, `logger`, or host-defined capabilities) is provided explicitly by the host on the root Context. `@forma/service` bundles the optional utilities the playground uses.
+Forma's runtime installs only the Slot service. Everything else a plugin can depend on (`http`, `store`, `router`, `events`, `logger`, or host-defined capabilities) is provided explicitly by the host on the root Context. `@forma-mf/service` bundles the optional utilities the playground uses.
 
 ## Installing host services explicitly
 
 `installServices(root, bindings)` from `packages/service/src/install.ts` provides each entry of `bindings` on the root Context with `root.provide(name, value)`. It returns an async disposer that removes the bindings in reverse order exactly once, so repeated calls are safe.
 
 ```ts
-import {createHttp, createStore, installLogger, installServices} from '@forma/service';
+import {createHttp, createStore, installLogger, installServices} from '@forma-mf/service';
 import type {Context} from 'cordis';
 
 export function installHostServices(root: Context) {
@@ -30,9 +30,9 @@ This mirrors `examples/playground/src/services.ts`, which additionally provides 
 | Name | Kind in the playground | Provided by |
 | --- | --- | --- |
 | `slot` | Top-level | Forma itself (`new SlotService(root, 'slot', {exclusive: ['root']})`) |
-| `http` | Top-level | `createHttp` from `@forma/service` |
+| `http` | Top-level | `createHttp` from `@forma-mf/service` |
 | `store` | Top-level | `createStore` (the playground seeds a shared order store) |
-| `router` | Top-level | A host adapter around React Router (see below); not exported by `@forma/service` |
+| `router` | Top-level | A host adapter around React Router (see below); not exported by `@forma-mf/service` |
 | `events` | Top-level | Cordis's built-in event service, `root.events` |
 | `logger` | Top-level | Cordis's built-in logger service, `root.logger`; `installLogger` attaches an output exporter |
 
@@ -59,7 +59,7 @@ export type HttpService = {
 `HttpRequest` is `{url, method, headers: Headers, body?, signal?}`; `HttpRequestOptions` is `{method?, headers?, body?, signal?}`. Relative URLs are resolved with `new URL(url, baseUrl)` when `baseUrl` is set. The default transport calls `fetch` and parses the response: `204` yields `null`, a JSON content type is parsed with `response.json()`, and anything else with `response.text()`. The parsed HTTP status is not interpreted: non-2xx responses do not throw by themselves, and response interceptors decide what counts as a business error.
 
 ```ts
-import {createHttp} from '@forma/service';
+import {createHttp} from '@forma-mf/service';
 
 type Order = {orderNumber: string; amount: number};
 
@@ -89,7 +89,7 @@ const created = await http.post<Order>('/orders', JSON.stringify({orderNumber: '
 - Response interceptors receive an `HttpResponse` (`{status, statusText, headers, data, raw?}`). `request` returns `result.data` when the final value still looks like an `HttpResponse` (`status` and `data` present), and returns the interceptor's value as-is when it transforms the response into something else. The service tests in `packages/service/tests/service.test.ts` demonstrate this.
 - Pass `transport` (or `fetch`) to replace the network layer entirely, which is useful in tests or non-browser hosts.
 
-Plugins consume it through `inject`. `@forma/service` does not augment the Cordis `Context` type, so a plugin types the top-level services it uses (the playground plugins intersect `Context` with the shape they need):
+Plugins consume it through `inject`. `@forma-mf/service` does not augment the Cordis `Context` type, so a plugin types the top-level services it uses (the playground plugins intersect `Context` with the shape they need):
 
 ```ts
 import type {Context} from 'cordis';
@@ -128,7 +128,7 @@ The playground's `order-detail` plugin (`examples/plugins/orders/order-detail/sr
 There is no persistence and no React dependency. Subscribers are notified with no arguments when a key under their prefix changes, so React components typically read the value again through `useSyncExternalStore`.
 
 ```ts
-import {createStore} from '@forma/service';
+import {createStore} from '@forma-mf/service';
 
 const store = createStore();
 const orders = store.namespace('orders');
@@ -171,7 +171,7 @@ Records are formatted as `[scope] [logger-name] message` via `CordisLogger.forma
 `createLogger` returns a standalone `Logger` with `debug`, `info`, `warn`, `error`, and `child(scope)`. Options are `{scope?, output?, colors?}`; `colors` defaults to `true` here. `child` composes scopes with `/`. It does not touch Cordis.
 
 ```ts
-import {createLogger, installLogger} from '@forma/service';
+import {createLogger, installLogger} from '@forma-mf/service';
 import type {Context} from 'cordis';
 
 export function setupLogging(root: Context) {
@@ -185,7 +185,7 @@ orderLog.info('order loaded', {orderNumber: 'A-001'});
 
 ## Router service contract
 
-`@forma/service` does not export a router. `router` is a top-level service name reserved by the default list, and the host decides how to implement it. The contract used by the playground plugins is defined by `routerService` in `examples/playground/src/services.ts`:
+`@forma-mf/service` does not export a router. `router` is a top-level service name reserved by the default list, and the host decides how to implement it. The contract used by the playground plugins is defined by `routerService` in `examples/playground/src/services.ts`:
 
 | Member | Signature | Semantics |
 | --- | --- | --- |

@@ -1,9 +1,9 @@
 {
-  "name": "@forma/playground",
+  "name": "@forma-mf/playground",
   "private": true,
   "type": "module",
   "scripts": {
-    "build:packages": "pnpm --dir ../.. --filter @forma/slot --filter @forma/service --filter @forma/loader --filter @forma/runtime --filter @forma/react run build",
+    "build:packages": "pnpm --dir ../.. --filter @forma-mf/slot --filter @forma-mf/service --filter @forma-mf/loader --filter @forma-mf/runtime --filter @forma-mf/react run build",
     "build:plugins": "pnpm run build:packages && pnpm --dir ../.. --filter './examples/plugins/*/*' run build",
     "predev": "pnpm run build:plugins",
     "dev": "vite",
@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@forma-example/ui": "workspace:*",
-    "@forma/react": "workspace:*",
-    "@forma/runtime": "workspace:*",
-    "@forma/service": "workspace:*",
-    "@forma/slot": "workspace:*",
+    "@forma-mf/react": "workspace:*",
+    "@forma-mf/runtime": "workspace:*",
+    "@forma-mf/service": "workspace:*",
+    "@forma-mf/slot": "workspace:*",
     "cordis": "4.0.0-rc.15",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

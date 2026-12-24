@@ -4,8 +4,8 @@
  * [POS]: 浏览器启动入口，热更新时释放视图、路由、插件及宿主服务
  */
 
-import {FormaProvider} from '@forma/react';
-import {createForma} from '@forma/runtime';
+import {FormaProvider} from '@forma-mf/react';
+import {createForma} from '@forma-mf/runtime';
 import {createRoot} from 'react-dom/client';
 import {createBrowserRouter, RouterProvider} from 'react-router';
 import {routes} from './app';

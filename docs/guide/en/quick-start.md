@@ -13,19 +13,19 @@ This chapter shows how to use Forma in your own React project through npm packag
 ## 1. Install the packages
 
 ```sh
-npm install @forma/runtime @forma/react @forma/service cordis@4.0.0-rc.15 react react-dom
+npm install @forma-mf/runtime @forma-mf/react @forma-mf/service cordis@4.0.0-rc.15 react react-dom
 ```
 
-Install `@forma/slot` explicitly when you author plugins and need the `ctx.slot` type augmentation:
+Install `@forma-mf/slot` explicitly when you author plugins and need the `ctx.slot` type augmentation:
 
 ```sh
-npm install @forma/slot
+npm install @forma-mf/slot
 ```
 
 ## 2. Create the runtime
 
 ```ts
-import {createForma} from '@forma/runtime';
+import {createForma} from '@forma-mf/runtime';
 
 declare const System: {import(url: string): Promise<unknown>};
 
@@ -44,7 +44,7 @@ export const forma = createForma({
 
 ```tsx
 import {createRoot} from 'react-dom/client';
-import {FormaProvider, Manifest, Slot} from '@forma/react';
+import {FormaProvider, Manifest, Slot} from '@forma-mf/react';
 import {forma} from './forma';
 
 const manifest = {
@@ -69,7 +69,7 @@ The manifest selects the plugins to activate. Each plugin entry is a versioned r
 The runtime does not force HTTP, Store, Router, or other capabilities on the host. Install only the services your plugins inject:
 
 ```ts
-import {createHttp, createStore, installServices} from '@forma/service';
+import {createHttp, createStore, installServices} from '@forma-mf/service';
 
 const disposeServices = installServices(forma.root, {
     http: createHttp({baseUrl: location.origin}),

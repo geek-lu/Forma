@@ -39,7 +39,7 @@ jobs:
           else
             export VITE_BASE_PATH="/${GITHUB_REPOSITORY#*/}/"
           fi
-          pnpm --filter @forma/playground build
+          pnpm --filter @forma-mf/playground build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

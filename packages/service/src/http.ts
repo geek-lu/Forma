@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 接收请求配置、请求拦截器、响应拦截器和可替换传输器
  * [OUTPUT]: 导出可定制的 HTTP 服务、请求类型、响应类型和创建工厂
- * [POS]: @forma/service 的 HTTP 能力层，不解释业务响应体和业务状态码
+ * [POS]: @forma-mf/service 的 HTTP 能力层，不解释业务响应体和业务状态码
  */
 
 export type HttpRequest = {

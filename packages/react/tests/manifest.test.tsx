@@ -2,7 +2,7 @@
 /**
  * [INPUT]: 依赖 React、Testing Library、公开适配器入口和可控的清单提交函数
  * [OUTPUT]: 验证同步对象、异步加载、父子合并、取消、拒绝与重试
- * [POS]: @forma/react 的清单组件契约测试，真实插件装卸由 playground 覆盖
+ * [POS]: @forma-mf/react 的清单组件契约测试，真实插件装卸由 playground 覆盖
  */
 
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';

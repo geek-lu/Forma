@@ -21,7 +21,7 @@
   "files": [
     "dist"
   ],
-  "name": "@forma/runtime",
+  "name": "@forma-mf/runtime",
   "description": "A lifecycle-first runtime composition foundation for React micro-frontends.",
   "keywords": [
     "forma",
@@ -42,9 +42,9 @@
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "@forma/loader": "workspace:*",
-    "@forma/service": "workspace:*",
-    "@forma/slot": "workspace:*",
+    "@forma-mf/loader": "workspace:*",
+    "@forma-mf/service": "workspace:*",
+    "@forma-mf/slot": "workspace:*",
     "cordis": "4.0.0-rc.15"
   }
 }
