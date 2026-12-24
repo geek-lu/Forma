@@ -1,10 +1,11 @@
 /**
- * [INPUT]: 依赖 Cordis、SlotService、Loader、宿主导入函数与入口来源策略
- * [OUTPUT]: 组装 root、slot、Loader，并暴露清单应用、失败与 active record 查询
+ * [INPUT]: 依赖 Cordis、SlotService、Loader、I18n 工厂、宿主导入函数与入口来源策略
+ * [OUTPUT]: 组装 root、slot、i18n、Loader，并暴露清单应用、失败与 active record 查询
  * [POS]: @forma/runtime 的装配层，不解释插件协议或 UI
  */
 
-import {createLoader} from '@forma/loader';
+import {createLoader, DEFAULT_TOP_LEVEL_SERVICES} from '@forma/loader';
+import {createI18n} from '@forma/service';
 import {SlotService} from '@forma/slot';
 import {Context} from 'cordis';
 
@@ -18,8 +19,13 @@ export class Forma implements IForma {
     private readonly loader: Loader;
     private readonly stack = new AsyncDisposableStack();
 
-    constructor({importModule, entryPolicy, topLevelServices}: FormaOptions) {
-        this.loader = createLoader(this.root, importModule, entryPolicy, topLevelServices);
+    constructor({importModule, entryPolicy, topLevelServices, i18n}: FormaOptions) {
+        const services = [...(topLevelServices ?? DEFAULT_TOP_LEVEL_SERVICES)];
+        if (i18n) {
+            this.root.provide('i18n', createI18n(i18n));
+            services.push('i18n');
+        }
+        this.loader = createLoader(this.root, importModule, entryPolicy, services);
         this.stack.adopt(this.root.fiber, fiber => fiber.dispose());
         this.stack.adopt(this.loader, loader => loader.dispose());
     }

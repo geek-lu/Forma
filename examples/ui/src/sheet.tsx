@@ -8,6 +8,7 @@ import type {ComponentProps} from 'react';
 import * as SheetPrimitive from '@radix-ui/react-dialog';
 import {XIcon} from 'lucide-react';
 import {cn} from './lib/utils';
+import {useLocale} from './i18n';
 
 function Sheet({...props}: ComponentProps<typeof SheetPrimitive.Root>) {
     return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -48,6 +49,7 @@ function SheetContent({
     side?: 'top' | 'right' | 'bottom' | 'left';
     showCloseButton?: boolean;
 }) {
+    const {t} = useLocale();
     return (
         <SheetPortal>
             <SheetOverlay />
@@ -67,7 +69,7 @@ function SheetContent({
                 {showCloseButton && (
                     <SheetPrimitive.Close className="absolute top-4 right-4 rounded-md opacity-70 transition-opacity outline-hidden hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
                         <XIcon />
-                        <span className="sr-only">关闭</span>
+                        <span className="sr-only">{t('关闭', 'Close')}</span>
                     </SheetPrimitive.Close>
                 )}
             </SheetPrimitive.Content>

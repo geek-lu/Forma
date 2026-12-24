@@ -1,5 +1,10 @@
 {
   "plugins": {
+    "locale-switch": {
+      "name": "locale-switch",
+      "version": "1.0.0",
+      "entry": "/plugins/locale-switch/1.0.0/index.js"
+    },
     "order-detail": {
       "name": "order-detail",
       "version": "1.1.0",
@@ -35,6 +40,16 @@
       "name": "workspace-tabs",
       "version": "1.0.0",
       "entry": "/plugins/workspace-tabs/1.0.0/index.js"
+    },
+    "docs": {
+      "name": "docs",
+      "version": "1.0.0",
+      "entry": "/plugins/docs/1.0.0/index.js"
+    },
+    "github-link": {
+      "name": "github-link",
+      "version": "1.0.0",
+      "entry": "/plugins/github-link/1.0.0/index.js"
     },
     "quick-actions": {
       "name": "quick-actions",

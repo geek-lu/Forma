@@ -13,7 +13,7 @@ Forma 用 Cordis 管理插件 Fiber，用 Manifest 驱动远程入口，用 Slot
 
 ## 设计边界
 
-宿主显式提供基础服务。插件声明 `inject`，通过 Slot 注册视图，通过 `ctx.provide` 发布业务服务。业务调用依赖接口，例如 `ctx.business.orderDetail.open(orderNumber)`，不依赖事件名或组件层级。Loader 负责清单校验、依赖激活、替换、失败报告和 Fiber 生命周期。
+宿主显式提供基础服务。Forma 可选提供 `i18n`，宿主启用后初始化语言与资源加载策略，插件通过 `inject = ['i18n']` 注册自己的命名空间语言包并订阅切换。其他插件声明 `inject`，通过 Slot 注册视图，通过 `ctx.provide` 发布业务服务。业务调用依赖接口，例如 `ctx.business.orderDetail.open(orderNumber)`，不依赖事件名或组件层级。Loader 负责清单校验、依赖激活、替换、失败报告和 Fiber 生命周期。
 
 ## 开发命令
 

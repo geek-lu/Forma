@@ -10,13 +10,39 @@ import {describe, it, expect} from 'vitest';
 import * as app from '../../plugins/workspace/app/src';
 import * as reminders from '../../plugins/messages/global-reminders/src';
 
+function createLocaleStub() {
+    let locale: 'zh' | 'en' = 'zh';
+    const listeners = new Set<() => void>();
+    return {
+        get: () => locale,
+        set: (next: 'zh' | 'en') => {
+            locale = next;
+            listeners.forEach(listener => listener());
+        },
+        toggle: () => {
+            locale = locale === 'zh' ? 'en' : 'zh';
+            listeners.forEach(listener => listener());
+        },
+        subscribe: (listener: () => void) => {
+            listeners.add(listener);
+            return () => listeners.delete(listener);
+        },
+    };
+}
+
 describe('plugin lifecycle', () => {
     it.each([
         {plugin: reminders, slotName: 'topbar-actions'},
         {plugin: app, slotName: 'root'},
     ])('$plugin.name 等待 slot 服务就绪后再注册', async ({plugin, slotName}) => {
         const root = new Context();
-        const fiber = root.use(plugin);
+        root.reflect.namespace('business');
+        root.provide('business:locale', createLocaleStub());
+        // Loader 会把插件业务依赖规范化为 business:*，这里直接使用真实入口时补上同形作用域。
+        const fiber = root.use({
+            ...plugin,
+            inject: plugin.inject.map(name => name === 'slot' ? name : `business:${name}`),
+        });
         await fiber;
         expect(fiber.isReady).toBe(false);
 

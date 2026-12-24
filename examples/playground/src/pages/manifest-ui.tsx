@@ -1,14 +1,15 @@
 /**
- * [INPUT]: 依赖 @forma/react 的 ManifestErrorProps 与共享界面组件
- * [OUTPUT]: 提供 PageLoading、manifestUI 和 ManifestAlert，显示页面切换、失败信息与重试操作
- * [POS]: 运营台清单反馈视图，插件装配由 @forma/react 的 Manifest 负责
+ * [INPUT]: 依赖 @forma/react 的 ManifestErrorProps、共享界面组件与 useLocale
+ * [OUTPUT]: 提供 PageLoading、manifestUI 和按站点语言显示文案的 ManifestAlert
+ * [POS]: 运营台清单反馈视图，渲染时位于 app 插件的 LocaleProvider 内，插件装配由 @forma/react 的 Manifest 负责
  */
 
 import {useEffect} from 'react';
 import type {ManifestErrorProps} from '@forma/react';
-import {Alert, AlertDescription, AlertTitle, Button} from '@forma-example/ui';
+import {Alert, AlertDescription, AlertTitle, Button, useLocale} from '@forma-example/ui';
 
 export function PageLoading() {
+    const {t} = useLocale();
     return (
         <div
             role="status"
@@ -17,7 +18,7 @@ export function PageLoading() {
         >
             <div className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground shadow-lg">
                 <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
-                正在加载页面…
+                {t('正在加载页面…', 'Loading page…')}
             </div>
         </div>
     );
@@ -29,6 +30,7 @@ export const manifestUI = {
 };
 
 export function ManifestAlert({error, failures, retry}: ManifestErrorProps) {
+    const {t} = useLocale();
     useEffect(() => {
         if (error) console.error('[Forma] 清单加载失败', error);
         for (const failure of failures) {
@@ -39,7 +41,7 @@ export function ManifestAlert({error, failures, retry}: ManifestErrorProps) {
     return (
         <div className="fixed top-4 left-1/2 z-[100] w-[min(92vw,42rem)] -translate-x-1/2">
             <Alert variant="destructive" className="border-rose-200 bg-white shadow-lg">
-                <AlertTitle>清单应用失败</AlertTitle>
+                <AlertTitle>{t('清单应用失败', 'Failed to apply manifest')}</AlertTitle>
                 <AlertDescription>
                     {error && <p>{error.message}</p>}
                     <ul className="mt-1 grid gap-1.5">
@@ -50,7 +52,7 @@ export function ManifestAlert({error, failures, retry}: ManifestErrorProps) {
                             </li>
                         ))}
                     </ul>
-                    <Button size="sm" onClick={retry}>重试</Button>
+                    <Button size="sm" onClick={retry}>{t('重试', 'Retry')}</Button>
                 </AlertDescription>
             </Alert>
         </div>

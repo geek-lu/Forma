@@ -1,0 +1,92 @@
+/* highlight.js token colors for documentation code blocks (dark palette). */
+.forma-code {
+    background-color: #0d1117;
+    border-color: #30363d;
+}
+
+.forma-code code.hljs {
+    display: block;
+    color: #e6edf3;
+    background: transparent;
+}
+
+.forma-code .hljs-comment,
+.forma-code .hljs-quote {
+    color: #8b949e;
+    font-style: italic;
+}
+
+.forma-code .hljs-keyword,
+.forma-code .hljs-selector-tag,
+.forma-code .hljs-subst,
+.forma-code .hljs-doctag,
+.forma-code .hljs-meta .hljs-keyword {
+    color: #ff7b72;
+}
+
+.forma-code .hljs-string,
+.forma-code .hljs-regexp,
+.forma-code .hljs-addition,
+.forma-code .hljs-attribute {
+    color: #a5d6ff;
+}
+
+.forma-code .hljs-number,
+.forma-code .hljs-literal,
+.forma-code .hljs-symbol,
+.forma-code .hljs-bullet,
+.forma-code .hljs-variable,
+.forma-code .hljs-template-variable {
+    color: #79c0ff;
+}
+
+.forma-code .hljs-title,
+.forma-code .hljs-title.function_,
+.forma-code .hljs-section,
+.forma-code .hljs-selector-id {
+    color: #d2a8ff;
+}
+
+.forma-code .hljs-type,
+.forma-code .hljs-title.class_,
+.forma-code .hljs-built_in {
+    color: #ffa657;
+}
+
+.forma-code .hljs-tag,
+.forma-code .hljs-name,
+.forma-code .hljs-selector-class {
+    color: #7ee787;
+}
+
+.forma-code .hljs-attr,
+.forma-code .hljs-property,
+.forma-code .hljs-params {
+    color: #79c0ff;
+}
+
+.forma-code .hljs-meta {
+    color: #8b949e;
+}
+
+.forma-code .hljs-deletion {
+    color: #ffdcd7;
+    background-color: #67060c;
+}
+
+.forma-code .hljs-addition {
+    color: #aff5b4;
+    background-color: #033a16;
+}
+
+.forma-code .hljs-emphasis {
+    font-style: italic;
+}
+
+.forma-code .hljs-strong {
+    font-weight: 600;
+}
+
+.forma-code .hljs-link {
+    text-decoration: underline;
+}

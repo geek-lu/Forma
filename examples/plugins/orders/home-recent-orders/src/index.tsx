@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 Cordis 注入的 slot/router/store/orderDetail、共享 UI 与订单类型契约
- * [OUTPUT]: 导出 home-recent-orders 插件协议，向 home-recent-orders 插槽注册最近订单卡片并调用 business.orderDetail
+ * [INPUT]: 依赖 Cordis 注入的 slot/router/store/orderDetail/business.locale、共享 UI 与 LocaleProvider/useLocale 及订单类型契约
+ * [OUTPUT]: 导出 home-recent-orders 插件协议，向 home-recent-orders 插槽注册由 LocaleProvider 包裹的最近订单卡片并调用 business.orderDetail
  * [POS]: 订单领域，首页最近订单卡片插件，订阅订单 Store，通过 orderDetail 打开详情
  */
 
@@ -14,7 +14,11 @@ import {
     Badge,
     Button,
     Card,
+    LocaleProvider,
     cn,
+    useLocale,
+    type Locale,
+    type LocaleService,
 } from '@forma-example/ui';
 
 type RouterLike = {
@@ -38,6 +42,10 @@ type RecentContext = Context & {
     router: RouterLike;
     store: StoreLike;
     orderDetail: Context['business']['orderDetail'];
+};
+
+type LocalizedContext = Context & {
+    business: {locale: LocaleService};
 };
 
 const ORDERS_KEY = 'orders';
@@ -70,19 +78,32 @@ function statusTone(status: string) {
     return statusTones[status] ?? 'border-zinc-200 bg-zinc-50 text-zinc-600';
 }
 
-function formatCurrency(value: number) {
-    return new Intl.NumberFormat('zh-CN', {
+const STATUS_LABELS: Record<string, [string, string]> = {
+    '待付款': ['待付款', 'Awaiting payment'],
+    '待发货': ['待发货', 'Awaiting shipment'],
+    '已支付': ['已支付', 'Paid'],
+    '已发货': ['已发货', 'Shipped'],
+    '已完成': ['已完成', 'Completed'],
+};
+
+function statusLabel(status: string, t: (zh: string, en: string) => string) {
+    const labels = STATUS_LABELS[status];
+    return labels ? t(labels[0], labels[1]) : status;
+}
+
+function formatCurrency(value: number, locale: Locale) {
+    return new Intl.NumberFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
         style: 'currency',
         currency: 'CNY',
         minimumFractionDigits: 2,
     }).format(value);
 }
 
-function formatDate(value?: string) {
+function formatDate(value: string | undefined, locale: Locale) {
     if (!value) return '—';
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat('zh-CN', {
+    return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
@@ -95,6 +116,7 @@ function createRecentOrders(ctx: RecentContext) {
     const {router, store} = ctx;
     const orderDetail = ctx.business.orderDetail;
     return function RecentOrders() {
+        const {locale, t} = useLocale();
         const subscribe = useCallback((listener: () => void) => store.subscribe(listener), [store]);
         const getOrders = useCallback(() => store.get<OrderLike[]>(ORDERS_KEY) ?? EMPTY_ORDERS, [store]);
         const orders = useSyncExternalStore(subscribe, getOrders, getOrders);
@@ -104,11 +126,11 @@ function createRecentOrders(ctx: RecentContext) {
             <Card className="gap-0 overflow-hidden rounded-xl border-zinc-200 py-0 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 sm:px-5">
                     <div>
-                        <p className="text-xs font-medium text-zinc-500">订单动态</p>
-                        <h2 className="mt-1 text-base font-semibold tracking-tight text-zinc-950">最近订单</h2>
+                        <p className="text-xs font-medium text-zinc-500">{t('订单动态', 'Order activity')}</p>
+                        <h2 className="mt-1 text-base font-semibold tracking-tight text-zinc-950">{t('最近订单', 'Recent orders')}</h2>
                     </div>
                     <Button variant="outline" size="sm" onClick={() => router.push('/order')}>
-                        全部订单
+                        {t('全部订单', 'All orders')}
                         <ArrowRightIcon />
                     </Button>
                 </div>
@@ -117,19 +139,19 @@ function createRecentOrders(ctx: RecentContext) {
                     <table className="w-full border-collapse text-left">
                         <thead>
                             <tr className="border-b border-zinc-200 bg-zinc-50/70 text-xs text-zinc-500">
-                                <th className="px-4 py-3 font-medium sm:px-5">订单号</th>
-                                <th className="px-3 py-3 font-medium">客户</th>
-                                <th className="px-3 py-3 font-medium">金额</th>
-                                <th className="hidden px-3 py-3 font-medium sm:table-cell">状态</th>
-                                <th className="hidden px-3 py-3 font-medium md:table-cell">下单时间</th>
-                                <th className="hidden px-4 py-3 text-right font-medium sm:table-cell sm:px-5">操作</th>
+                                <th className="px-4 py-3 font-medium sm:px-5">{t('订单号', 'Order number')}</th>
+                                <th className="px-3 py-3 font-medium">{t('客户', 'Customer')}</th>
+                                <th className="px-3 py-3 font-medium">{t('金额', 'Amount')}</th>
+                                <th className="hidden px-3 py-3 font-medium sm:table-cell">{t('状态', 'Status')}</th>
+                                <th className="hidden px-3 py-3 font-medium md:table-cell">{t('下单时间', 'Order time')}</th>
+                                <th className="hidden px-4 py-3 text-right font-medium sm:table-cell sm:px-5">{t('操作', 'Actions')}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-zinc-100">
                             {recent.length === 0 ? (
                                 <tr>
                                     <td colSpan={6} className="px-4 py-10 text-center text-sm text-zinc-500">
-                                        暂无订单数据，订单列表插件加载后会出现在这里。
+                                        {t('暂无订单数据，订单列表插件加载后会出现在这里。', 'No order data yet. Orders will appear here once the order list plugin loads.')}
                                     </td>
                                 </tr>
                             ) : recent.map(order => (
@@ -153,15 +175,15 @@ function createRecentOrders(ctx: RecentContext) {
                                         </div>
                                     </td>
                                     <td className="px-3 py-3 text-sm font-medium text-zinc-900 tabular-nums">
-                                        {formatCurrency(order.amount)}
+                                        {formatCurrency(order.amount, locale)}
                                     </td>
                                     <td className="hidden px-3 py-3 sm:table-cell">
                                         <Badge variant="outline" className={cn('rounded-full px-2', statusTone(order.status))}>
-                                            {order.status}
+                                            {statusLabel(order.status, t)}
                                         </Badge>
                                     </td>
                                     <td className="hidden px-3 py-3 text-xs text-zinc-500 md:table-cell">
-                                        {formatDate(order.createdAt)}
+                                        {formatDate(order.createdAt, locale)}
                                     </td>
                                     <td className="hidden px-4 py-3 text-right sm:table-cell sm:px-5">
                                         <Button
@@ -169,7 +191,7 @@ function createRecentOrders(ctx: RecentContext) {
                                             variant="ghost"
                                             size="icon-sm"
                                             className="text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
-                                            aria-label={'查看订单 ' + order.orderNumber}
+                                            aria-label={t('查看订单', 'View order') + ' ' + order.orderNumber}
                                             onClick={() => orderDetail.open(order.orderNumber)}
                                         >
                                             <ArrowRightIcon />
@@ -186,8 +208,17 @@ function createRecentOrders(ctx: RecentContext) {
 }
 
 export const name = 'home-recent-orders';
-export const inject = ['slot', 'router', 'store', 'orderDetail'];
+export const inject = ['slot', 'router', 'store', 'orderDetail', 'locale'];
 
 export function apply(ctx: RecentContext) {
-    ctx.slot.register('home-recent-orders', Object.assign(createRecentOrders(ctx), {displayName: name}));
+    const {locale} = (ctx as unknown as LocalizedContext).business;
+    const RecentOrders = createRecentOrders(ctx);
+    function RecentOrdersRoot() {
+        return (
+            <LocaleProvider service={locale}>
+                <RecentOrders />
+            </LocaleProvider>
+        );
+    }
+    ctx.slot.register('home-recent-orders', Object.assign(RecentOrdersRoot, {displayName: name}));
 }

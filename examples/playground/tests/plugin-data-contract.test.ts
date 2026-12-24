@@ -129,6 +129,26 @@ let http: ReturnType<typeof createTestHttp>;
 let router: ReturnType<typeof createRouter>;
 installDomMocks();
 
+function createLocaleStub() {
+    let locale: 'zh' | 'en' = 'zh';
+    const listeners = new Set<() => void>();
+    return {
+        get: () => locale,
+        set: (next: 'zh' | 'en') => {
+            locale = next;
+            listeners.forEach(listener => listener());
+        },
+        toggle: () => {
+            locale = locale === 'zh' ? 'en' : 'zh';
+            listeners.forEach(listener => listener());
+        },
+        subscribe: (listener: () => void) => {
+            listeners.add(listener);
+            return () => listeners.delete(listener);
+        },
+    };
+}
+
 const row = (orderNumber: string) => {
     const element = document.querySelector<HTMLElement>(`[aria-label="订单 ${orderNumber}"]`);
     if (!element) throw new Error(`找不到订单行：${orderNumber}`);
@@ -161,6 +181,7 @@ beforeEach(() => {
     forma.root.provide('http', http.http);
     forma.root.provide('store', store);
     forma.root.provide('router', router);
+    forma.root.provide('business:locale', createLocaleStub());
 });
 
 afterEach(async () => {
@@ -195,7 +216,7 @@ describe('订单业务插件的六类传参链路', () => {
     });
 
     it('操作列只需要详情命令和插槽，打开与关闭浮层都不改 URL', async () => {
-        expect(orderActions.inject).toEqual(['orderDetail', 'slot']);
+        expect(orderActions.inject).toEqual(['orderDetail', 'slot', 'locale']);
         await forma.applyManifest(manifestFor(['order-list', 'order-detail'], 1));
         renderOrders();
         const detail = forma.root.business.orderDetail!;

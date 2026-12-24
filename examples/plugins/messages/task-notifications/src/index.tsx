@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 Cordis Context、插件从 ctx 获取的 slot/router、React useState 与 @forma-example/ui 的 Popover/Button/Badge/图标
- * [OUTPUT]: 导出 task-notifications 插件协议，向 topbar-actions 注册带未读计数的任务通知 Popover 中心
+ * [INPUT]: 依赖 Cordis Context、插件从 ctx 获取的 slot/router/locale、React useState 与 @forma-example/ui 的 Popover/Button/Badge/图标/LocaleProvider/useLocale
+ * [OUTPUT]: 导出 task-notifications 插件协议，向 topbar-actions 注册经 LocaleProvider 包裹、带未读计数与本地化文案的任务通知 Popover 中心
  * [POS]: 消息中心领域，顶栏任务通知入口，基于本地演示数据维护已读状态，并跳转订单路由
  */
 
@@ -11,11 +11,14 @@ import {
     Badge,
     BellIcon,
     Button,
+    LocaleProvider,
     Popover,
     PopoverContent,
     PopoverTrigger,
     Separator,
     cn,
+    useLocale,
+    type LocaleService,
 } from '@forma-example/ui';
 
 type RouterLike = {
@@ -28,6 +31,10 @@ type TaskNotificationsProps = {
 
 type TaskNotificationsContext = Context & {
     router: RouterLike;
+};
+
+type LocalizedContext = Context & {
+    business: {locale: LocaleService};
 };
 
 type TaskNotification = {
@@ -62,10 +69,29 @@ const initialNotifications: TaskNotification[] = [
     },
 ];
 
+const NOTIFICATION_TEXT_EN: Record<string, {title: string; description: string; time: string}> = {
+    'order-a-001': {
+        title: 'Order A-001 awaiting shipment',
+        description: 'The order is paid; the warehouse is arranging dispatch and carrier pickup.',
+        time: '5 minutes ago',
+    },
+    'order-a-008': {
+        title: 'New order A-008 paid',
+        description: 'The customer has paid and fulfillment can begin.',
+        time: '22 minutes ago',
+    },
+    'stock-cable-set': {
+        title: 'Stock alert: Cable management set',
+        description: 'Current stock is below the safety threshold; restock soon.',
+        time: '1 hour ago',
+    },
+};
+
 export const name = 'task-notifications';
-export const inject = ['slot', 'router'];
+export const inject = ['slot', 'router', 'locale'];
 
 function TaskNotifications({router}: TaskNotificationsProps) {
+    const {t} = useLocale();
     const [open, setOpen] = useState(false);
     const [notifications, setNotifications] = useState(initialNotifications);
     const unread = notifications.filter(item => !item.read).length;
@@ -98,7 +124,9 @@ function TaskNotifications({router}: TaskNotificationsProps) {
                     variant="ghost"
                     size="icon-sm"
                     className="relative"
-                    aria-label={unread > 0 ? `任务通知，${unread} 条未读` : '任务通知'}
+                    aria-label={unread > 0
+                        ? t(`任务通知，${unread} 条未读`, `Task notifications, ${unread} unread`)
+                        : t('任务通知', 'Task notifications')}
                 >
                     <BellIcon />
                     {unread > 0 && (
@@ -113,7 +141,7 @@ function TaskNotifications({router}: TaskNotificationsProps) {
             </PopoverTrigger>
             <PopoverContent align="end" className="w-[360px] max-w-[calc(100vw-2rem)] gap-0 p-0">
                 <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5">
-                    <h2 className="text-sm font-semibold text-slate-900">任务通知</h2>
+                    <h2 className="text-sm font-semibold text-slate-900">{t('任务通知', 'Task notifications')}</h2>
                     <Button
                         variant="ghost"
                         size="sm"
@@ -121,11 +149,13 @@ function TaskNotifications({router}: TaskNotificationsProps) {
                         disabled={unread === 0}
                         onClick={markAllRead}
                     >
-                        全部已读
+                        {t('全部已读', 'Mark all as read')}
                     </Button>
                 </div>
                 <ul className="max-h-80 overflow-y-auto py-1">
-                    {notifications.map(item => (
+                    {notifications.map(item => {
+                        const en = NOTIFICATION_TEXT_EN[item.id];
+                        return (
                         <li key={item.id}>
                             <button
                                 type="button"
@@ -148,19 +178,20 @@ function TaskNotifications({router}: TaskNotificationsProps) {
                                             'truncate text-sm',
                                             item.read ? 'font-normal text-slate-600' : 'font-medium text-slate-900',
                                         )}>
-                                            {item.title}
+                                            {t(item.title, en?.title ?? item.title)}
                                         </span>
                                         <span className="shrink-0 text-[11px] whitespace-nowrap text-muted-foreground">
-                                            {item.time}
+                                            {t(item.time, en?.time ?? item.time)}
                                         </span>
                                     </span>
                                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                                        {item.description}
+                                        {t(item.description, en?.description ?? item.description)}
                                     </span>
                                 </span>
                             </button>
                         </li>
-                    ))}
+                        );
+                    })}
                 </ul>
                 <Separator />
                 <div className="p-1.5">
@@ -169,7 +200,7 @@ function TaskNotifications({router}: TaskNotificationsProps) {
                         className="h-8 w-full text-sm text-slate-700"
                         onClick={viewAll}
                     >
-                        查看全部任务
+                        {t('查看全部任务', 'View all tasks')}
                     </Button>
                 </div>
             </PopoverContent>
@@ -179,8 +210,13 @@ function TaskNotifications({router}: TaskNotificationsProps) {
 
 export function apply(ctx: Context) {
     const router = (ctx as TaskNotificationsContext).router;
-    ctx.slot.register('topbar-actions', Object.assign(
-        () => <TaskNotifications router={router} />,
-        {displayName: name},
-    ));
+    const {locale} = (ctx as LocalizedContext).business;
+    function TaskNotificationsRoot() {
+        return (
+            <LocaleProvider service={locale}>
+                <TaskNotifications router={router} />
+            </LocaleProvider>
+        );
+    }
+    ctx.slot.register('topbar-actions', Object.assign(TaskNotificationsRoot, {displayName: name}));
 }

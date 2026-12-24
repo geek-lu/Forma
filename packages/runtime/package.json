@@ -11,6 +11,7 @@
   "scripts": { "build": "tsc -p tsconfig.json" },
   "dependencies": {
     "@forma/loader": "workspace:*",
+    "@forma/service": "workspace:*",
     "@forma/slot": "workspace:*",
     "cordis": "4.0.0-rc.15"
   }

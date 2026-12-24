@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 获取的 slot/router、共享 UI 的导航图标、ChevronDownIcon 与 cn
- * [OUTPUT]: 导出 workspace-menu 插件协议，激活时向 sidebar-menu 注册可折叠分组导航与路由高亮
+ * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 获取的 slot/router/locale、共享 UI 的 LocaleProvider/useLocale、导航图标、ChevronDownIcon 与 cn
+ * [OUTPUT]: 导出 workspace-menu 插件协议，激活时向 sidebar-menu 注册随站点语言切换的可折叠分组导航与路由高亮
  * [POS]: 工作台领域，侧边栏主导航远程插件，按路由自动展开当前分组，菜单分组为模块常量
  */
 
@@ -17,10 +17,13 @@ import {
     SettingsIcon,
     UsersIcon,
     cn,
+    LocaleProvider,
+    useLocale,
+    type LocaleService,
 } from '@forma-example/ui';
 
 export const name = 'workspace-menu';
-export const inject = ['slot', 'router'];
+export const inject = ['slot', 'router', 'locale'];
 
 type RouterLike = {
     getPath(): string;
@@ -28,7 +31,11 @@ type RouterLike = {
     push(path: string): void;
 };
 
-type MenuContext = Context & {
+type LocalizedContext = Context & {
+    business: {locale: LocaleService};
+};
+
+type MenuContext = LocalizedContext & {
     router: RouterLike;
 };
 
@@ -36,12 +43,14 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 type MenuItem = {
     label: string;
+    labelEn: string;
     path: string;
 };
 
 type MenuGroup = {
     id: string;
     label: string;
+    labelEn: string;
     icon: IconComponent;
     items: readonly MenuItem[];
 };
@@ -50,55 +59,61 @@ const MENU_GROUPS: readonly MenuGroup[] = [
     {
         id: 'workspace',
         label: '工作台',
+        labelEn: 'Workspace',
         icon: LayoutDashboardIcon,
         items: [
-            {label: '首页', path: '/'},
-            {label: '数据概览', path: '/dashboard'},
+            {label: '首页', labelEn: 'Home', path: '/'},
+            {label: '数据概览', labelEn: 'Overview', path: '/dashboard'},
         ],
     },
     {
         id: 'orders',
         label: '订单管理',
+        labelEn: 'Order management',
         icon: OrdersIcon,
         items: [
-            {label: '订单列表', path: '/order'},
-            {label: '售后管理', path: '/after-sales'},
+            {label: '订单列表', labelEn: 'Orders', path: '/order'},
+            {label: '售后管理', labelEn: 'After-sales', path: '/after-sales'},
         ],
     },
     {
         id: 'customers',
         label: '客户运营',
+        labelEn: 'Customer operations',
         icon: UsersIcon,
         items: [
-            {label: '客户列表', path: '/customers'},
-            {label: '客户分群', path: '/customers/segments'},
+            {label: '客户列表', labelEn: 'Customers', path: '/customers'},
+            {label: '客户分群', labelEn: 'Customer segments', path: '/customers/segments'},
         ],
     },
     {
         id: 'products',
         label: '商品管理',
+        labelEn: 'Product management',
         icon: BoxesIcon,
         items: [
-            {label: '商品列表', path: '/products'},
-            {label: '库存管理', path: '/products/inventory'},
+            {label: '商品列表', labelEn: 'Products', path: '/products'},
+            {label: '库存管理', labelEn: 'Inventory', path: '/products/inventory'},
         ],
     },
     {
         id: 'analytics',
         label: '数据分析',
+        labelEn: 'Data analytics',
         icon: BarChart3Icon,
         items: [
-            {label: '经营分析', path: '/analytics'},
-            {label: '报表中心', path: '/analytics/reports'},
+            {label: '经营分析', labelEn: 'Analytics', path: '/analytics'},
+            {label: '报表中心', labelEn: 'Reports', path: '/analytics/reports'},
         ],
     },
     {
         id: 'settings',
         label: '系统设置',
+        labelEn: 'System settings',
         icon: SettingsIcon,
         items: [
-            {label: '基础设置', path: '/settings'},
-            {label: '角色权限', path: '/settings/permissions'},
+            {label: '基础设置', labelEn: 'General settings', path: '/settings'},
+            {label: '角色权限', labelEn: 'Roles & permissions', path: '/settings/permissions'},
         ],
     },
 ];
@@ -148,6 +163,7 @@ type SidebarMenuProps = {
 };
 
 function SidebarMenu({router, onNavigate}: SidebarMenuProps) {
+    const {t} = useLocale();
     const currentPath = useRoutePath(router);
     const pathname = normalizePathname(currentPath);
     const activeTarget = resolveActiveTarget(pathname);
@@ -185,7 +201,7 @@ function SidebarMenu({router, onNavigate}: SidebarMenuProps) {
 
     return (
         <nav
-            aria-label="主导航"
+            aria-label={t('主导航', 'Main navigation')}
             className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain py-1"
         >
             {MENU_GROUPS.map(group => {
@@ -212,7 +228,7 @@ function SidebarMenu({router, onNavigate}: SidebarMenuProps) {
                                 )}
                                 aria-hidden="true"
                             />
-                            <span className="min-w-0 flex-1 truncate">{group.label}</span>
+                            <span className="min-w-0 flex-1 truncate">{t(group.label, group.labelEn)}</span>
                             <ChevronDownIcon
                                 className={cn(
                                     'size-3.5 shrink-0 text-sidebar-foreground/35 transition-transform duration-200',
@@ -247,7 +263,7 @@ function SidebarMenu({router, onNavigate}: SidebarMenuProps) {
                                                         className="absolute top-1/2 left-0 h-3.5 w-0.5 -translate-y-1/2 rounded-full bg-sidebar-primary"
                                                     />
                                                 )}
-                                                <span className="min-w-0 truncate">{item.label}</span>
+                                                <span className="min-w-0 truncate">{t(item.label, item.labelEn)}</span>
                                             </button>
                                         </li>
                                     );
@@ -263,8 +279,13 @@ function SidebarMenu({router, onNavigate}: SidebarMenuProps) {
 
 export function apply(ctx: Context) {
     const {slot, router} = ctx as MenuContext;
-    slot.register('sidebar-menu', Object.assign(
-        ({onNavigate}: {onNavigate?: () => void}) => <SidebarMenu router={router} onNavigate={onNavigate} />,
-        {displayName: name},
-    ));
+    const {locale} = (ctx as LocalizedContext).business;
+    function SidebarMenuRoot({onNavigate}: {onNavigate?: () => void}) {
+        return (
+            <LocaleProvider service={locale}>
+                <SidebarMenu router={router} onNavigate={onNavigate} />
+            </LocaleProvider>
+        );
+    }
+    slot.register('sidebar-menu', Object.assign(SidebarMenuRoot, {displayName: name}));
 }

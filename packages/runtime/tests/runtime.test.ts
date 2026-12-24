@@ -67,6 +67,42 @@ describe('createForma', () => {
         await Promise.all(formas.splice(0).map(forma => forma.dispose()));
     });
 
+    it('宿主启用 i18n 后，插件可注册自己的命名空间', async () => {
+        let translated = '';
+        const plugin: Plugin = {
+            name: 'localized',
+            inject: ['i18n'],
+            apply(ctx) {
+                ctx.i18n.register('orders', {
+                    en: {detail: {title: 'Order'}},
+                    zh: {detail: {title: '订单'}},
+                });
+                translated = ctx.i18n.t('orders.detail.title');
+            },
+        };
+        const forma = createForma({
+            importModule: async () => plugin,
+            entryPolicy,
+            i18n: {locale: 'zh', fallbackLocale: 'en'},
+        });
+        formas.push(forma);
+
+        await forma.applyManifest(manifest({localized: target('localized')}));
+        expect(translated).toBe('订单');
+        expect(forma.root.i18n.t('orders.detail.title')).toBe('订单');
+        expect(forma.getBusinessServices()).toEqual([]);
+    });
+
+    it('未配置 i18n 时不向 Root Context 注入国际化服务', () => {
+        const forma = createFixture(async () => ({
+            name: 'unused',
+            inject: [],
+            apply() {},
+        }));
+
+        expect(forma.root.i18n).toBeUndefined();
+    });
+
     it('将插件服务收进 business 命名空间并提供注册目录', async () => {
         const provided = {id: 7};
         let consumed: {id: number} | undefined;

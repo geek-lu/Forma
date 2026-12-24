@@ -58,3 +58,4 @@ export {Skeleton} from './skeleton';
 export {Alert, AlertTitle, AlertDescription} from './alert';
 export * from './icons';
 export * from './lucide-icons';
+export * from './i18n';

@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 Cordis Context、React useState 与 @forma-example/ui 的 Popover/Button/Badge/图标
- * [OUTPUT]: 导出 global-reminders 插件协议，向 topbar-actions 注册带待处理计数的全局提醒 Popover 中心
+ * [INPUT]: 依赖 Cordis Context、ctx 上的 slot/locale 业务服务、React useState 与 @forma-example/ui 的 Popover/Button/Badge/图标/LocaleProvider/useLocale
+ * [OUTPUT]: 导出 global-reminders 插件协议，向 topbar-actions 注册经 LocaleProvider 包裹、带待处理计数与本地化文案的全局提醒 Popover 中心
  * [POS]: 消息中心领域，顶栏全局提醒入口，基于本地演示数据维护完成状态，全部完成后提供恢复示例提醒
  */
 
@@ -13,10 +13,13 @@ import {
     Button,
     CheckCheckIcon,
     CheckIcon,
+    LocaleProvider,
     Popover,
     PopoverContent,
     PopoverTrigger,
     cn,
+    useLocale,
+    type LocaleService,
 } from '@forma-example/ui';
 
 type ReminderStatus = 'active' | 'done';
@@ -53,10 +56,33 @@ const initialReminders: Reminder[] = [
     },
 ];
 
+const REMINDER_TEXT_EN: Record<string, {title: string; time: string; description: string}> = {
+    'promotion-review': {
+        title: '15:00 Promotion review meeting',
+        time: 'Today 15:00',
+        description: 'Meeting room A · Sync promotion data with the operations and ads teams.',
+    },
+    'contract-renewal': {
+        title: 'Contract renewal deadline',
+        time: 'Today 18:00',
+        description: 'The east China warehousing and distribution contract expires today; confirm renewal progress.',
+    },
+    'weekly-report': {
+        title: 'Weekly report submission',
+        time: 'Yesterday 17:30',
+        description: 'This week\'s operations report has been submitted.',
+    },
+};
+
 export const name = 'global-reminders';
-export const inject = ['slot'];
+export const inject = ['slot', 'locale'];
+
+type LocalizedContext = Context & {
+    business: {locale: LocaleService};
+};
 
 function GlobalReminders() {
+    const {t} = useLocale();
     const [reminders, setReminders] = useState(initialReminders);
     const active = reminders.filter(item => item.status === 'active').length;
 
@@ -81,7 +107,9 @@ function GlobalReminders() {
                     variant="ghost"
                     size="icon-sm"
                     className="relative"
-                    aria-label={active > 0 ? `全局提醒，${active} 条待处理` : '全局提醒'}
+                    aria-label={active > 0
+                        ? t(`全局提醒，${active} 条待处理`, `Global reminders, ${active} pending`)
+                        : t('全局提醒', 'Global reminders')}
                 >
                     <AlarmClockIcon />
                     {active > 0 && (
@@ -96,7 +124,7 @@ function GlobalReminders() {
             </PopoverTrigger>
             <PopoverContent align="end" className="w-[360px] max-w-[calc(100vw-2rem)] gap-0 p-0">
                 <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5">
-                    <h2 className="text-sm font-semibold text-slate-900">全局提醒</h2>
+                    <h2 className="text-sm font-semibold text-slate-900">{t('全局提醒', 'Global reminders')}</h2>
                     <Button
                         variant="ghost"
                         size="sm"
@@ -104,13 +132,15 @@ function GlobalReminders() {
                         disabled={active === 0}
                         onClick={completeAll}
                     >
-                        全部完成
+                        {t('全部完成', 'Complete all')}
                     </Button>
                 </div>
                 {active > 0 ? (
                     <ul className="max-h-80 overflow-y-auto py-1">
                         {reminders.map(item => {
                             const done = item.status === 'done';
+                            const en = REMINDER_TEXT_EN[item.id];
+                            const title = t(item.title, en?.title ?? item.title);
                             return (
                                 <li key={item.id} className="flex items-start gap-3 px-4 py-3">
                                     <span
@@ -126,19 +156,19 @@ function GlobalReminders() {
                                                 'truncate text-sm',
                                                 done ? 'font-normal text-slate-600 line-through' : 'font-medium text-slate-900',
                                             )}>
-                                                {item.title}
+                                                {title}
                                             </p>
                                             <span className="shrink-0 text-[11px] whitespace-nowrap text-muted-foreground">
-                                                {item.time}
+                                                {t(item.time, en?.time ?? item.time)}
                                             </span>
                                         </div>
-                                        <p className="mt-0.5 text-xs text-muted-foreground">{item.description}</p>
+                                        <p className="mt-0.5 text-xs text-muted-foreground">{t(item.description, en?.description ?? item.description)}</p>
                                     </div>
                                     <Button
                                         variant="ghost"
                                         size="icon-sm"
                                         className="size-7 shrink-0 rounded-full text-slate-500 hover:text-slate-900"
-                                        aria-label={`完成提醒：${item.title}`}
+                                        aria-label={t(`完成提醒：${item.title}`, `Complete reminder: ${title}`)}
                                         disabled={done}
                                         onClick={() => completeReminder(item.id)}
                                     >
@@ -153,9 +183,9 @@ function GlobalReminders() {
                         <span className="grid size-10 place-items-center rounded-full bg-emerald-50 text-emerald-600">
                             <CheckCheckIcon className="size-5" />
                         </span>
-                        <p className="text-sm font-medium text-slate-900">所有提醒已处理</p>
+                        <p className="text-sm font-medium text-slate-900">{t('所有提醒已处理', 'All reminders handled')}</p>
                         <Button variant="outline" size="sm" className="mt-1" onClick={restoreReminders}>
-                            恢复示例提醒
+                            {t('恢复示例提醒', 'Restore sample reminders')}
                         </Button>
                     </div>
                 )}
@@ -165,8 +195,13 @@ function GlobalReminders() {
 }
 
 export function apply(ctx: Context) {
-    ctx.slot.register('topbar-actions', Object.assign(
-        GlobalReminders,
-        {displayName: 'global-reminders'},
-    ));
+    const {locale} = (ctx as LocalizedContext).business;
+    function GlobalRemindersRoot() {
+        return (
+            <LocaleProvider service={locale}>
+                <GlobalReminders />
+            </LocaleProvider>
+        );
+    }
+    ctx.slot.register('topbar-actions', Object.assign(GlobalRemindersRoot, {displayName: 'global-reminders'}));
 }

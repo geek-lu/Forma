@@ -23,6 +23,9 @@ import * as fulfilmentPulse from '../../plugins/orders/fulfilment-pulse/src';
 import * as globalSearch from '../../plugins/workspace/global-search/src';
 import * as workspaceMenu from '../../plugins/workspace/workspace-menu/src';
 import * as workspaceTabs from '../../plugins/workspace/workspace-tabs/src';
+import * as localeSwitch from '../../plugins/workspace/locale-switch/src';
+import * as githubLink from '../../plugins/workspace/github-link/src';
+import * as docs from '../../plugins/workspace/docs/src';
 import * as quickActions from '../../plugins/orders/quick-actions/src';
 import * as accountMenu from '../../plugins/workspace/account-menu/src';
 import * as taskNotifications from '../../plugins/messages/task-notifications/src';
@@ -56,6 +59,9 @@ const pluginEntries: Record<string, unknown> = {
     '/plugins/global-search/1.0.0/index.js': globalSearch,
     '/plugins/workspace-menu/1.0.0/index.js': workspaceMenu,
     '/plugins/workspace-tabs/1.0.0/index.js': workspaceTabs,
+    '/plugins/locale-switch/1.0.0/index.js': localeSwitch,
+    '/plugins/github-link/1.0.0/index.js': githubLink,
+    '/plugins/docs/1.0.0/index.js': docs,
     '/plugins/quick-actions/1.0.0/index.js': quickActions,
     '/plugins/account-menu/1.0.0/index.js': accountMenu,
     '/plugins/task-notifications/1.0.0/index.js': taskNotifications,
@@ -121,7 +127,7 @@ afterAll(() => {
     delete (globalThis as {System?: unknown}).System;
 });
 
-async function boot(path = '/') {
+async function boot(path = '/', locale: 'zh' | 'en' = 'zh') {
     window.history.replaceState({}, '', path);
     router = createBrowserRouter(routes);
     forma = createForma({importModule, entryPolicy});
@@ -132,7 +138,7 @@ async function boot(path = '/') {
             <RouterProvider router={router} />
         </FormaProvider>,
     );
-    await screen.findByRole('navigation', {name: '主导航', hidden: true});
+    await screen.findByRole('navigation', {name: locale === 'zh' ? '主导航' : 'Main navigation', hidden: true});
     await screen.findAllByRole('heading', {level: 2, hidden: true});
 }
 
@@ -145,6 +151,7 @@ async function shutdown() {
 
 beforeEach(async () => {
     delete (globalThis as DevGlobal).dev;
+    window.localStorage.setItem('forma.locale', 'zh');
     vi.spyOn(console, 'log').mockImplementation(() => {});
     await boot('/');
 });
@@ -153,22 +160,23 @@ afterEach(async () => {
     await shutdown();
     vi.restoreAllMocks();
     delete (globalThis as DevGlobal).dev;
+    window.localStorage.clear();
     window.history.replaceState({}, '', '/');
 });
 
 it('首页只加载共享插件和首页清单，无需导入订单页面', () => {
     expect([...forma.getActiveRecords().keys()].sort()).toEqual([
-        'account-menu', 'app', 'fulfilment-pulse', 'global-reminders', 'global-search', 'home-kpis',
-        'home-page', 'home-recent-orders', 'home-status', 'home-trend', 'order-detail',
+        'account-menu', 'app', 'docs', 'fulfilment-pulse', 'github-link', 'global-reminders', 'global-search', 'home-kpis',
+        'home-page', 'home-recent-orders', 'home-status', 'home-trend', 'locale-switch', 'order-detail',
         'quick-actions', 'task-notifications', 'workspace-menu', 'workspace-switcher', 'workspace-tabs',
     ]);
     expect(forma.slot.getSnapshot('root')).toHaveLength(1);
     expect(forma.slot.getSnapshot('sidebar-top')).toHaveLength(1);
-    expect(forma.slot.getSnapshot('sidebar-menu')).toHaveLength(1);
+    expect(forma.slot.getSnapshot('sidebar-menu')).toHaveLength(2);
     expect(forma.slot.getSnapshot('sidebar-insights')).toHaveLength(1);
     expect(forma.slot.getSnapshot('sidebar-footer')).toHaveLength(1);
     expect(forma.slot.getSnapshot('topbar-tabs')).toHaveLength(1);
-    expect(forma.slot.getSnapshot('topbar-actions')).toHaveLength(3);
+    expect(forma.slot.getSnapshot('topbar-actions')).toHaveLength(5);
     expect(forma.slot.getSnapshot('topbar-account')).toHaveLength(1);
     expect(forma.slot.getSnapshot('page')).toHaveLength(1);
     expect(forma.slot.getSnapshot('home-kpis')).toHaveLength(1);
@@ -230,10 +238,10 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     expect(layers.every(layer => layer.style.zIndex === '40')).toBe(true);
 
     const frames = [...document.querySelectorAll<HTMLElement>('[data-forma-slot-debug]')];
-    expect(frames).toHaveLength(15);
+    expect(frames).toHaveLength(18);
     const chips = frames.map(frame => frame.querySelector<HTMLElement>('[data-forma-slot-label]')!);
     const shortLabels = chips.map(chip => chip.textContent);
-    expect(shortLabels).toEqual(expect.arrayContaining(['APP', 'HP', 'HK', 'HT', 'HS', 'HRO', 'WS', 'FP', 'GS', 'WM', 'QA', 'WT', 'TN', 'GR', 'AM']));
+    expect(shortLabels).toEqual(expect.arrayContaining(['APP', 'HP', 'HK', 'HT', 'HS', 'HRO', 'WS', 'FP', 'GS', 'WM', 'QA', 'WT', 'TN', 'GR', 'AM', 'DOC', 'LS', 'GL']));
     const fullLabels = chips.map(chip => chip.getAttribute('data-full-label'));
     expect(fullLabels).toContain('app · root');
     expect(fullLabels).toContain('home-page · page');
@@ -245,6 +253,9 @@ it('全局 dev 为真时用顶层浮层显示每个插件的完整边框与归�
     expect(fullLabels).toContain('fulfilment-pulse · sidebar-insights');
     expect(fullLabels).toContain('global-search · topbar-actions');
     expect(fullLabels).toContain('workspace-menu · sidebar-menu');
+    expect(fullLabels).toContain('docs · sidebar-menu');
+    expect(fullLabels).toContain('locale-switch · topbar-actions');
+    expect(fullLabels).toContain('github-link · topbar-actions');
     expect(fullLabels).toContain('quick-actions · sidebar-footer');
     expect(fullLabels).toContain('workspace-tabs · topbar-tabs');
     expect(fullLabels).toContain('task-notifications · topbar-actions');
@@ -646,10 +657,140 @@ it('清单失败结果在页面上显示为带 logicalId 与版本的告警', ()
     expect(log).toHaveBeenCalledWith(expect.stringContaining('app@1.0.0'), failure.error);
 
     const alert = screen.getByRole('alert');
-    expect(alert.textContent).toContain('清单应用失败');
+    expect(alert.textContent).toContain('Failed to apply manifest');
+    expect(alert.textContent).toContain('Retry');
     expect(alert.textContent).toContain('app');
     expect(alert.textContent).toContain('1.0.0');
     expect(alert.textContent).toContain('activate');
     expect(alert.textContent).toContain('https://app.test/plugins/app/1.0.0/index.js');
     expect(alert.textContent).toContain('app apply failed');
+});
+
+it('GitHub 顶栏插件在新标签页打开项目仓库', () => {
+    const link = screen.getByRole('link', {name: '在 GitHub 上查看 Forma 源码'});
+    expect(link.getAttribute('href')).toBe('https://github.com/geek-lu/Forma');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+});
+
+it('文档菜单进入 Markdown 阅读页并支持前后篇导航', async () => {
+    const docsNav = screen.getByRole('navigation', {name: '文档导航'});
+    expect(within(docsNav).getByRole('button', {name: '文档'}).getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(within(docsNav).getByRole('button', {name: '快速开始'}));
+
+    await waitFor(() => expect(window.location.pathname).toBe('/docs/quick-start'));
+    expect(await screen.findByRole('heading', {level: 1, name: '快速开始'})).toBeTruthy();
+    expect(within(docsNav).getByRole('button', {name: '快速开始'}).getAttribute('aria-current')).toBe('page');
+    expect(within(docsNav).getByRole('button', {name: '项目介绍'}).getAttribute('aria-current')).toBeNull();
+    expect(screen.getAllByRole('button', {name: '复制代码'}).length).toBeGreaterThan(0);
+    expect(screen.getByRole('tab', {name: '文档'}).getAttribute('aria-selected')).toBe('true');
+
+    fireEvent.click(screen.getByRole('link', {name: '在现有项目中安装'}));
+    await waitFor(() => expect(window.location.pathname).toBe('/docs/installation'));
+    expect(await screen.findByRole('heading', {level: 1, name: '接入你的项目'})).toBeTruthy();
+    expect(document.querySelector('.forma-code code.hljs')).toBeTruthy();
+    expect(document.querySelectorAll('.forma-code [class*="hljs-"]').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', {name: /上一篇/}));
+    await waitFor(() => expect(window.location.pathname).toBe('/docs/quick-start'));
+    expect(await screen.findByRole('heading', {level: 1, name: '快速开始'})).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', {name: /下一篇/}));
+    await waitFor(() => expect(window.location.pathname).toBe('/docs/installation'));
+    expect(await screen.findByRole('heading', {level: 1, name: '接入你的项目'})).toBeTruthy();
+    expect(within(docsNav).getByRole('button', {name: '接入你的项目'}).getAttribute('aria-current')).toBe('page');
+    expect(screen.getAllByRole('tab').filter(tab => tab.textContent?.trim() === '文档')).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', {name: /上一篇/}));
+    await waitFor(() => expect(window.location.pathname).toBe('/docs/quick-start'));
+    expect(await screen.findByRole('heading', {level: 1, name: '快速开始'})).toBeTruthy();
+});
+
+it('中英文切换即时更新站点与文档，并在重新启动后保持选择', async () => {
+    fireEvent.click(within(screen.getByRole('navigation', {name: '文档导航'})).getByRole('button', {name: '快速开始'}));
+    expect(await screen.findByRole('heading', {level: 1, name: '快速开始'})).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', {name: '切换为英文'}));
+    expect(await screen.findByRole('heading', {level: 1, name: 'Quick Start'})).toBeTruthy();
+    expect(screen.getByRole('navigation', {name: 'Main navigation'})).toBeTruthy();
+    expect(screen.getByRole('navigation', {name: 'Documentation'})).toBeTruthy();
+    expect(within(screen.getByRole('navigation', {name: 'Main navigation'})).getByRole('button', {name: 'Workspace'})).toBeTruthy();
+    expect(screen.getByRole('button', {name: 'Next: Use in Your Project'})).toBeTruthy();
+    expect(screen.getByRole('link', {name: 'View Forma source on GitHub'})).toBeTruthy();
+    expect(screen.getByRole('tab', {name: 'Docs'}).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('complementary', {name: 'Sidebar'}).textContent).not.toMatch(/[一-龥]/);
+    expect(document.querySelector('header')?.textContent?.replace('中/EN', '')).not.toMatch(/[一-龥]/);
+    expect(window.localStorage.getItem('forma.locale')).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.title).toBe('Forma Operations');
+
+    await shutdown();
+    await boot('/docs/quick-start', 'en');
+    expect(await screen.findByRole('heading', {level: 1, name: 'Quick Start'})).toBeTruthy();
+    expect(screen.getByRole('button', {name: 'Switch to Chinese'})).toBeTruthy();
+    expect(document.documentElement.lang).toBe('en');
+
+    fireEvent.click(screen.getByRole('button', {name: 'Switch to Chinese'}));
+    await waitFor(() => expect(screen.getByRole('heading', {level: 1, name: '快速开始'})).toBeTruthy());
+    expect(screen.getByRole('navigation', {name: '主导航'})).toBeTruthy();
+    expect(window.localStorage.getItem('forma.locale')).toBe('zh');
+    expect(document.documentElement.lang).toBe('zh-CN');
+    expect(document.title).toBe('Forma 运营台');
+});
+
+it('没有保存过语言选择时默认英文，并可切换为中文', async () => {
+    await shutdown();
+    window.localStorage.clear();
+    await boot('/', 'en');
+
+    expect(screen.getByRole('button', {name: 'Switch to Chinese'})).toBeTruthy();
+    expect(screen.getByRole('navigation', {name: 'Main navigation'})).toBeTruthy();
+    expect(screen.getByRole('heading', {name: 'Recent orders'})).toBeTruthy();
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.title).toBe('Forma Operations');
+
+    fireEvent.click(screen.getByRole('button', {name: 'Switch to Chinese'}));
+    await waitFor(() => expect(screen.getByRole('button', {name: '切换为英文'})).toBeTruthy());
+    expect(await screen.findByRole('heading', {name: '最近订单'})).toBeTruthy();
+    expect(window.localStorage.getItem('forma.locale')).toBe('zh');
+    expect(document.documentElement.lang).toBe('zh-CN');
+    expect(document.title).toBe('Forma 运营台');
+});
+
+it('文档目录的全部章节都可直接打开', async () => {
+    const chapters = [
+        ['introduction', '项目介绍'],
+        ['quick-start', '快速开始'],
+        ['installation', '接入你的项目'],
+        ['architecture', '架构与核心概念'],
+        ['manifests', 'Manifest 与加载'],
+        ['plugins', '开发插件'],
+        ['services', '服务与业务接口'],
+        ['deploy', '构建与部署'],
+    ] as const;
+    const docsNav = screen.getByRole('navigation', {name: '文档导航'});
+    for (const [slug, title] of chapters) {
+        fireEvent.click(within(docsNav).getByRole('button', {name: title}));
+        await waitFor(() => expect(window.location.pathname).toBe('/docs/' + slug));
+        expect(await screen.findByRole('heading', {level: 1, name: title})).toBeTruthy();
+    }
+    expect(screen.getByRole('link', {name: '在 GitHub 上查看 Forma 源码'})).toBeTruthy();
+});
+
+it('英文模式覆盖首页、订单列表与订单详情的核心界面', async () => {
+    fireEvent.click(screen.getByRole('button', {name: '切换为英文'}));
+    expect(await screen.findByRole('region', {name: 'Key Metrics'})).toBeTruthy();
+    expect(screen.getByRole('heading', {name: 'Recent orders'})).toBeTruthy();
+    expect(screen.getByRole('heading', {name: 'Order status distribution'})).toBeTruthy();
+    expect(screen.getByRole('button', {name: 'View Orders'})).toBeTruthy();
+
+    act(() => services.router.push('/order'));
+    expect(await screen.findByRole('heading', {name: 'All orders'})).toBeTruthy();
+    expect(screen.getByRole('button', {name: 'Export CSV'})).toBeTruthy();
+    expect(screen.getByPlaceholderText('Search by order number or customer')).toBeTruthy();
+    const firstOrder = document.querySelector<HTMLElement>('[aria-label="Order A-001"]');
+    if (!firstOrder) throw new Error('找不到英文订单行 A-001');
+    fireEvent.click(within(firstOrder).getByRole('button', {name: 'Details'}));
+    const dialog = await screen.findByRole('dialog', {name: 'Order details'});
+    expect(within(dialog).getByRole('button', {name: 'Close'})).toBeTruthy();
+    expect(screen.getByRole('tab', {name: 'Orders', hidden: true}).getAttribute('aria-selected')).toBe('true');
 });

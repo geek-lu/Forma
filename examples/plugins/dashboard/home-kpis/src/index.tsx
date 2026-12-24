@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 读取的 slot/store、共享 UI 的 Card/Badge/图标与共享订单 Store
- * [OUTPUT]: 导出 home-kpis 插件协议，向 home-kpis 插槽注册四张 KPI 指标卡
+ * [INPUT]: 依赖 Cordis Context、@forma/slot 类型扩展、插件从 ctx 读取的 slot/store/locale、共享 UI 的 Card/Badge/图标/LocaleProvider/useLocale 与共享订单 Store
+ * [OUTPUT]: 导出 home-kpis 插件协议，向 home-kpis 插槽注册经 LocaleProvider 包裹的四张本地化 KPI 指标卡
  * [POS]: 数据看板领域，首页关键指标卡片插件，只读订单 Store 计算成交额、订单数、待发货与履约完成率
  */
 
@@ -12,11 +12,14 @@ import {
     Badge,
     Card,
     CardContent,
+    LocaleProvider,
     OrdersIcon,
     TrendUpIcon,
     TruckIcon,
+    useLocale,
     UsersIcon,
     WalletIcon,
+    type LocaleService,
     type IconProps,
 } from '@forma-example/ui';
 
@@ -32,6 +35,10 @@ type OrderLike = {
 
 type KpisContext = Context & {
     store: StoreLike;
+};
+
+type LocalizedContext = KpisContext & {
+    business: {locale: LocaleService};
 };
 
 const ORDERS_KEY = 'orders';
@@ -85,6 +92,7 @@ function MetricCard({label, value, hint, delta, icon: Icon, iconClass}: MetricCa
 
 function createKpiCards({store}: KpisContext) {
     return function KpiCards() {
+        const {t} = useLocale();
         const subscribe = useCallback((listener: () => void) => store.subscribe(listener), [store]);
         const getOrders = useCallback(() => store.get<OrderLike[]>(ORDERS_KEY) ?? EMPTY_ORDERS, [store]);
         const orders = useSyncExternalStore(subscribe, getOrders, getOrders);
@@ -98,32 +106,32 @@ function createKpiCards({store}: KpisContext) {
         return (
             <>
                 <MetricCard
-                    label="订单成交额"
+                    label={t('订单成交额', 'Order Revenue')}
                     value={formatCurrency(revenue)}
-                    hint="全部订单合计"
+                    hint={t('全部订单合计', 'All orders combined')}
                     delta="+12.8%"
                     icon={WalletIcon}
                     iconClass="bg-blue-50 text-blue-600"
                 />
                 <MetricCard
-                    label="订单总数"
+                    label={t('订单总数', 'Total Orders')}
                     value={String(orders.length).padStart(2, '0')}
-                    hint="实时订单快照"
-                    delta="+2 笔"
+                    hint={t('实时订单快照', 'Live order snapshot')}
+                    delta={t('+2 笔', '+2 orders')}
                     icon={OrdersIcon}
                     iconClass="bg-sky-50 text-sky-600"
                 />
                 <MetricCard
-                    label="待发货"
+                    label={t('待发货', 'Pending Shipment')}
                     value={String(pending).padStart(2, '0')}
-                    hint="需要尽快处理"
+                    hint={t('需要尽快处理', 'Needs prompt attention')}
                     icon={TruckIcon}
                     iconClass="bg-amber-50 text-amber-600"
                 />
                 <MetricCard
-                    label="履约完成率"
+                    label={t('履约完成率', 'Fulfillment Rate')}
                     value={completion + '%'}
-                    hint={'已完成 ' + completed + ' 笔'}
+                    hint={t('已完成 ' + completed + ' 笔', 'Completed: ' + completed)}
                     delta="+6.4%"
                     icon={UsersIcon}
                     iconClass="bg-emerald-50 text-emerald-600"
@@ -134,8 +142,17 @@ function createKpiCards({store}: KpisContext) {
 }
 
 export const name = 'home-kpis';
-export const inject = ['slot', 'store'];
+export const inject = ['slot', 'store', 'locale'];
 
 export function apply(ctx: KpisContext) {
-    ctx.slot.register('home-kpis', Object.assign(createKpiCards(ctx), {displayName: name}));
+    const {locale} = (ctx as LocalizedContext).business;
+    const KpiCards = createKpiCards(ctx);
+    function KpiCardsRoot() {
+        return (
+            <LocaleProvider service={locale}>
+                <KpiCards />
+            </LocaleProvider>
+        );
+    }
+    ctx.slot.register('home-kpis', Object.assign(KpiCardsRoot, {displayName: name}));
 }
