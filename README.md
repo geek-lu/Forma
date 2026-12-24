@@ -6,7 +6,7 @@
   <img src="./docs/forma-badge.svg" alt="Forma plugin runtime" width="360">
 </p>
 
-### Runtime composition for front-end systems
+### 🧩 Runtime composition for front-end systems
 
 **By range**
 
@@ -14,13 +14,13 @@ Forma is a small, lifecycle-first micro-frontend foundation built around **[Cord
 
 It gives a host application one stable runtime for discovering, activating, replacing, and unloading independent plugins. Plugins communicate through explicit capabilities and business services, while rendering stays composable through named slots.
 
-> Compose at runtime. Keep ownership explicit. Evolve without a full-page reload.
+> ✨ Compose at runtime. 🧩 Keep ownership explicit. 🚀 Evolve without a full-page reload.
 
 <p>
   <img alt="License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-139%20passing-16A34A?style=flat-square">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-140%20passing-16A34A?style=flat-square">
 </p>
 
 Forma turns a front-end page into a living composition. The host owns the frame, teams ship focused plugins, and the runtime decides which pieces are ready, visible, replaceable, or gone.
@@ -28,15 +28,15 @@ Forma turns a front-end page into a living composition. The host owns the frame,
 <p align="center">
   <img src="./docs/image.png" alt="Forma Playground showing plugin contributions inside the operations console" width="480">
   <img src="./docs/image-light.png" alt="Forma Playground showing plugin contributions inside the operations console" width="480">
-  <br><sub>✨ One page, many plugin owners · inspect the colored boundaries to see who contributes what</sub>
+  <br><sub>✨ One page, many plugin owners · 🎨 inspect the colored boundaries to see who contributes what</sub>
 </p>
 
-## Try the demo
+## 🚀 Try the demo
 
 The demo is a realistic operations console assembled from independently built plugins.
 
-- [Open the live demo](https://geek-lu.github.io/Forma/)
-- [Explore the plugin examples](./examples/plugins)
+- 🌐 [Open the live demo](https://geek-lu.github.io/Forma/)
+- 🧩 [Explore the plugin examples](./examples/plugins)
 
 Run it locally with Node 22+ and pnpm 12+.
 
@@ -49,45 +49,45 @@ Then open the URL printed by Vite. The playground demonstrates a persistent shel
 
 The playground keeps Slot boundaries visible in development and production builds. Each colored outline identifies a plugin contribution, including floating overlays. The page structure becomes inspectable as soon as it is composed from plugins.
 
-### What you can see in one screen
+### 👀 What you can see in one screen
 
 | Visible surface | What it proves |
 | --- | --- |
-| Persistent shell | The host stays stable while plugins change around it |
-| Colored Slot outlines | UI ownership is explicit instead of hidden in one component tree |
-| Runtime activity | Fibers can be ready, mounted, paused, replaced, and disposed independently |
-| Shared capability badges | Plugins depend on contracts such as `store`, `router`, and `orderDetail` |
+| 🧱 Persistent shell | The host stays stable while plugins change around it |
+| 🎨 Colored Slot outlines | UI ownership is explicit instead of hidden in one component tree |
+| ⚡ Runtime activity | Fibers can be ready, mounted, paused, replaced, and disposed independently |
+| 🔌 Shared capability badges | Plugins depend on contracts such as `store`, `router`, and `orderDetail` |
 
 The interesting part is the handoff. A team contributes a rectangle to a named Slot, publishes an interface when other teams need it, and leaves the rest of the page alone.
 
-## When a page becomes a team boundary
+## 🧩 When a page becomes a team boundary
 
 A page often starts as one React tree. Product growth then gives each area a different owner.
 
-- The workspace team owns the shell and navigation.
-- The orders team owns the list, actions, and detail drawer.
-- The data team owns KPIs and trends.
-- The messaging team owns reminders and notifications.
+- 🧱 The workspace team owns the shell and navigation.
+- 📦 The orders team owns the list, actions, and detail drawer.
+- 📊 The data team owns KPIs and trends.
+- 💬 The messaging team owns reminders and notifications.
 
 Every team still contributes to one page. Release schedules diverge, a small change crosses several ownership boundaries, and one large bundle hides who owns each region.
 
 That leaves a few questions worth asking.
 
-- Which team owns this part of the page?
-- Can one capability be replaced without rebuilding the whole page?
-- How does an order action open order detail through an interface instead of an event-name agreement?
-- What should be unloaded when a route no longer needs a plugin?
+- 🎯 Which team owns this part of the page?
+- 🔁 Can one capability be replaced without rebuilding the whole page?
+- 🧩 How does an order action open order detail through an interface instead of an event-name agreement?
+- 🧹 What should be unloaded when a route no longer needs a plugin?
 
 Forma turns those questions into runtime boundaries. Teams publish plugins, the host provides infrastructure, and named Slots make each visual contribution explicit. Business services create stable interfaces such as `ctx.business.orderDetail`, while the Loader manages activation, replacement, failure recovery, and disposal.
 
 | Concern | Forma's model |
 | --- | --- |
-| Composition | Plugins register UI into named slots |
-| Lifecycle | Cordis owns dependency activation and disposal |
-| Remote loading | Versioned SystemJS entries are loaded from a manifest |
-| Business communication | Consumers depend on interfaces such as `ctx.business.orderDetail` |
-| Shared capabilities | The host explicitly provides `http`, `i18n`, `store`, `events`, `logger`, and other services |
-| Recovery | Manifest revisions, replacement, failure reporting, and restoration are handled by the loader |
+| 🧩 Composition | Plugins register UI into named slots |
+| 🌱 Lifecycle | Cordis owns dependency activation and disposal |
+| 📡 Remote loading | Versioned SystemJS entries are loaded from a manifest |
+| 💬 Business communication | Consumers depend on interfaces such as `ctx.business.orderDetail` |
+| 🔌 Shared capabilities | The host explicitly provides `http`, `i18n`, `store`, `events`, `logger`, and other services |
+| 🛟 Recovery | Manifest revisions, replacement, failure reporting, and restoration are handled by the loader |
 
 The core rule is simple.
 
@@ -98,7 +98,7 @@ The host owns shared infrastructure.
 The plugin owns its lifecycle.
 ```
 
-## A plugin in practice
+## 🛠️ A plugin in practice
 
 A provider publishes a service from its own package.
 
@@ -128,7 +128,7 @@ export function apply(ctx: Context) {
 
 The consumer does not know which Fiber provides the service. If that provider disappears, Cordis pauses the dependent plugin and resumes it when the capability returns.
 
-## Capabilities stay opt-in
+## 🔌 Capabilities stay opt-in
 
 The host decides which shared capabilities exist. Internationalization follows the same rule. A host can enable English by default, while each plugin keeps its own namespace and messages.
 
@@ -149,7 +149,7 @@ export function apply(ctx: Context) {
 }
 ```
 
-## Runtime in one minute
+## ⚡ Runtime in one minute
 
 ```text
 manifest
@@ -165,7 +165,7 @@ replace, pause, recover, or dispose
 
 This is the useful shape of Forma. The page is still React, the plugin is still a small package, and the runtime gives both of them a precise lifecycle.
 
-## Architecture
+## 🏗️ Architecture
 
 ```text
 Manifest
@@ -183,7 +183,7 @@ Manifest
 
 Forma does not force every application to install every service. The host chooses the capabilities it needs and provides them to the root context.
 
-## Built on Cordis
+## 🌱 Built on Cordis
 
 Forma uses [Cordis](https://github.com/cordiverse/cordis) as its plugin kernel instead of reimplementing dependency injection or lifecycle. Each Forma plugin is a Cordis plugin, and each Forma runtime is a single Cordis `Context` tree.
 
@@ -198,7 +198,7 @@ Forma uses [Cordis](https://github.com/cordiverse/cordis) as its plugin kernel i
 
 Forma pins `cordis@4.0.0-rc.15` (MIT, [cordiverse/cordis](https://github.com/cordiverse/cordis)). Cordis owns dependency activation, pause/resume, and disposal; Forma adds manifest-driven loading, `business:*` service scoping, Slot registration, and React rendering on top.
 
-## Workspace packages
+## 📦 Workspace packages
 
 | Package | Responsibility |
 | --- | --- |
@@ -210,7 +210,7 @@ Forma pins `cordis@4.0.0-rc.15` (MIT, [cordiverse/cordis](https://github.com/cor
 
 The packages are currently maintained as a pnpm workspace. The repository is the source of truth for the API while the package publishing surface is being finalized.
 
-## Build and test
+## ✅ Build and test
 
 ```bash
 # Type-check and build every example plugin plus the playground
@@ -222,7 +222,7 @@ pnpm test
 
 The test suite covers slot ownership, React mounting, dependency activation, manifest replacement, rollback behavior, business service contracts, asynchronous HTTP responses, and plugin disposal.
 
-## Deploy the playground
+## 🌍 Deploy the playground
 
 The repository includes a GitHub Pages workflow at [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml).
 
@@ -234,31 +234,31 @@ The Vite build detects a normal project-site repository and uses `/<repository>/
 
 The production build embeds the versioned plugin entries under `/plugins`, so the deployed demo does not depend on the Vite development middleware.
 
-## Project status
+## 📌 Project status
 
-Forma is an early open-source foundation. The runtime contracts and examples are intentionally small so the lifecycle model stays visible. APIs may evolve before the first stable release.
+🌱 Forma is an early open-source foundation. The runtime contracts and examples are intentionally small so the lifecycle model stays visible. APIs may evolve before the first stable release.
 
-Issues and focused pull requests are welcome. Please include a failing test when changing lifecycle or dependency behavior.
+💬 Issues and focused pull requests are welcome. Please include a failing test when changing lifecycle or dependency behavior.
 
-## Support Forma
+## ☕ Support Forma
 
-If Forma is useful to you, a cup of coffee helps keep the project moving.
+If Forma is useful to you, a cup of coffee ☕ helps keep the project moving. 💛
 
 <table>
   <tr>
     <td align="center">
       <img src="./docs/buyMeACoffee/d316468ea1d3f6fe0a1df7ada2157656.jpg" alt="WeChat Pay QR code" width="260">
-      <br><sub>WeChat Pay</sub>
+      <br><sub>💚 WeChat Pay</sub>
     </td>
     <td align="center">
       <img src="./docs/buyMeACoffee/59841d7f27270da3704bbf03e2d9d054.jpg" alt="Alipay QR code" width="260">
-      <br><sub>Alipay</sub>
+      <br><sub>💙 Alipay</sub>
     </td>
   </tr>
 </table>
 
-## License
+## 📄 License
 
 MIT
 
-<sub>Built by range.</sub>
+<sub>🧩 #MicroFrontends #React #Cordis #SystemJS · Built by range.</sub>
