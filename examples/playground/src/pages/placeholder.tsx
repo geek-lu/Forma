@@ -1,18 +1,14 @@
 /**
- * [INPUT]: 依赖 placeholder.json、@forma-mf/react 的 Manifest 与 Slot
- * [OUTPUT]: 导出 Placeholder，为未接入模块与未知路径提供插件挂载位置
- * [POS]: React Router 的未接入模块与未知路径页面，业务界面由远程插件提供
+ * [INPUT]: 依赖 placeholder.json 与 PageManifest
+ * [OUTPUT]: 导出 Placeholder，提交占位页插件清单
+ * [POS]: 占位页路由，页面内容由 PageLayout 的 page 插槽展示
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import {Manifest, Slot} from '@forma-mf/react';
-import {manifestUI} from './manifest-ui';
+import {PageManifest} from './layout';
 
 const load = async () => (await import('../manifests/placeholder.json')).default;
 
 export default function Placeholder() {
-    return (
-        <Manifest load={load} {...manifestUI}>
-            <Slot name="page" />
-        </Manifest>
-    );
+    return <PageManifest load={load} />;
 }

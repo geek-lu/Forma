@@ -1,25 +1,29 @@
 /**
  * [INPUT]: 依赖 @forma-mf/react 的 ManifestErrorProps、共享界面组件与 useLocale
  * [OUTPUT]: 提供 PageLoading、manifestUI 和按站点语言显示文案的 ManifestAlert
- * [POS]: 运营台清单反馈视图，渲染时位于 app 插件的 LocaleProvider 内，插件装配由 @forma-mf/react 的 Manifest 负责
+ * [POS]: 共享及页面清单的加载与错误反馈，短时切页不显示加载提示
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import type {ManifestErrorProps} from '@forma-mf/react';
 import {Alert, AlertDescription, AlertTitle, Button, useLocale} from '@forma-example/ui';
 
 export function PageLoading() {
     const {t} = useLocale();
+    const [visible, setVisible] = useState(false);
+    useEffect(() => {
+        const timer = window.setTimeout(() => setVisible(true), 150);
+        return () => window.clearTimeout(timer);
+    }, []);
+
+    if (!visible) return null;
     return (
-        <div
-            role="status"
-            aria-live="polite"
-            className="fixed inset-0 z-[2147483646] grid place-items-center bg-background/60 backdrop-blur-[2px]"
-        >
-            <div className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm text-muted-foreground shadow-lg">
-                <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
+        <div role="status" className="pointer-events-none sticky top-0 z-10 flex h-0 justify-center">
+            <span className="flex h-8 items-center gap-2 rounded-full border border-border bg-background px-3 text-xs text-muted-foreground shadow-sm">
+                <span aria-hidden="true" className="size-3 rounded-full border-2 border-primary/20 border-t-primary motion-safe:animate-spin" />
                 {t('正在加载页面…', 'Loading page…')}
-            </div>
+            </span>
         </div>
     );
 }

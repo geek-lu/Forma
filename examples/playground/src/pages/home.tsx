@@ -1,17 +1,13 @@
 /**
- * [INPUT]: 依赖 home.json、@forma-mf/react 的 Manifest 与 Slot
- * [OUTPUT]: 导出 Home，为首页提供插件挂载位置
- * [POS]: React Router 的首页页面，业务界面由远程插件提供
+ * [INPUT]: 依赖 home.json 与 PageManifest
+ * [OUTPUT]: 导出 Home，提交首页插件清单
+ * [POS]: 首页路由，页面内容由 PageLayout 的 page 插槽展示
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
-import {Manifest, Slot} from '@forma-mf/react';
 import home from '../manifests/home.json';
-import {manifestUI} from './manifest-ui';
+import {PageManifest} from './layout';
 
 export default function Home() {
-    return (
-        <Manifest value={home} {...manifestUI}>
-            <Slot name="page" />
-        </Manifest>
-    );
+    return <PageManifest value={home} />;
 }

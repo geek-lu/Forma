@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 /**
  * [INPUT]: 依赖 React Router 路由表、FormaProvider 和页面组件、四个业务领域的插件源码、真实 Runtime 与模拟 SystemJS 导入
- * [OUTPUT]: 验证精简页头、按页装卸、常驻布局、共享 Store、菜单/页签/通知/提醒/快捷功能、搜索筛选、详情浮层与 URL 解耦、重复应用与整体释放
+ * [OUTPUT]: 验证精简页头、切页时保留原内容、按页装卸、常驻布局、共享 Store、菜单/页签/通知/提醒/快捷功能、搜索筛选、详情浮层与 URL 解耦、重复应用与整体释放
  * [POS]: 实际后台的浏览器宿主集成测试，真实经过 Loader、Slot 与插件 Fiber
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 
 import {act, cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react';
@@ -11,30 +12,8 @@ import {createForma} from '@forma-mf/runtime';
 import type {Forma, ManifestFailure} from '@forma-mf/runtime';
 import {createBrowserRouter, RouterProvider} from 'react-router';
 import {afterAll, afterEach, beforeAll, beforeEach, expect, it, vi} from 'vitest';
-import * as placeholder from '../../plugins/workspace/app/src/placeholder';
-import * as app from '../../plugins/workspace/app/src';
-import * as homePage from '../../plugins/dashboard/home-page/src';
-import * as homeKpis from '../../plugins/dashboard/home-kpis/src';
-import * as homeTrend from '../../plugins/dashboard/home-trend/src';
-import * as homeStatus from '../../plugins/orders/home-status/src';
-import * as homeRecentOrders from '../../plugins/orders/home-recent-orders/src';
-import * as workspaceSwitcher from '../../plugins/workspace/workspace-switcher/src';
-import * as fulfilmentPulse from '../../plugins/orders/fulfilment-pulse/src';
-import * as globalSearch from '../../plugins/workspace/global-search/src';
-import * as workspaceMenu from '../../plugins/workspace/workspace-menu/src';
-import * as workspaceTabs from '../../plugins/workspace/workspace-tabs/src';
-import * as localeSwitch from '../../plugins/workspace/locale-switch/src';
-import * as githubLink from '../../plugins/workspace/github-link/src';
-import * as docs from '../../plugins/workspace/docs/src';
-import * as themeSwitch from '../../plugins/workspace/theme-switch/src';
-import * as quickActions from '../../plugins/orders/quick-actions/src';
-import * as accountMenu from '../../plugins/workspace/account-menu/src';
-import * as taskNotifications from '../../plugins/messages/task-notifications/src';
-import * as globalReminders from '../../plugins/messages/global-reminders/src';
-import * as orderActions from '../../plugins/orders/order-actions/src';
-import * as orderDetail from '../../plugins/orders/order-detail/src';
-import * as orderList from '../../plugins/orders/order-list/src';
-import {routes} from '../src/app';
+import {pluginEntries} from './plugin-entries';
+import {createRoutes} from '../src/app';
 import {ManifestAlert} from '../src/pages/manifest-ui';
 import {entryPolicy, importModule} from '../src/host';
 import {installPlaygroundServices} from '../src/services';
@@ -46,32 +25,6 @@ let router: ReturnType<typeof createBrowserRouter>;
 const imported: string[] = [];
 
 type DevGlobal = typeof globalThis & {dev?: boolean};
-
-const pluginEntries: Record<string, unknown> = {
-    '/plugins/app/1.0.0/index.js': app,
-    '/plugins/app/1.0.0/placeholder.js': placeholder,
-    '/plugins/home-page/1.0.0/index.js': homePage,
-    '/plugins/home-kpis/1.0.0/index.js': homeKpis,
-    '/plugins/home-trend/1.0.0/index.js': homeTrend,
-    '/plugins/home-status/1.0.0/index.js': homeStatus,
-    '/plugins/home-recent-orders/1.0.0/index.js': homeRecentOrders,
-    '/plugins/workspace-switcher/1.0.0/index.js': workspaceSwitcher,
-    '/plugins/fulfilment-pulse/1.0.0/index.js': fulfilmentPulse,
-    '/plugins/global-search/1.0.0/index.js': globalSearch,
-    '/plugins/workspace-menu/1.0.0/index.js': workspaceMenu,
-    '/plugins/workspace-tabs/1.0.0/index.js': workspaceTabs,
-    '/plugins/locale-switch/1.0.0/index.js': localeSwitch,
-    '/plugins/theme-switch/1.0.0/index.js': themeSwitch,
-    '/plugins/github-link/1.0.0/index.js': githubLink,
-    '/plugins/docs/1.0.0/index.js': docs,
-    '/plugins/quick-actions/1.0.0/index.js': quickActions,
-    '/plugins/account-menu/1.0.0/index.js': accountMenu,
-    '/plugins/task-notifications/1.0.0/index.js': taskNotifications,
-    '/plugins/global-reminders/1.0.0/index.js': globalReminders,
-    '/plugins/order-detail/1.1.0/index.js': orderDetail,
-    '/plugins/order-actions/1.1.0/index.js': orderActions,
-    '/plugins/order-list/1.1.0/index.js': orderList,
-};
 
 const sharedModules = new Map<string, unknown>();
 
@@ -131,8 +84,8 @@ afterAll(() => {
 
 async function boot(path = '/', locale: 'zh' | 'en' = 'zh') {
     window.history.replaceState({}, '', path);
-    router = createBrowserRouter(routes);
     forma = createForma({importModule, entryPolicy});
+    router = createBrowserRouter(createRoutes(forma.slot));
     imported.length = 0;
     services = installPlaygroundServices(forma.root, router);
     render(
@@ -572,25 +525,43 @@ it('同一轮快速切页只应用最后一份清单，销毁后不再监听路�
 
 it('导航先完成，页面插件加载期间可继续切页，迟到的插件不会覆盖当前页面', async () => {
     const system = (globalThis as unknown as {System: {import(url: string): Promise<unknown>}}).System;
-    let finish!: (value: unknown) => void;
-    const pending = new Promise<unknown>(resolve => { finish = resolve; });
-    const load = vi.spyOn(system, 'import').mockReturnValueOnce(pending);
+    let finishCustomers!: () => void;
+    let finishOrders!: () => void;
+    const customers = new Promise<void>(resolve => { finishCustomers = resolve; });
+    const orders = new Promise<void>(resolve => { finishOrders = resolve; });
+    const importPlugin = system.import;
+    const load = vi.spyOn(system, 'import').mockImplementation(async url => {
+        if (url.endsWith('/placeholder.js')) await customers;
+        if (url.includes('/plugins/order-list/')) await orders;
+        return importPlugin(url);
+    });
     const menu = nav();
+    const previous = screen.getByRole('heading', {name: '最近订单'});
 
     try {
         act(() => services.router.push('/customers'));
         await waitFor(() => expect(load).toHaveBeenCalled());
         expect(window.location.pathname).toBe('/customers');
         expect(router.state.navigation.state).toBe('idle');
-        expect(screen.getByText('正在加载页面…')).toBeTruthy();
+        expect(screen.queryByText('正在加载页面…')).toBeNull();
+        const status = await within(screen.getByRole('main')).findByRole('status');
+        expect(status.textContent).toContain('正在加载页面…');
+        expect(screen.getByRole('heading', {name: '最近订单'})).toBe(previous);
         expect(nav()).toBe(menu);
         act(() => services.router.push('/order'));
         await waitFor(() => expect(window.location.pathname).toBe('/order'));
+        await act(async () => finishCustomers());
+        await waitFor(() => expect(load).toHaveBeenCalledWith(expect.stringContaining('/plugins/order-list/')));
+        expect(forma.getActiveRecords().has('placeholder')).toBe(true);
+        expect(within(screen.getByRole('main')).queryByRole('heading')).toBeNull();
     } finally {
-        finish(placeholder);
+        finishCustomers();
+        finishOrders();
     }
 
     await screen.findByRole('heading', {name: '全部订单'});
+    expect(screen.queryByText('正在加载页面…')).toBeNull();
+    expect(previous.isConnected).toBe(false);
     expect(forma.getActiveRecords().has('placeholder')).toBe(false);
     expect(nav()).toBe(menu);
 });
