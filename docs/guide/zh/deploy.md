@@ -168,4 +168,4 @@ Loader 在 `export` 阶段校验插件，要求模块导出非空字符串 `name
 
 ### 出现重复 React 或共享模块未定义
 
-插件的 `externals` 必须与宿主的 SystemJS 共享模块完全对应。检查 `examples/playground/src/remote.ts` 的注册列表，以及插件的 `webpack.config.cjs`；Playground 在 `vite.config.ts` 中使用 `resolve.dedupe: ['react', 'react-dom']` 避免重复 React。独立宿主也应固定同一份 React 19，并让所有运行时共享模块在首次 `System.import` 前完成注册。
+插件的 `externals` 必须与宿主的 SystemJS 共享模块完全对应。检查 `examples/playground/src/remote.ts` 的注册列表，以及插件的 `webpack.config.cjs`；Playground 在 `vite.config.ts` 中使用 `resolve.dedupe: ['react', 'react-dom']` 避免重复 React。独立宿主也应固定同一份 React（官方为 React 19；低版本见 FAQ），并让所有运行时共享模块在首次 `System.import` 前完成注册。

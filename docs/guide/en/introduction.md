@@ -119,7 +119,8 @@ The consumer never imports the provider implementation, and it does not know whi
 | [Plugins](./plugins.md) | Authoring a plugin package, webpack build, slots, and business services | Teams building and shipping plugins |
 | [Services](./services.md) | Host-installed services, HTTP, Store, Logger, router contract, events | Host and plugin developers choosing shared capabilities |
 | [Deploy](./deploy.md) | Build artifacts, GitHub Pages, base paths, 404 fallback, verification | Maintainers and release engineers |
+| [FAQ](./faq.md) | React version requirements, package naming, Node environment, and dependency choices | Readers checking compatibility before integrating |
 
 ## Project status
 
-Forma is an early open-source foundation. Runtime contracts and examples are intentionally small so the lifecycle model stays visible, and APIs may evolve before the first stable release. Forma pins `cordis@4.0.0-rc.15` and targets React 19. The repository, not this guide, is the source of truth when they disagree.
+Forma is an early open-source foundation. Runtime contracts and examples are intentionally small so the lifecycle model stays visible, and APIs may evolve before the first stable release. Forma pins `cordis@4.0.0-rc.15` and targets React 19; see the [FAQ](./faq.md) for manual compatibility with React 16.14–18. The repository, not this guide, is the source of truth when they disagree.

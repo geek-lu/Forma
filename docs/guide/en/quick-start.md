@@ -6,7 +6,7 @@ This chapter shows how to use Forma in your own React project through npm packag
 
 - Node.js 22 or newer.
 - npm 10+ or pnpm 12+.
-- React 19 and React DOM 19.
+- React 19 and React DOM 19 (official peer dependencies; see the [FAQ](./faq.md) for manual React 16.14–18 compatibility).
 - An ESM-aware bundler such as Vite.
 - SystemJS 6 if the host loads `System.register` plugin bundles.
 

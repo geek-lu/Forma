@@ -5,7 +5,7 @@ This chapter explains how to add Forma to an existing React project using npm pa
 ## Requirements
 
 - **Node.js 22 or newer.**
-- **React 19 and React DOM 19.** `@forma-mf/react` declares both as peer dependencies.
+- **React 19 and React DOM 19.** `@forma-mf/react` declares both as peer dependencies. Add manual compatibility for React 16.14–18 according to the [FAQ](./faq.md).
 - **An ESM-aware bundler** such as Vite.
 - **SystemJS 6 or a compatible module loader** if the host loads the versioned `System.register` plugin bundles used by the examples.
 
@@ -30,7 +30,7 @@ npm install @forma-mf/slot
 | `cordis` | Plugin kernel, pinned to `4.0.0-rc.15` |
 | `react`, `react-dom` | Host UI and peer dependencies of `@forma-mf/react` |
 
-`@forma-mf/loader` is installed transitively by `@forma-mf/runtime` and `@forma-mf/react`; hosts normally do not list it directly. All Forma packages are ESM, ship TypeScript declarations, and declare `"type": "module"`. Keep one React 19 copy in the application (with Vite, use `resolve.dedupe: ['react', 'react-dom']`).
+`@forma-mf/loader` is installed transitively by `@forma-mf/runtime` and `@forma-mf/react`; hosts normally do not list it directly. All Forma packages are ESM, ship TypeScript declarations, and declare `"type": "module"`. Keep one React copy in the application (the officially supported version is React 19; see the FAQ for older-version compatibility; with Vite, use `resolve.dedupe: ['react', 'react-dom']`).
 
 ## Smallest host wiring
 

@@ -13,6 +13,7 @@ import zhManifests from '../../../../../docs/guide/zh/manifests.md?raw';
 import zhPlugins from '../../../../../docs/guide/zh/plugins.md?raw';
 import zhServices from '../../../../../docs/guide/zh/services.md?raw';
 import zhDeploy from '../../../../../docs/guide/zh/deploy.md?raw';
+import zhFaq from '../../../../../docs/guide/zh/faq.md?raw';
 import enIntroduction from '../../../../../docs/guide/en/introduction.md?raw';
 import enQuickStart from '../../../../../docs/guide/en/quick-start.md?raw';
 import enInstallation from '../../../../../docs/guide/en/installation.md?raw';
@@ -21,6 +22,7 @@ import enManifests from '../../../../../docs/guide/en/manifests.md?raw';
 import enPlugins from '../../../../../docs/guide/en/plugins.md?raw';
 import enServices from '../../../../../docs/guide/en/services.md?raw';
 import enDeploy from '../../../../../docs/guide/en/deploy.md?raw';
+import enFaq from '../../../../../docs/guide/en/faq.md?raw';
 
 export type DocSlug =
     | 'introduction'
@@ -30,7 +32,8 @@ export type DocSlug =
     | 'manifests'
     | 'plugins'
     | 'services'
-    | 'deploy';
+    | 'deploy'
+    | 'faq';
 
 export type DocEntry = {
     slug: DocSlug;
@@ -87,6 +90,12 @@ export const DOCS: readonly DocEntry[] = [
         title: {zh: '构建与部署', en: 'Build & Deploy'},
         description: {zh: '生成插件产物、执行测试，并部署到 GitHub Pages 或自己的静态站点。', en: 'Produce plugin artifacts, run tests, and deploy to GitHub Pages or your own static host.'},
         content: {zh: zhDeploy, en: enDeploy},
+    },
+    {
+        slug: 'faq',
+        title: {zh: '常见问题', en: 'FAQ'},
+        description: {zh: 'React 版本要求、包名、Node 环境与依赖选择。', en: 'React version requirements, package naming, Node environment, and dependency choices.'},
+        content: {zh: zhFaq, en: enFaq},
     },
 ];
 

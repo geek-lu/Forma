@@ -794,6 +794,7 @@ it('文档目录的全部章节都可直接打开', async () => {
         ['plugins', '开发插件'],
         ['services', '服务与业务接口'],
         ['deploy', '构建与部署'],
+        ['faq', '常见问题'],
     ] as const;
     const docsNav = screen.getByRole('navigation', {name: '文档导航'});
     for (const [slug, title] of chapters) {

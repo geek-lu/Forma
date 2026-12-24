@@ -6,7 +6,7 @@
 
 - Node.js 22 或更高版本。
 - npm 10+ 或 pnpm 12+。
-- React 19 与 React DOM 19。
+- React 19 与 React DOM 19（官方 peer dependency；React 16.14–18 的手动兼容方案见[常见问题](./faq.md)）。
 - 支持 ESM 的打包器，例如 Vite。
 - 如果宿主加载 `System.register` 插件产物，还需要 SystemJS 6。
 

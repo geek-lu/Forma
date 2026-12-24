@@ -50,9 +50,10 @@ Manifest（revision + plugins）
 | [创建插件](./plugins.md) | 开发远程插件的团队 | 包结构、Webpack System 产物、插件协议、Slot 与业务服务 |
 | [宿主服务与业务服务](./services.md) | 宿主与插件接口设计者 | HTTP、Store、Logger、Router、Events 及业务服务边界 |
 | [构建、部署与故障排查](./deploy.md) | 维护演示站和发布流水线的人 | CDN 产物、GitHub Pages、base path、404 回退与排查 |
+| [常见问题](./faq.md) | 接入前确认兼容性的开发者 | React 版本要求、包名、Node 环境与依赖选择 |
 
 ## 开始前需要知道
 
-在已有项目中使用 Forma 需要 Node.js 22+、React 19，以及 npm 10+ 或 pnpm 12+；安装 npm 包后即可创建运行时并接入 React。只有运行官方 Playground 或参与仓库开发时，才需要克隆仓库并使用 pnpm 12+（根目录 `package.json` 固定了 `pnpm@12.30.1`，GitHub Pages 工作流使用 Node 22 与 pnpm 12.30.1）。
+在已有项目中使用 Forma 需要 Node.js 22+、React 19（官方支持版本；React 16.14–18 的手动兼容方案见[常见问题](./faq.md)），以及 npm 10+ 或 pnpm 12+；安装 npm 包后即可创建运行时并接入 React。只有运行官方 Playground 或参与仓库开发时，才需要克隆仓库并使用 pnpm 12+（根目录 `package.json` 固定了 `pnpm@12.30.1`，GitHub Pages 工作流使用 Node 22 与 pnpm 12.30.1）。
 
 如果你想把 Forma 接入自己的项目，请从[快速开始](./quick-start.md)或[在现有项目中安装](./installation.md)进入；如果想先看运行效果，可以打开[在线演示](https://geek-lu.github.io/Forma/)。
